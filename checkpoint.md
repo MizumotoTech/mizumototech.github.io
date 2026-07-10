@@ -465,3 +465,36 @@
 ## Next Actions
 
 - Checkpoint 008: Production Domain and DNS Cutover Planning.
+
+# Checkpoint 007B - FinOps Case Study Page
+
+## Produced
+
+- Added `case-studies/finops-cost-audit/` — a de-identified FinOps cost-audit case study page
+  (static HTML on site tokens, six static PNG charts, no new scripts or dependencies).
+- The page states de-identification explicitly: client anonymized, absolute spend withheld,
+  figures shown as percentages or indexed values; findings validated read-only against the
+  client's billing export.
+- Linked the case study from the Cloud Cost Hygiene Pack service card on `index.html`
+  ("Read the case study") and `zh.html` ("查看案例研究（英文）").
+- Added a proof line linking the case study to the Cloud Cost Hygiene Review card on the
+  sales appeal sheet.
+
+## Verified
+
+- Browser verification (local): the case-study page renders with site styling — sticky header,
+  hero fact cards, de-identification callout, figures, dark CTA panel; homepage card shows the
+  new link in the existing doc-link style.
+- Sensitive-content scan over all touched files: no client names, project IDs, absolute spend,
+  currency amounts, or service identifiers; the only matches are pre-existing generic skill
+  mentions (ArgoCD) not introduced by this change.
+- No new dependencies, third-party scripts, analytics, or backend behavior.
+
+## Known Gaps
+
+- Case study is English-only; the Chinese page links to it with an "(English)" label.
+- Charts are static, illustrative, de-identified renders; regenerated per engagement.
+
+## Next Actions
+
+- Checkpoint 008: Production Domain and DNS Cutover Planning (unchanged).

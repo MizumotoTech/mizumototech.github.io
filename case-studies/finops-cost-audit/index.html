@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Case Study — GCP FinOps Cost Audit | Mizumoto Tech</title>
+    <meta
+      name="description"
+      content="De-identified case study: a read-only GCP cost audit — reconciled to the billing export, allocated by owner, risk-reviewed. Eight recommendations accepted; the first shipped change was billing-measured and beat its estimate."
+    >
+    <link rel="canonical" href="https://www.mizumoto.tech/case-studies/finops-cost-audit/">
+    <link rel="icon" type="image/png" href="../../sales/assets/mizumototech_logo.png">
+    <link rel="stylesheet" href="../../assets/css/site.css">
+    <style>
+      /* Case-study article layout on top of site tokens. */
+      .cs-header {
+        position: sticky; top: 0; z-index: 30;
+        display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        max-width: var(--max-width); margin: 0 auto; padding: 14px 24px;
+        background: rgba(255, 255, 255, 0.82); backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .cs-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--ink-strong); text-decoration: none; }
+      .cs-brand img { width: 26px; height: 26px; border-radius: 6px; }
+      .cs-header nav { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; }
+      .cs-header nav a { color: var(--muted-strong); text-decoration: none; }
+      .cs-header nav a:hover { color: var(--accent-strong); }
+      @media (max-width: 720px) {
+        .cs-header { flex-direction: column; align-items: flex-start; gap: 8px; }
+        .cs-header nav { width: 100%; }
+      }
+
+      .cs-wrap { max-width: 880px; margin: 0 auto; padding: 40px 24px 72px; }
+      .cs-hero { padding: 34px 0 8px; }
+      .cs-hero h1 { font-size: clamp(30px, 4.4vw, 42px); line-height: 1.14; letter-spacing: -0.02em; margin: 10px 0 14px; color: var(--ink-strong); }
+      .cs-hero .lede { font-size: 17px; color: var(--muted-strong); max-width: 62ch; }
+
+      .cs-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 26px 0 8px; }
+      .cs-fact { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow-card); }
+      .cs-fact strong { display: block; font-size: 22px; letter-spacing: -0.01em; color: var(--ink-strong); }
+      .cs-fact span { font-size: 12.5px; color: var(--muted); }
+
+      .cs-deid { margin: 18px 0 0; padding: 12px 16px; border-left: 3px solid var(--accent); background: var(--surface-soft); border-radius: 0 var(--radius) var(--radius) 0; color: var(--muted-strong); font-size: 13.5px; }
+
+      .cs-wrap h2 { font-size: 22px; letter-spacing: -0.01em; margin: 44px 0 10px; color: var(--ink-strong); }
+      .cs-wrap h3 { font-size: 16.5px; margin: 26px 0 8px; color: var(--ink-strong); }
+      .cs-wrap p, .cs-wrap li { color: var(--muted-strong); font-size: 15px; }
+      .cs-wrap ul { padding-left: 20px; }
+      .cs-wrap li { margin: 6px 0; }
+      .cs-wrap strong { color: var(--ink-strong); }
+
+      figure { margin: 22px 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 18px 10px; box-shadow: var(--shadow-card); }
+      figure img { width: 100%; max-width: 620px; height: auto; display: block; margin: 0 auto; }
+      figcaption { font-size: 12.5px; color: var(--muted); padding: 8px 4px 6px; }
+      .fig-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      @media (max-width: 720px) { .fig-row { grid-template-columns: 1fr; } }
+
+      .cs-cta { margin-top: 48px; padding: 26px; border-radius: var(--radius); background: var(--navy); color: var(--dark-text); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
+      .cs-cta p { color: var(--dark-muted); margin: 6px 0 0; font-size: 14px; max-width: 52ch; }
+      .cs-cta strong { color: var(--dark-text); font-size: 18px; }
+      .cs-cta-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+      .cs-btn { display: inline-block; padding: 11px 18px; border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+      .cs-btn.primary { background: var(--accent); color: #fff; }
+      .cs-btn.ghost { border: 1px solid rgba(247, 251, 255, 0.4); color: var(--dark-text); }
+
+      .cs-footer { max-width: var(--max-width); margin: 0 auto; padding: 26px 24px 48px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; }
+      .cs-footer a { color: var(--muted-strong); }
+    </style>
+  </head>
+  <body>
+    <header class="cs-header">
+      <a class="cs-brand" href="../../index.html">
+        <img src="../../sales/assets/mizumototech_logo.png" alt="">
+        <span>Mizumoto Tech</span>
+      </a>
+      <nav aria-label="Case study navigation">
+        <a href="../../index.html#services">Service Packs</a>
+        <a href="../../docs.html?doc=content%2Fimported%2Fsre-runbooks%2Fservices%2Fcost-hygiene-pack.md">Cost Hygiene Pack</a>
+        <a href="../../index.html#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main class="cs-wrap">
+      <article>
+        <section class="cs-hero">
+          <p class="eyebrow">Case Study · Cloud Cost Hygiene</p>
+          <h1>A read-only GCP cost audit that ended in billing-measured savings.</h1>
+          <p class="lede">
+            A product company running on Google Cloud needed a clear, owner-by-owner view of rising
+            spend — and recommendations safe enough to act on. We delivered a reconciled, risk-reviewed
+            audit. Every recommendation was accepted into the engineering backlog, and the first
+            shipped change was measured against the billing export — it beat its estimate.
+          </p>
+
+          <div class="cs-facts" aria-label="Key results">
+            <div class="cs-fact"><strong>0.00%</strong><span>reconciliation gap vs the official billing export (complete months)</span></div>
+            <div class="cs-fact"><strong>~97%</strong><span>of spend mapped to a named owner</span></div>
+            <div class="cs-fact"><strong>8 / 8</strong><span>recommendations accepted into the engineering backlog</span></div>
+            <div class="cs-fact"><strong>−57% / −62%</strong><span>log ingestion (prod / staging), billing-measured after the first shipped change</span></div>
+          </div>
+
+          <p class="cs-deid">
+            <strong>De-identified.</strong> The client is anonymized and absolute spend is withheld;
+            figures are shown as percentages or indexed values. The findings and outcomes are real and
+            were validated read-only against the client's own billing export.
+          </p>
+        </section>
+
+        <h2>The situation</h2>
+        <p>
+          Cloud spend was rising, with only ~3 months of usable billing history (GCP's export has no
+          backfill), no dedicated FinOps function, and no board-credible way to answer <em>where the
+          money goes, whose it is, and what is safe to act on</em>. GCP's native labels carried only
+          machine metadata — business ownership wasn't derivable from the console.
+        </p>
+
+        <h2>What we did — and why the numbers can be trusted</h2>
+        <ul>
+          <li><strong>Reconciled first.</strong> The normalized cost model ties out to the official export
+            at <strong>0.00%</strong> on complete months. Nothing downstream is reported until it reconciles.</li>
+          <li><strong>Allocated by business dimensions.</strong> Project → environment → owner, via an
+            ownership map confirmed with the client; <strong>~97%</strong> of spend resolved to a named owner.</li>
+          <li><strong>Separated real cost from FX.</strong> GCP prices in USD; the client settles in JPY —
+            the two trends are decomposed so currency movement can't hide the real one.</li>
+          <li><strong>Netted commitments.</strong> Savings were reported net of committed-use coverage —
+            no phantom savings that a commitment would strand.</li>
+          <li><strong>Read-only, least-privilege.</strong> No billing-admin, no IAM-admin, no resource
+            changes. Privileged setup stayed client-side via a guided runbook.</li>
+        </ul>
+
+        <h2>Where the money goes</h2>
+        <figure>
+          <img src="charts/01-cost-drivers.png" alt="Donut chart of cost drivers: managed databases about 34 percent, Kubernetes about 25 percent, logging about 15 percent, everything else 26 percent" width="840" height="700">
+          <figcaption>Three line items drove most of the bill. Illustrative, de-identified chart; regenerated per engagement from the client's own data.</figcaption>
+        </figure>
+
+        <h2>Finding 1 — the bill looked flat; real cost was falling</h2>
+        <p>
+          The headline bill barely moved. FX decomposition showed a weakening settlement currency was
+          masking a genuine <strong>~7% real decline</strong>. Without separating the two, a flat bill reads as
+          "nothing changed" — and an earlier optimization that was actually working goes unnoticed.
+        </p>
+        <figure>
+          <img src="charts/03-fx-masking.png" alt="Line chart: nominal bill flat while FX-adjusted real cost falls about 7 percent over three months" width="980" height="630">
+          <figcaption>Headline (nominal) vs FX-adjusted real cost, indexed to the first month.</figcaption>
+        </figure>
+
+        <h2>Finding 2 — the biggest driver was mostly uncommitted</h2>
+        <p>
+          The database fleet was the top cost, but only <strong>~19%</strong> of its steady-state spend was
+          covered by committed-use discounts — <strong>~81% ran on-demand</strong>. That gap was the single
+          largest directional saving. We did <em>not</em> turn it into a naive "buy a 3-year commitment"
+          line: the recommendation carried the multi-year-lock risk, a "3-month baseline is too short
+          for a multi-year decision" caveat, and the observation that existing commitments were already
+          ~100% utilized (healthy — nothing to claw back).
+        </p>
+        <figure>
+          <img src="charts/02-cud-coverage.png" alt="Donut chart: 19 percent of database spend covered by commitments, 81 percent uncommitted headroom" width="840" height="700">
+          <figcaption>Commitment coverage of the top cost driver.</figcaption>
+        </figure>
+
+        <h2>Finding 3 — rightsizing with judgment, not a blunt cut</h2>
+        <ul>
+          <li><strong>Database replicas</strong> were provisioned at 8 vCPU but peaked around ~2.5% CPU —
+            the fix cuts vCPU while <em>keeping memory</em> (the real constraint). A CPU-only view would
+            have mis-sized it and risked an incident.</li>
+          <li><strong>One gateway workload ran 17 replicas at ~1% request utilization</strong> — genuine
+            over-provisioning. But <strong>pod-level analysis</strong> showed other "idle-looking" workloads
+            were healthy; their low averages were an artifact of pod churn. We rightsized only the clear
+            case and referred the load-distribution question to an architecture review instead of
+            cutting blind.</li>
+          <li><strong>A small BI database at ~100% memory</strong> got the <em>cheapest effective</em> path
+            first (scheduling, consolidation) — not a reflexive, billable upsize.</li>
+        </ul>
+        <figure>
+          <img src="charts/05-overprovisioning.png" alt="Bar chart comparing provisioned capacity 100 percent versus actually used about 1.5 percent" width="840" height="590">
+          <figcaption>One workload: ~99% provisioning headroom — the clear case we did recommend cutting.</figcaption>
+        </figure>
+
+        <h2>Finding 4 — a quiet, compounding logging cost (and the wrong obvious fix)</h2>
+        <p>
+          A single SKU was ~99.99% of logging cost, ~91% concentrated in production, creeping up ~7%
+          month over month. The catch: Cloud Logging is priced on <strong>ingestion</strong>, not retention —
+          the SKU name ("Log Storage cost") points intuition the wrong way. Shortening retention would
+          have done <em>nothing</em>. The effective lever was to <strong>stop ingesting the noise</strong>
+          (exclusion filters on the default sink), route might-need-later logs to cold storage, and keep
+          ERROR/WARNING intact.
+        </p>
+
+        <h2>Directional potential by lever</h2>
+        <figure>
+          <img src="charts/04-potential-by-lever.png" alt="Horizontal bars of directional reduction percentage by lever: commitment expansion, logging hygiene, database rightsizing, Kubernetes rightsizing" width="980" height="630">
+          <figcaption>Each lever owner-validated before any action; impact stated as a directional range, not a promise.</figcaption>
+        </figure>
+
+        <h2>The outcome — a loop that closed</h2>
+        <p>
+          All <strong>eight substantive recommendations were acknowledged by the system owners and accepted
+          into the engineering backlog</strong>. Trivial-but-risky items (a few idle reserved IPs worth a few
+          dollars a month) were deliberately <em>held</em> — releasing them costs more in churn and risk than
+          the saving.
+        </p>
+        <p>
+          It didn't stop at "recommended". The logging recommendation shipped, and was then measured
+          against the billing export: <strong>log ingestion fell ~57% (production) and ~62% (staging)</strong>,
+          with the realized monthly saving coming in <strong>above the directional estimate</strong>. Candidate →
+          owner-validated → shipped → <strong>billing-confirmed</strong>.
+        </p>
+        <figure>
+          <img src="charts/06-estimate-vs-measured.png" alt="Bar chart: realized saving indexed at 116 versus directional estimate at 100 — plus 16 percent versus estimate" width="840" height="590">
+          <figcaption>Realized saving vs the directional estimate, indexed (estimate = 100).</figcaption>
+        </figure>
+
+        <h2>Why this beats a console screenshot</h2>
+        <ul>
+          <li><strong>Business allocation &amp; ownership</strong> — the console doesn't know your org chart.</li>
+          <li><strong>Risk-reviewed proposals</strong> — multi-year-lock framing, downtime flags,
+            net-of-commitment savings, and the judgment to <em>not</em> push a trivial-but-risky "saving".</li>
+          <li><strong>A reconciled, auditable artifact</strong> — a packaged report that ties to the official
+            export, not a screenshot.</li>
+          <li><strong>Doing, not just knowing</strong> — a monthly cadence a small team won't run themselves.</li>
+        </ul>
+
+        <div class="cs-cta">
+          <div>
+            <strong>Want this view of your own GCP spend?</strong>
+            <p>Start with a scoped, read-only Cloud Cost Hygiene review — reconciled to your billing
+              export, allocated to your owners, and risk-reviewed before anything is proposed.</p>
+          </div>
+          <div class="cs-cta-actions">
+            <a class="cs-btn primary" href="../../index.html#contact">Request a scoped review</a>
+            <a class="cs-btn ghost" href="../../docs.html?doc=content%2Fimported%2Fsre-runbooks%2Fservices%2Fcost-hygiene-pack.md">Read the pack brief</a>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer class="cs-footer">
+      <span>&copy; 2026 Mizumoto Tech. De-identified case study; figures shown as percentages or indexed values.</span>
+      <span><a href="../../index.html">Home</a> · <a href="../../index.html#services">Service Packs</a> · <a href="../../index.html#contact">Contact</a></span>
+    </footer>
+  </body>
+</html>
