@@ -2,9 +2,9 @@
 
 ## Current Status
 
-The Mizumoto Tech website is connected to Cloudflare Pages. The current Cloudflare Pages preview renders the same public content as the current `https://www.mizumoto.tech` site.
+Production `https://www.mizumoto.tech` is served via Cloudflare Pages (operator-confirmed, 2026-07-11).
 
-The contact section is not yet a working form. It is currently a static contact section, and there is no same-origin contact endpoint, Turnstile validation, or email delivery path in this repository.
+The contact path is live on the main site: a same-origin `/api/contact` Pages Function with validation, Turnstile, honeypot, and notification delivery (see `checkpoint.md`, checkpoints 001–009). Remaining contact-path gaps are tracked in `checkpoint.md` Known Gaps.
 
 This repository remains a public, static-site-focused website repository. All changes must be safe for public release.
 

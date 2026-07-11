@@ -20,8 +20,7 @@
 - `index.html` is the main English page.
 - `zh.html` is the Chinese page.
 - `docs.html` renders approved public Markdown documents from the imported public-safe content area.
-- The current contact section exists on the website, but it is not yet a real working form.
-- This task must not change website behavior, public copy, CSS, JavaScript, or site routing.
+- The contact section is a working form (same-origin endpoint + Turnstile; see `checkpoint.md`).
 
 ## Repository Role and Boundaries
 
@@ -52,12 +51,9 @@
 
 ## Cloudflare Migration Facts
 
-- The website is now connected to Cloudflare Pages.
-- The current Cloudflare Pages preview works and renders the same content as the current `https://www.mizumoto.tech` site.
-- Production domain migration is not yet confirmed on Cloudflare Pages.
-- DNS migration must be handled carefully later.
-- Email migration or email routing changes must be handled separately from DNS cutover and contact form implementation.
-- The next engineering step is contact form implementation, not production DNS migration.
+- Production `https://www.mizumoto.tech` is served via Cloudflare Pages (operator-confirmed, 2026-07-11).
+- The contact path (same-origin `/api/contact` Pages Function + Turnstile + notification delivery) is live; see `checkpoint.md`.
+- Email migration or email routing changes must still be handled separately from site changes.
 
 ## Deployment and Workflow Facts
 

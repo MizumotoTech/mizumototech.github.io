@@ -254,40 +254,37 @@
           <p class="eyebrow">服务包</p>
           <h2 id="services-title">面向更安全的基础设施、发布流程和 Day-2 运营的实用云可靠性服务。</h2>
         </div>
+        <p class="service-entry-note">
+          Launch Bootstrap 与 Runbook &amp; Handover 构成同一个商业入口——从一次范围沟通开始，
+          我们再路由到合适的路径，或按需组合。
+        </p>
         <div class="service-grid">
           <article class="service-card primary-service">
             <span class="card-index">01</span>
-            <p class="service-type">基础设施</p>
-            <h3>Terraform Foundation Pack</h3>
-            <p>环境结构、Terraform module 基线、state 策略、README 与交接材料。</p>
-            <div class="doc-link-group" aria-label="Terraform Foundation Pack 操作">
-              <a class="doc-link" href="docs.html?doc=content%2Fimported%2Fsre-runbooks%2Fservices%2Fterraform-foundation-pack_zh.md">查看公开说明</a>
-              <a class="doc-link" href="#contact">讨论这个服务包</a>
+            <p class="service-type">上线基础</p>
+            <h3>Launch Bootstrap</h3>
+            <p>Terraform 基础、带审批门禁的 CI/CD 发布链与基础运维交接——面向准备上线或需要重建交付
+              路径的系统。基础与发布链已在自有 GCP lab 端到端验证。</p>
+            <div class="doc-link-group" aria-label="Launch Bootstrap 操作">
+              <a class="doc-link" href="docs.html?doc=content%2Fimported%2Fsre-runbooks%2Fservices%2Fterraform-foundation-pack_zh.md">Terraform 范围说明</a>
+              <a class="doc-link" href="docs.html?doc=content%2Fimported%2Fsre-runbooks%2Fservices%2Fcicd-bootstrap-pack_zh.md">CI/CD 范围说明</a>
+              <a class="doc-link" href="#contact">咨询此路径</a>
             </div>
           </article>
           <article class="service-card primary-service">
             <span class="card-index">02</span>
-            <p class="service-type">发布流程</p>
-            <h3>CI/CD Bootstrap Pack</h3>
-            <p>Pipeline 结构、审批门禁、回滚策略、环境晋级与发布检查清单。</p>
-            <div class="doc-link-group" aria-label="CI/CD Bootstrap Pack 操作">
-              <a class="doc-link" href="docs.html?doc=content%2Fimported%2Fsre-runbooks%2Fservices%2Fcicd-bootstrap-pack_zh.md">查看公开说明</a>
-              <a class="doc-link" href="#contact">讨论这个服务包</a>
+            <p class="service-type">Day-2 运维</p>
+            <h3>Runbook &amp; Handover</h3>
+            <p>面向已在运行系统的深度 Day-2 运维交接——运维手册、升级路径与就绪签核。
+              不要求重建 Terraform 或 CI/CD。</p>
+            <div class="doc-link-group" aria-label="Runbook 与交接操作">
+              <a class="doc-link" href="docs.html?doc=content%2Fimported%2Fsre-runbooks%2Fservices%2Fday-2-operations-handover-pack_zh.md">查看公开说明</a>
+              <a class="doc-link" href="docs.html?doc=content%2Fimported%2Fsre-runbooks%2Ftemplates%2Frunbook-template_zh.md">Runbook 模板</a>
+              <a class="doc-link" href="#contact">咨询此路径</a>
             </div>
           </article>
           <article class="service-card primary-service">
             <span class="card-index">03</span>
-            <p class="service-type">运营交接</p>
-            <h3>Runbook &amp; Handover Pack</h3>
-            <p>运营 Runbook、故障处理流程、发布记录、权限申请流程与团队交接资产。</p>
-            <div class="doc-link-group" aria-label="Runbook 与交接公开文档">
-              <a class="doc-link" href="docs.html?doc=content%2Fimported%2Fsre-runbooks%2Ftemplates%2Frunbook-template_zh.md">Runbook 模板</a>
-              <a class="doc-link" href="docs.html?doc=content%2Fimported%2Fsre-runbooks%2Ftemplates%2Fhandover-template_zh.md">交接模板</a>
-              <a class="doc-link" href="#contact">从这个服务开始</a>
-            </div>
-          </article>
-          <article class="service-card primary-service">
-            <span class="card-index">04</span>
             <p class="service-type">成本卫生</p>
             <h3>Cloud Cost Hygiene Pack</h3>
             <p>资源盘点、闲置资源检查、标签审查、过度配置提示与成本卫生报告。</p>
@@ -462,7 +459,8 @@
                 <select id="contact-service" name="serviceArea">
                   <option value="cloud-cost-hygiene">云成本健康检查</option>
                   <option value="architecture-reliability">架构与可靠性评审</option>
-                  <option value="runbook-handover">Runbook 与交接文档包</option>
+                  <option value="launch-bootstrap">Launch Bootstrap（上线基础）</option>
+                  <option value="runbook-handover">Runbook 与运维交接</option>
                   <option value="not-sure-yet" selected>暂不确定</option>
                 </select>
               </div>

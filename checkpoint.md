@@ -498,3 +498,46 @@
 ## Next Actions
 
 - Checkpoint 008: Production Domain and DNS Cutover Planning (unchanged).
+
+# Checkpoint 010 - Launch & Handover Restructure and Production Facts
+
+## Produced
+
+- Restructured the homepage Service Packs section (EN + ZH) per the mizutech decision
+  2026-07-11 "Launch & Handover 双路径结构": Terraform Foundation and CI/CD Bootstrap are no
+  longer presented as two standalone SKUs. New structure: Launch Bootstrap (pre-launch
+  foundation; Terraform + gated CI/CD promotion + basic handover; the two former pack briefs
+  linked as scope references) · Runbook & Handover (deep day-2 for existing systems;
+  day-2 pack brief linked) · Cloud Cost Hygiene Pack (unchanged).
+- Added a one-line umbrella note above the grid: the two paths form one commercial entry,
+  routed or combined through one discovery conversation.
+- Added an honest lab-validation line to Launch Bootstrap copy ("validated end-to-end in our
+  own GCP lab") — factual per launch-bootstrap-runbook CP-0..CP-4 + phase-2; no client or
+  commercial validation implied.
+- Contact form service-area select: added "Launch Bootstrap"; renamed "Runbook and Handover
+  Pack" to "Runbook and Handover" (EN + ZH). The endpoint treats serviceArea as free text, so
+  no function change is needed.
+- Sales appeal sheet card 3 rewritten to the two-path structure; removed the
+  "CI/CD as an add-on" line that contradicted the decision; added the lab-validation note.
+- `.service-grid` 4 → 3 columns; new `.service-entry-note` style.
+- PRD Current Status and CONTEXT facts updated: production served via Cloudflare Pages
+  (operator-confirmed 2026-07-11); contact path live; stale "not yet a working form" and
+  "production migration not confirmed" statements removed.
+
+## Verified
+
+- Browser verification (local, EN + ZH): three-card grid renders with the umbrella note;
+  card links resolve to existing imported briefs; contact select shows the new option.
+- Sensitive-content scan over touched files: no client names, internal endpoints, or
+  non-public facts; lab claim matches the runbook repos' checkpoint state.
+- No new dependencies, scripts, or backend changes.
+
+## Known Gaps
+
+- No unified Launch & Handover public brief yet; the section links the two scope briefs and
+  the day-2 pack brief. A dedicated brief can follow through the sre-runbooks import flow.
+- Sales sheet price ranges predate a frozen price book (tracked in mizutech).
+
+## Next Actions
+
+- Optional: unified launch-and-handover pack brief via the import flow.
