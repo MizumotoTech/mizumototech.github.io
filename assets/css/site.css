@@ -765,7 +765,14 @@ h3 {
 }
 
 .service-grid {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.service-entry-note {
+  margin: -16px 0 24px;
+  max-width: 76ch;
+  color: var(--muted-strong);
+  font-size: 15px;
 }
 
 .service-card {
