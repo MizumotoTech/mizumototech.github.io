@@ -2,6 +2,11 @@
 
 Date: 2026-04-25
 
+> Historical memo. Superseded on one point (2026-07-12): the sre-runbooks import
+> pipeline was retired — `content/imported/sre-runbooks/` is now directly
+> maintained public content (directory name kept for URL stability). See
+> `CONTEXT.md` "Public Content Model" and checkpoint 011.
+
 ## Conclusion
 
 Use a minimal static-site structure first. The next practical milestone is a
