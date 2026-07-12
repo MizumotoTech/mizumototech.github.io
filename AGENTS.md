@@ -27,7 +27,9 @@ Before changing code or content, read:
   access, read private repositories, or add workflows that pull private content.
 - Do not add secrets, credentials, customer details, private endpoints, payment
   details, or internal operating notes.
-- Do not manually edit imported content unless the task explicitly asks for it.
+- The former import pipeline from `sre-runbooks` is retired (source repo archived,
+  2026-07-12); `content/imported/sre-runbooks/` is now directly maintained public
+  content in this repository. The directory name is kept for URL stability.
 - Keep public-facing copy conservative, verifiable, and free of fake clients,
   fake logos, fake team-size claims, or guaranteed results.
 - Prefer static-site-friendly implementation. Do not add a backend, database,

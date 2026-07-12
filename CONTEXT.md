@@ -40,14 +40,17 @@
 - Do not add any detail that can reveal a real customer, environment, account structure, or operating model.
 - When unsure whether content is public-safe, leave it out and ask for clarification.
 
-## Imported Content Model
+## Public Content Model (import pipeline retired)
 
-- The current imported public-safe content root is `content/imported/sre-runbooks/`.
-- Imported content should follow this flow: private content repository to public-safe export package to pull request to manual review to merge to deployment.
-- Additional imported sources need a separate target root and review rules before use.
-- Do not manually edit imported content unless there is a deliberate task-specific reason.
-- Imported content pull requests should identify the source commit, export manifest, target root, exported file list, Markdown lint result, sensitive scan result, and manual review checklist.
-- Before merging imported content, verify that the diff contains only expected public-safe files, appears generated from the approved export process, contains no private or sensitive operational details, and is appropriate for `mizumoto.tech`.
+- `content/imported/sre-runbooks/` is directly maintained public content in this repository.
+  The directory name is historical, kept so live `docs.html?doc=` URLs stay stable.
+- The former source repository (`mizumoto-cn/sre-runbooks`) and its export pipeline were
+  retired and the repository archived on 2026-07-12 (see the mizutech decision record).
+  Business truth lives in `mizutech`; delivery truth lives in the delivery runbook repos;
+  this repository owns the public rendering.
+- Changes to this content go through normal pull-request review with a sensitive-content
+  scan, the same as any other public page.
+- Any future imported source needs its own target root and review rules before use.
 
 ## Cloudflare Migration Facts
 

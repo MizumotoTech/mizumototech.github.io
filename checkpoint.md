@@ -541,3 +541,38 @@
 ## Next Actions
 
 - Optional: unified launch-and-handover pack brief via the import flow.
+
+# Checkpoint 011 - Unified L&H Brief and Import-Pipeline Retirement
+
+## Produced
+
+- Authored the unified `launch-and-handover-bootstrap-pack.md` (+ `_zh`) public brief per the
+  mizutech decision 2026-07-11: one commercial entry, two independently scopable paths
+  (Launch Bootstrap: Terraform + gated CI/CD as tailorable scope + basic handover;
+  Runbook & Handover: deep day-2 for existing systems). Honest lab-validation wording only.
+- docs.html allowlist/nav updated: added the unified brief (EN/ZH) and the day-2 pack (EN/ZH)
+  — the day-2 brief was linked from the homepage since checkpoint 010 but was NOT in the
+  allowlist, so it silently fell back to the default document (bug caught and fixed);
+  Terraform / CI/CD entries relabeled as scope briefs.
+- Homepage umbrella note (EN/ZH) links the combined pack brief.
+- Retired the sre-runbooks import pipeline in AGENTS/CONTEXT: `content/imported/sre-runbooks/`
+  is now directly maintained public content (directory name kept for URL stability); the
+  source repository is archived. Authority split recorded: business truth in mizutech,
+  delivery truth in delivery runbook repos, public rendering here.
+
+## Verified
+
+- Browser verification: the unified brief renders in docs.html (EN + ZH); the day-2 brief now
+  renders instead of falling back; homepage umbrella link resolves (EN + ZH).
+- Sensitive-content scan on new/changed files: no prices, client names, lab project IDs, or
+  private endpoints; lab claim matches the delivery repos' checkpoint state.
+- No new dependencies or scripts.
+
+## Known Gaps
+
+- Old standalone Terraform / CI/CD briefs remain published as scope references; a future pass
+  may fold key content into the unified brief.
+
+## Next Actions
+
+- None for this thread; production-domain checkpoint numbering unaffected.
