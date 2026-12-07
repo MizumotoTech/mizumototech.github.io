@@ -13,7 +13,8 @@
     <meta property="og:description" content="De-identified case study: a read-only FinOps audit of a production GCP environment, with 0.00% reconciliation variance across full billing months, ~97% of spend mapped to owning services, 8 engineering recommendations prioritized by impact and risk, and ~57% / ~62% lower log ingestion (production / staging) after logging adjustments.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://www.mizumoto.tech/case-studies/finops-cost-audit/">
-    <link rel="icon" type="image/png" href="../../sales/assets/mizumototech_logo.png">
+    <link rel="icon" type="image/svg+xml" href="../../assets/pic/mizumoto-tech-icon.svg">
+    <link rel="apple-touch-icon" href="../../assets/pic/mizumoto-tech-touch-icon.png">
     <link rel="stylesheet" href="../../assets/css/site.css">
     <style>
       /* Case-study article layout on top of site tokens. */
@@ -24,8 +25,7 @@
         background: rgba(255, 255, 255, 0.82); backdrop-filter: blur(10px);
         border-bottom: 1px solid var(--line);
       }
-      .cs-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--ink-strong); text-decoration: none; }
-      .cs-brand img { width: 26px; height: 26px; border-radius: 6px; }
+      .cs-brand { display: flex; align-items: center; min-height: 26px; }
       .cs-header nav { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; }
       .cs-header nav a { color: var(--muted-strong); text-decoration: none; }
       .cs-header nav a:hover { color: var(--accent-strong); }
@@ -74,8 +74,7 @@
   <body>
     <header class="cs-header">
       <a class="cs-brand" href="../../index.html">
-        <img src="../../sales/assets/mizumototech_logo.png" alt="">
-        <span>Mizumoto Tech</span>
+        <img class="brand-wordmark" src="../../assets/pic/mizumoto-tech-wordmark.svg" alt="Mizumoto Tech home" width="7114" height="834">
       </a>
       <nav aria-label="Case study navigation">
         <a href="../../index.html#services">Service Packs</a>

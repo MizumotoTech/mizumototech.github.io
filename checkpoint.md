@@ -612,3 +612,14 @@
   collapsed and expanded. Mouse, keyboard, saved preference, and mobile hiding checks passed.
 - Eight contact submissions passed against the Pages Function with mocked Turnstile and D1.
   Both Day-2 briefs and all four template links resolved in the local Docs harness.
+
+# Checkpoint 014 - Website Wordmark (2026-12-07)
+
+The English and Chinese homepages, Docs, and the FinOps case study now use the
+approved Source Serif 4 Bold SVG wordmark. The active pages use a matching M
+favicon and Apple touch icon. The wordmark has a transparent background and
+fixed dark lettering for the site's light headers.
+
+Chromium loaded the new assets and verified header layout at 320, 390, 920,
+921, and 1280 pixels with the system dark preference emulated. The current
+sales sheet also loaded with the new icon links.
