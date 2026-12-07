@@ -2,9 +2,9 @@
 
 ## Current Status
 
-Production `https://www.mizumoto.tech` is served via Cloudflare Pages (operator-confirmed, 2026-07-11).
+The site operator is 水本云科技（武汉）有限公司 (Mizumoto Cloud Technology (Wuhan) Co., Ltd.), confirmed on 2026-12-07. Cloudflare Pages serves production at `https://www.mizumoto.tech`. The GitHub Pages deployment workflow also runs, and its default domain redirects to the production site.
 
-The contact path is live on the main site: a same-origin `/api/contact` Pages Function with validation, Turnstile, honeypot, and notification delivery (see `checkpoint.md`, checkpoints 001–009). Remaining contact-path gaps are tracked in `checkpoint.md` Known Gaps.
+The same-origin `/api/contact` Pages Function is live. It validates the submission and verifies Turnstile, records the inquiry in D1, and attempts an internal Telegram notification on a best-effort basis. The retention and deletion policy is pending. See `checkpoint.md` for verification and open items.
 
 This repository remains a public, static-site-focused website repository. All changes must be safe for public release.
 
@@ -14,8 +14,8 @@ This repository remains a public, static-site-focused website repository. All ch
 - Keep the existing public site behavior stable while migration work is staged.
 - Implement the contact path on the main site, not as a separate `contact.mizumoto.tech` mini-site.
 - Use a same-origin contact endpoint such as `/api/contact`.
-- Add Cloudflare Turnstile later with server-side validation.
-- Add email delivery later through a Cloudflare-compatible email sending path or another explicitly chosen provider.
+- Verify Cloudflare Turnstile server-side before storing inquiries.
+- Evaluate any future email delivery separately from the live contact path.
 - Avoid exposing a real personal email address.
 - Keep each migration step small, reviewable, and reversible.
 

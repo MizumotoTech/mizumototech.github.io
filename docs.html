@@ -56,6 +56,7 @@
             ['Architecture Review Pack', 'content/imported/sre-runbooks/services/architecture-review-pack.md'],
             ['Terraform Foundation Pack', 'content/imported/sre-runbooks/services/terraform-foundation-pack.md'],
             ['CI/CD Bootstrap Pack', 'content/imported/sre-runbooks/services/cicd-bootstrap-pack.md'],
+            ['Runbook & Handover', 'content/imported/sre-runbooks/services/day-2-operations-handover-pack.md'],
             ['Cloud Cost Hygiene Pack', 'content/imported/sre-runbooks/services/cost-hygiene-pack.md']
           ]
         },
@@ -65,6 +66,7 @@
             ['架构评审服务包', 'content/imported/sre-runbooks/services/architecture-review-pack_zh.md'],
             ['Terraform 基础环境服务包', 'content/imported/sre-runbooks/services/terraform-foundation-pack_zh.md'],
             ['CI/CD 启动服务包', 'content/imported/sre-runbooks/services/cicd-bootstrap-pack_zh.md'],
+            ['Runbook 与运维交接', 'content/imported/sre-runbooks/services/day-2-operations-handover-pack_zh.md'],
             ['云成本卫生服务包', 'content/imported/sre-runbooks/services/cost-hygiene-pack_zh.md']
           ]
         },
@@ -91,6 +93,7 @@
       const defaultPath = 'content/imported/sre-runbooks/docs/service-positioning.md';
       const requestedPath = new URLSearchParams(window.location.search).get('doc') || defaultPath;
       const activePath = allowedPaths.has(requestedPath) ? requestedPath : defaultPath;
+      const activeDocUrl = new URL(activePath, window.location.href);
       const docList = document.querySelector('#doc-list');
       const status = document.querySelector('#doc-status');
       const content = document.querySelector('#doc-content');
@@ -99,16 +102,36 @@
       const escapeHtml = (value) =>
         value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
+      const docHref = (path) => `docs.html?doc=${encodeURIComponent(path)}`;
+
+      const renderDocLink = (text, label, reference) => {
+        try {
+          const target = new URL(reference, activeDocUrl);
+          const path = target.pathname.slice(1);
+          if (target.origin === activeDocUrl.origin && target.protocol === activeDocUrl.protocol &&
+              !target.search && !target.hash && allowedPaths.has(path)) {
+            return `<a href="${docHref(path)}">${escapeHtml(label)}</a>`;
+          }
+        } catch {
+          // Invalid URLs fall back to plain text.
+        }
+        return escapeHtml(text);
+      };
+
       const inlineMarkdown = (value) => {
-        const codeSpans = [];
-        const marked = value.replace(/`([^`]+)`/g, (_, code) => {
-          const index = codeSpans.push(`<code>${escapeHtml(code)}</code>`) - 1;
+        const spans = [];
+        const inlinePattern = /`([^`]+)`|\[([^\[\]\r\n]+)\]\(([^()\s]+)\)/g;
+        const marked = value.replace(inlinePattern, (text, code, label, reference) => {
+          const html = code === undefined
+            ? renderDocLink(text, label, reference)
+            : `<code>${escapeHtml(code)}</code>`;
+          const index = spans.push(html) - 1;
           return `\u0000${index}\u0000`;
         });
 
         return escapeHtml(marked)
           .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-          .replace(/\u0000(\d+)\u0000/g, (_, index) => codeSpans[Number(index)]);
+          .replace(/\u0000(\d+)\u0000/g, (text, index) => spans[Number(index)] ?? text);
       };
 
       const appendParagraph = (root, lines) => {
@@ -232,7 +255,7 @@
         group.items.forEach(([label, path]) => {
           const item = document.createElement('li');
           const link = document.createElement('a');
-          link.href = `docs.html?doc=${encodeURIComponent(path)}`;
+          link.href = docHref(path);
           link.textContent = label;
           if (path === activePath) {
             link.setAttribute('aria-current', 'page');

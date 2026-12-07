@@ -527,7 +527,8 @@
 ## Verified
 
 - Browser verification (local, EN + ZH): three-card grid renders with the umbrella note;
-  card links resolve to existing imported briefs; contact select shows the new option.
+  card links point to existing imported files, and the contact select shows the new option.
+  The Day-2 reader fallback was identified and fixed in Checkpoint 011.
 - Sensitive-content scan over touched files: no client names, internal endpoints, or
   non-public facts; lab claim matches the runbook repos' checkpoint state.
 - No new dependencies, scripts, or backend changes.
@@ -541,3 +542,28 @@
 ## Next Actions
 
 - Optional: unified launch-and-handover pack brief via the import flow.
+
+# Checkpoint 011 - Tier 1 Website Facts and Links (2026-12-07)
+
+## Produced
+
+- Aligned the bilingual site operator and contact consent with the confirmed registered name.
+- Added both Day-2 briefs to the Docs allowlist. Relative Markdown links now resolve from the
+  active document and open the Docs reader when the target is allowlisted.
+- Aligned homepage metadata and sales redirects with the canonical `www.mizumoto.tech` URLs.
+- Recorded both deployment paths and the live contact flow from Turnstile to D1 to a
+  best-effort Telegram notification.
+
+## Verified
+
+- A local Node harness reproduced the original fallback to the English service positioning
+  brief. Both homepage links now open their respective Day-2 briefs, and all four template
+  links open allowlisted documents. Unsafe and unlisted targets remain escaped text.
+- The same harness checked the bilingual consent and Tokyo location copy, homepage metadata,
+  and both sales redirects. The production extensionless sales URL returned the sales sheet
+  directly. The GitHub Pages build and deploy jobs for the baseline completed successfully.
+- `git diff --check` passed. The worktree contains no obsolete company name or pricing draft references.
+
+## Known Gaps
+
+- The contact data retention and deletion policy is pending.

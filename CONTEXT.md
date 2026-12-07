@@ -7,20 +7,21 @@
 - **Scoped delivery**: bounded work with explicit outputs, review points, and handover expectations.
 - **Reviewable engineering assets**: artifacts such as Terraform changes, CI/CD workflow updates, runbooks, review reports, risk notes, and handover documents that can be inspected and transferred.
 - **Handover-ready cloud foundations**: GCP, GKE, Terraform, CI/CD, runbook, observability, and cost hygiene work prepared for ongoing operation by the client or partner team.
-- **Contact path**: the full route from the public website contact UI to server-side validation and email delivery.
+- **Contact path**: the route from the public form through server-side Turnstile verification, D1 storage, and best-effort Telegram notification.
 - **Same-origin endpoint**: an API route served from the main website origin, preferably `/api/contact`.
 - **Turnstile**: Cloudflare anti-spam validation to be verified server-side before accepting contact submissions.
 
 ## Current Repo and Site Facts
 
 - This repository hosts the public website for `mizumoto.tech`.
+- The site operator is 水本云科技（武汉）有限公司 (Mizumoto Cloud Technology (Wuhan) Co., Ltd.), confirmed on 2026-12-07.
 - The site is currently static-site friendly.
 - The root contains `index.html`, `docs.html`, `zh.html`, `CNAME`, `AGENTS.md`, `assets/`, `content/`, `docs/`, and `sales/`.
 - There is no root `README.md` at the time of this checkpoint.
 - `index.html` is the main English page.
 - `zh.html` is the Chinese page.
 - `docs.html` renders approved public Markdown documents from the imported public-safe content area.
-- The contact section is a working form (same-origin endpoint + Turnstile; see `checkpoint.md`).
+- The contact form is live at the same-origin `/api/contact` endpoint. See `checkpoint.md` for verification and open items.
 
 ## Repository Role and Boundaries
 
@@ -52,12 +53,11 @@
 ## Cloudflare Migration Facts
 
 - Production `https://www.mizumoto.tech` is served via Cloudflare Pages (operator-confirmed, 2026-07-11).
-- The contact path (same-origin `/api/contact` Pages Function + Turnstile + notification delivery) is live; see `checkpoint.md`.
 - Email migration or email routing changes must still be handled separately from site changes.
 
 ## Deployment and Workflow Facts
 
-- The repository currently includes a GitHub Pages workflow at `.github/workflows/pages.yml`.
+- Both Cloudflare Pages and GitHub Pages deploy the site. Cloudflare Pages serves the production domain, and GitHub Pages deploys through `.github/workflows/pages.yml` and redirects its default domain to `www.mizumoto.tech`.
 - The existing Pages workflow uses minimal deployment permissions: `contents: read`, `pages: write`, and `id-token: write`.
 - Public repository workflows must not gain permissions or tokens that can read private repositories.
 - Public repository workflows must not push to `main` unless a separate approved design explicitly requires it.
@@ -65,18 +65,16 @@
 - Before merging public website changes, check that the site builds or previews, configured lint passes if present, changed files have been searched for sensitive content, public copy is accurate, and domain or deployment settings are not unintentionally changed.
 - If unsafe or incorrect content is published, revert the public repository change that introduced it. Do not roll back by pulling from or overwriting with a private repository.
 
-## Contact Form Target Architecture
+## Contact Form Architecture
 
 - The contact path should live on the main site.
 - Do not build a separate `contact.mizumoto.tech` mini-site for the contact path.
 - The preferred endpoint is a same-origin route such as `/api/contact`.
 - The contact frontend should submit to the same-origin endpoint.
 - Server-side validation should reject malformed, oversized, or incomplete submissions.
-- Cloudflare Turnstile is the preferred anti-spam direction.
-- Turnstile validation must be performed server-side.
-- Email delivery should be added only after the endpoint and validation path are clear.
-- Email delivery must avoid exposing a real personal email address.
-- The implementation should avoid storing contact submissions unless an explicit storage requirement is approved later.
+- The Pages Function verifies Turnstile server-side before storing an inquiry in D1. It then attempts an internal Telegram notification on a best-effort basis.
+- The retention and deletion policy for contact data is pending.
+- Any future email delivery must avoid exposing a real personal email address.
 
 ## Business Positioning Discipline
 
@@ -116,4 +114,3 @@
 - Prefer small pull-request-sized changes with clear acceptance criteria.
 - Preserve the distinction between public website presentation and private business operations.
 - When uncertain whether a detail is public-safe, leave it out and ask for clarification.
-- For the next task, define success as a working main-site contact form path staged before DNS migration.
