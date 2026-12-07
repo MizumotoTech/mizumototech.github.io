@@ -250,7 +250,7 @@ h3 {
   box-shadow: 0 18px 48px rgba(12, 24, 44, 0.11);
   backdrop-filter: blur(16px);
   transform: translateY(-50%);
-  transition: width 180ms ease, padding 180ms ease;
+  transition: none;
 }
 
 .indicator-toggle {
@@ -430,6 +430,7 @@ h3 {
   grid-template-columns: minmax(0, 1.04fr) minmax(360px, 0.96fr);
   gap: 54px;
   align-items: center;
+  transition: none;
 }
 
 .hero-content {
@@ -1788,8 +1789,8 @@ h3 {
   line-height: 1.65;
 }
 
-@media (min-width: 861px) {
-  .section-indicator {
+@media (width > 920px) {
+  .section-indicator[data-collapsed] {
     display: flex;
   }
 }
@@ -1805,9 +1806,15 @@ h3 {
   }
 }
 
-@media (min-width: 1181px) and (max-width: 1535px) {
+@media (1180px < width < 1536px) {
+  .hero-inner {
+    /* Keep the title at least 16px beyond the compact rail's toggle. */
+    padding-left: clamp(0px, calc(94px - (100vw - var(--max-width)) / 2), 46px);
+  }
+
   body[data-indicator-collapsed="false"] .hero-inner {
-    padding-left: 118px;
+    /* Preserve the expanded layout where it already clears the toggle. */
+    padding-left: clamp(118px, calc(220px - (100vw - var(--max-width)) / 2), 172px);
   }
 
   body[data-indicator-collapsed="false"] .section {
@@ -1830,6 +1837,12 @@ h3 {
 
   body[data-indicator-collapsed="false"] .capability-inner {
     padding-left: 134px;
+  }
+}
+
+@media (920px < width <= 1180px) {
+  .hero-inner {
+    padding-left: 54px;
   }
 }
 
@@ -1913,10 +1926,6 @@ h3 {
 
   .nav-actions {
     flex: 0 0 auto;
-  }
-
-  .section-indicator {
-    display: none;
   }
 
   .hero {

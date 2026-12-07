@@ -556,7 +556,9 @@
       };
 
       const savedIndicatorState = localStorage.getItem(indicatorStorageKey);
-      setIndicatorCollapsed(savedIndicatorState === 'true');
+      setIndicatorCollapsed(
+        savedIndicatorState === null ? window.innerWidth < 1480 : savedIndicatorState === 'true'
+      );
 
       if (indicatorToggle) {
         indicatorToggle.addEventListener('click', () => {

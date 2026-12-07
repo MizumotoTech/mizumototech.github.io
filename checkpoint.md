@@ -592,3 +592,23 @@
 
 - Changes to `case-studies/finops-cost-audit/` are pending a founder decision. The case study
   is unchanged in this commit.
+
+# Checkpoint 013 - Tier 2B FinOps Case Study and Homepage Rail (2026-12-07)
+
+## Produced
+
+- The case study describes the founder's read-only audit of a de-identified production GCP
+  environment. It reports 0.00% reconciliation variance across full billing months, about 97%
+  of spend mapped to owning services, eight recommendations prioritized by impact and risk,
+  and about 57% lower production and 62% lower staging log ingestion after logging adjustments.
+- The English and Chinese homepages default to a collapsed section rail below 1480px and an
+  expanded rail at 1480px and above. The toggle keeps its saved preference, and the hero title
+  has clearance in both states.
+
+## Verified
+
+- Local Chromium checks passed on both homepages at nine viewport widths, including 1280px
+  and both sides of 1480px. At 1280px the rail and toggle clear the hero title by 16px when
+  collapsed and expanded. Mouse, keyboard, saved preference, and mobile hiding checks passed.
+- Eight contact submissions passed against the Pages Function with mocked Turnstile and D1.
+  Both Day-2 briefs and all four template links resolved in the local Docs harness.

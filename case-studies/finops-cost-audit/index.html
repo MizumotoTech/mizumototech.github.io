@@ -3,12 +3,16 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Case Study — GCP FinOps Cost Audit | Mizumoto Tech</title>
+    <title>Case Study — Read-Only GCP FinOps Cost Audit | Mizumoto Tech</title>
     <meta
       name="description"
-      content="De-identified case study: a read-only GCP cost audit — reconciled to the billing export, allocated by owner, risk-reviewed. Eight recommendations accepted; the first shipped change was billing-measured and beat its estimate."
+      content="De-identified case study: a read-only FinOps audit of a production GCP environment, with 0.00% reconciliation variance across full billing months, ~97% of spend mapped to owning services, 8 engineering recommendations prioritized by impact and risk, and ~57% / ~62% lower log ingestion (production / staging) after logging adjustments."
     >
     <link rel="canonical" href="https://www.mizumoto.tech/case-studies/finops-cost-audit/">
+    <meta property="og:title" content="Case Study — Read-Only GCP FinOps Cost Audit | Mizumoto Tech">
+    <meta property="og:description" content="De-identified case study: a read-only FinOps audit of a production GCP environment, with 0.00% reconciliation variance across full billing months, ~97% of spend mapped to owning services, 8 engineering recommendations prioritized by impact and risk, and ~57% / ~62% lower log ingestion (production / staging) after logging adjustments.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.mizumoto.tech/case-studies/finops-cost-audit/">
     <link rel="icon" type="image/png" href="../../sales/assets/mizumototech_logo.png">
     <link rel="stylesheet" href="../../assets/css/site.css">
     <style>
@@ -75,7 +79,7 @@
       </a>
       <nav aria-label="Case study navigation">
         <a href="../../index.html#services">Service Packs</a>
-        <a href="../../docs.html?doc=content%2Fimported%2Fsre-runbooks%2Fservices%2Fcost-hygiene-pack.md">Cost Hygiene Pack</a>
+        <a href="../../docs.html?doc=content%2Fimported%2Fsre-runbooks%2Fservices%2Fcost-hygiene-pack.md">Audit brief</a>
         <a href="../../index.html#contact">Contact</a>
       </nav>
     </header>
@@ -84,159 +88,154 @@
       <article>
         <section class="cs-hero">
           <p class="eyebrow">Case Study · Cloud Cost Hygiene</p>
-          <h1>A read-only GCP cost audit that ended in billing-measured savings.</h1>
+          <h1>A read-only GCP FinOps cost audit of a production environment.</h1>
           <p class="lede">
-            A product company running on Google Cloud needed a clear, owner-by-owner view of rising
-            spend — and recommendations safe enough to act on. We delivered a reconciled, risk-reviewed
-            audit. Every recommendation was accepted into the engineering backlog, and the first
-            shipped change was measured against the billing export — it beat its estimate.
+            The founder of Mizumoto Tech audited a de-identified production Google Cloud environment
+            using the company's read-only FinOps workflow. The audit reconciled cost to the billing export,
+            mapped spend to owning services, and produced eight engineering recommendations prioritized
+            by impact and risk. After logging adjustments, measured log ingestion fell about 57% in
+            production and about 62% in staging.
           </p>
 
           <div class="cs-facts" aria-label="Key results">
-            <div class="cs-fact"><strong>0.00%</strong><span>reconciliation gap vs the official billing export (complete months)</span></div>
-            <div class="cs-fact"><strong>~97%</strong><span>of spend mapped to a named owner</span></div>
-            <div class="cs-fact"><strong>8 / 8</strong><span>recommendations accepted into the engineering backlog</span></div>
-            <div class="cs-fact"><strong>−57% / −62%</strong><span>log ingestion (prod / staging), billing-measured after the first shipped change</span></div>
+            <div class="cs-fact"><strong>0.00%</strong><span>reconciliation variance against the billing export across full billing months</span></div>
+            <div class="cs-fact"><strong>~97%</strong><span>of spend mapped to owning services</span></div>
+            <div class="cs-fact"><strong>8</strong><span>engineering recommendations prioritized by impact and risk</span></div>
+            <div class="cs-fact"><strong>−57% / −62%</strong><span>measured log ingestion (production / staging) after logging adjustments</span></div>
           </div>
 
           <p class="cs-deid">
-            <strong>De-identified.</strong> The client is anonymized and absolute spend is withheld;
-            figures are shown as percentages or indexed values. The findings and outcomes are real and
-            were validated read-only against the client's own billing export.
+            <strong>De-identified.</strong> Environment details are anonymized and absolute spend is
+            withheld. Figures are normalized as percentages or indexed values. All analysis was
+            read-only.
           </p>
         </section>
 
         <h2>The situation</h2>
         <p>
-          Cloud spend was rising, with only ~3 months of usable billing history (GCP's export has no
-          backfill), no dedicated FinOps function, and no board-credible way to answer <em>where the
-          money goes, whose it is, and what is safe to act on</em>. GCP's native labels carried only
-          machine metadata — business ownership wasn't derivable from the console.
+          The billing export held about three months of usable history. The audit set out to answer
+          three questions: <em>where the spend goes, which service owns it, and which changes are safe
+          to make</em>. Native GCP labels carried machine metadata only, so ownership came from service
+          ownership records.
         </p>
 
-        <h2>What we did — and why the numbers can be trusted</h2>
+        <h2>Method</h2>
         <ul>
-          <li><strong>Reconciled first.</strong> The normalized cost model ties out to the official export
-            at <strong>0.00%</strong> on complete months. Nothing downstream is reported until it reconciles.</li>
-          <li><strong>Allocated by business dimensions.</strong> Project → environment → owner, via an
-            ownership map confirmed with the client; <strong>~97%</strong> of spend resolved to a named owner.</li>
-          <li><strong>Separated real cost from FX.</strong> GCP prices in USD; the client settles in JPY —
-            the two trends are decomposed so currency movement can't hide the real one.</li>
-          <li><strong>Netted commitments.</strong> Savings were reported net of committed-use coverage —
-            no phantom savings that a commitment would strand.</li>
-          <li><strong>Read-only, least-privilege.</strong> No billing-admin, no IAM-admin, no resource
-            changes. Privileged setup stayed client-side via a guided runbook.</li>
+          <li><strong>Reconciled first.</strong> The normalized cost model reconciles to the billing export
+            with <strong>0.00%</strong> variance across full billing months. Downstream analysis starts
+            after reconciliation.</li>
+          <li><strong>Allocated to owning services.</strong> Project → environment → owning service, using
+            service ownership records; <strong>~97%</strong> of spend mapped to an owning service.</li>
+          <li><strong>Separated cost from exchange-rate effects.</strong> The bill trend was decomposed into
+            exchange-rate effect and exchange-rate-adjusted cost, so each is reported on its own.</li>
+          <li><strong>Netted commitments.</strong> Potential reductions were assessed net of existing
+            committed-use discount coverage.</li>
+          <li><strong>Read-only, least-privilege.</strong> No billing-admin or IAM-admin roles and no
+            resource changes. Privileged setup steps were run by the system owner from a guided runbook.</li>
         </ul>
 
         <h2>Where the money goes</h2>
         <figure>
           <img src="charts/01-cost-drivers.png" alt="Donut chart of cost drivers: managed databases about 34 percent, Kubernetes about 25 percent, logging about 15 percent, everything else 26 percent" width="840" height="700">
-          <figcaption>Three line items drove most of the bill. Illustrative, de-identified chart; regenerated per engagement from the client's own data.</figcaption>
+          <figcaption>Three cost categories made up about 74% of spend. De-identified; shares of total spend.</figcaption>
         </figure>
 
-        <h2>Finding 1 — the bill looked flat; real cost was falling</h2>
+        <h2>Finding 1 — the bill was flat while adjusted cost declined</h2>
         <p>
-          The headline bill barely moved. FX decomposition showed a weakening settlement currency was
-          masking a genuine <strong>~7% real decline</strong>. Without separating the two, a flat bill reads as
-          "nothing changed" — and an earlier optimization that was actually working goes unnoticed.
+          The bill total stayed roughly flat over the period. Separating the exchange-rate effect showed
+          an underlying <strong>~7% decline</strong> in exchange-rate-adjusted cost that the flat bill
+          total masked.
         </p>
         <figure>
-          <img src="charts/03-fx-masking.png" alt="Line chart: nominal bill flat while FX-adjusted real cost falls about 7 percent over three months" width="980" height="630">
-          <figcaption>Headline (nominal) vs FX-adjusted real cost, indexed to the first month.</figcaption>
+          <img src="charts/03-fx-masking.png" alt="Line chart: bill total flat while exchange-rate-adjusted cost falls about 7 percent over three months" width="980" height="630">
+          <figcaption>Bill total and exchange-rate-adjusted cost, indexed to the first month.</figcaption>
         </figure>
 
         <h2>Finding 2 — the biggest driver was mostly uncommitted</h2>
         <p>
-          The database fleet was the top cost, but only <strong>~19%</strong> of its steady-state spend was
-          covered by committed-use discounts — <strong>~81% ran on-demand</strong>. That gap was the single
-          largest directional saving. We did <em>not</em> turn it into a naive "buy a 3-year commitment"
-          line: the recommendation carried the multi-year-lock risk, a "3-month baseline is too short
-          for a multi-year decision" caveat, and the observation that existing commitments were already
-          ~100% utilized (healthy — nothing to claw back).
+          The managed database fleet was the largest cost driver. Committed-use discounts covered
+          <strong>~19%</strong> of its steady-state spend, and <strong>~81% ran at on-demand rates</strong>,
+          making this the largest directional reduction opportunity. The recommendation
+          records the multi-year commitment risk, notes that a three-month baseline is short for a
+          multi-year decision, and notes that existing commitments were already about 100% utilized.
         </p>
         <figure>
           <img src="charts/02-cud-coverage.png" alt="Donut chart: 19 percent of database spend covered by commitments, 81 percent uncommitted headroom" width="840" height="700">
           <figcaption>Commitment coverage of the top cost driver.</figcaption>
         </figure>
 
-        <h2>Finding 3 — rightsizing with judgment, not a blunt cut</h2>
+        <h2>Finding 3 — targeted rightsizing recommendations</h2>
         <ul>
-          <li><strong>Database replicas</strong> were provisioned at 8 vCPU but peaked around ~2.5% CPU —
-            the fix cuts vCPU while <em>keeping memory</em> (the real constraint). A CPU-only view would
-            have mis-sized it and risked an incident.</li>
-          <li><strong>One gateway workload ran 17 replicas at ~1% request utilization</strong> — genuine
-            over-provisioning. But <strong>pod-level analysis</strong> showed other "idle-looking" workloads
-            were healthy; their low averages were an artifact of pod churn. We rightsized only the clear
-            case and referred the load-distribution question to an architecture review instead of
-            cutting blind.</li>
-          <li><strong>A small BI database at ~100% memory</strong> got the <em>cheapest effective</em> path
-            first (scheduling, consolidation) — not a reflexive, billable upsize.</li>
+          <li><strong>Database replicas</strong> were provisioned at 8 vCPU and peaked at about 2.5% CPU.
+            The recommendation reduces vCPU while <em>keeping memory</em>, which was the binding
+            constraint.</li>
+          <li><strong>One gateway workload ran 17 replicas using about 1.5% of its requested CPU</strong>;
+            the recommendation is to rightsize it. <strong>Pod-level analysis</strong> showed that other workloads with
+            low average utilization were healthy; their low averages reflected pod churn. The
+            load-distribution question for those workloads was referred to an architecture review.</li>
+          <li><strong>A small BI database at ~100% memory</strong> was assigned the lowest-cost effective path
+            first: scheduling and consolidation before any upsize.</li>
         </ul>
         <figure>
-          <img src="charts/05-overprovisioning.png" alt="Bar chart comparing provisioned capacity 100 percent versus actually used about 1.5 percent" width="840" height="590">
-          <figcaption>One workload: ~99% provisioning headroom — the clear case we did recommend cutting.</figcaption>
+          <img src="charts/05-overprovisioning.png" alt="Bar chart of gateway CPU as a percentage of requested CPU: provisioned 100 percent, used about 1.5 percent, about 99 percent headroom" width="840" height="590">
+          <figcaption>Gateway workload CPU usage relative to requested CPU: about 1.5% used, about 99% headroom (rounded). Recommendation: rightsize the workload.</figcaption>
         </figure>
 
-        <h2>Finding 4 — a quiet, compounding logging cost (and the wrong obvious fix)</h2>
+        <h2>Finding 4 — logging cost followed ingested volume</h2>
         <p>
-          A single SKU was ~99.99% of logging cost, ~91% concentrated in production, creeping up ~7%
-          month over month. The catch: Cloud Logging is priced on <strong>ingestion</strong>, not retention —
-          the SKU name ("Log Storage cost") points intuition the wrong way. Shortening retention would
-          have done <em>nothing</em>. The effective lever was to <strong>stop ingesting the noise</strong>
-          (exclusion filters on the default sink), route might-need-later logs to cold storage, and keep
-          ERROR/WARNING intact.
+          One SKU accounted for ~99.99% of logging cost, with ~91% in production and growth of about 7%
+          month over month. That SKU is billed on log volume ingested into the log bucket; extended
+          retention is billed separately. The recommended lever was to
+          <strong>reduce ingested volume</strong>: exclusion filters on the default sink for low-value logs,
+          routing logs that may be needed later to cold storage, and keeping ERROR and WARNING logs
+          intact.
         </p>
 
         <h2>Directional potential by lever</h2>
         <figure>
           <img src="charts/04-potential-by-lever.png" alt="Horizontal bars of directional reduction percentage by lever: commitment expansion, logging hygiene, database rightsizing, Kubernetes rightsizing" width="980" height="630">
-          <figcaption>Each lever owner-validated before any action; impact stated as a directional range, not a promise.</figcaption>
+          <figcaption>Directional reduction estimates by lever, used to prioritize recommendations by impact and risk.</figcaption>
         </figure>
 
-        <h2>The outcome — a loop that closed</h2>
+        <h2>Outcome</h2>
         <p>
-          All <strong>eight substantive recommendations were acknowledged by the system owners and accepted
-          into the engineering backlog</strong>. Trivial-but-risky items (a few idle reserved IPs worth a few
-          dollars a month) were deliberately <em>held</em> — releasing them costs more in churn and risk than
-          the saving.
+          The audit produced <strong>eight engineering recommendations, prioritized by impact and
+          risk</strong>, for the system owner. Low-value items whose change risk outweighed the benefit,
+          such as a few idle reserved IP addresses, were recorded with a hold recommendation.
         </p>
         <p>
-          It didn't stop at "recommended". The logging recommendation shipped, and was then measured
-          against the billing export: <strong>log ingestion fell ~57% (production) and ~62% (staging)</strong>,
-          with the realized monthly saving coming in <strong>above the directional estimate</strong>. Candidate →
-          owner-validated → shipped → <strong>billing-confirmed</strong>.
+          After logging adjustments, <strong>measured log ingestion fell ~57% in production and ~62% in
+          staging</strong>.
         </p>
-        <figure>
-          <img src="charts/06-estimate-vs-measured.png" alt="Bar chart: realized saving indexed at 116 versus directional estimate at 100 — plus 16 percent versus estimate" width="840" height="590">
-          <figcaption>Realized saving vs the directional estimate, indexed (estimate = 100).</figcaption>
-        </figure>
 
-        <h2>Why this beats a console screenshot</h2>
+        <h2>What the workflow delivers</h2>
         <ul>
-          <li><strong>Business allocation &amp; ownership</strong> — the console doesn't know your org chart.</li>
-          <li><strong>Risk-reviewed proposals</strong> — multi-year-lock framing, downtime flags,
-            net-of-commitment savings, and the judgment to <em>not</em> push a trivial-but-risky "saving".</li>
-          <li><strong>A reconciled, auditable artifact</strong> — a packaged report that ties to the official
-            export, not a screenshot.</li>
-          <li><strong>Doing, not just knowing</strong> — a monthly cadence a small team won't run themselves.</li>
+          <li><strong>Service allocation and ownership</strong> — spend mapped to owning services using
+            service ownership records.</li>
+          <li><strong>Risk-reviewed recommendations</strong> — multi-year commitment risk, downtime flags,
+            net-of-commitment assessment, and hold recommendations for low-value, higher-risk items.</li>
+          <li><strong>A reconciled, auditable report</strong> — a packaged report that reconciles to the
+            read-only billing export.</li>
+          <li><strong>Repeatability</strong> — the same read-only workflow can be re-run against later
+            billing months.</li>
         </ul>
 
         <div class="cs-cta">
           <div>
             <strong>Want this view of your own GCP spend?</strong>
-            <p>Start with a scoped, read-only Cloud Cost Hygiene review — reconciled to your billing
-              export, allocated to your owners, and risk-reviewed before anything is proposed.</p>
+            <p>Start with a scoped, read-only GCP FinOps Cost Audit — reconciled to your billing
+              export, allocated to owning services, and prioritized by impact and risk.</p>
           </div>
           <div class="cs-cta-actions">
-            <a class="cs-btn primary" href="../../index.html#contact">Request a scoped review</a>
-            <a class="cs-btn ghost" href="../../docs.html?doc=content%2Fimported%2Fsre-runbooks%2Fservices%2Fcost-hygiene-pack.md">Read the pack brief</a>
+            <a class="cs-btn primary" href="/#contact">Discuss your GCP scope</a>
+            <a class="cs-btn ghost" href="../../docs.html?doc=content%2Fimported%2Fsre-runbooks%2Fservices%2Fcost-hygiene-pack.md">Read the public brief</a>
           </div>
         </div>
       </article>
     </main>
 
     <footer class="cs-footer">
-      <span>&copy; 2026 Mizumoto Tech. De-identified case study; figures shown as percentages or indexed values.</span>
+      <span>&copy; 2026 Mizumoto Tech. Site operator: Mizumoto Cloud Technology (Wuhan) Co., Ltd. De-identified case study; figures normalized as percentages or indexed values.</span>
       <span><a href="../../index.html">Home</a> · <a href="../../index.html#services">Service Packs</a> · <a href="../../index.html#contact">Contact</a></span>
     </footer>
   </body>
