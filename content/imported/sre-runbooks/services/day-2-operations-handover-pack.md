@@ -155,11 +155,9 @@ Illustrative milestones:
 ## Optional Add-ons
 
 - CI/CD Bootstrap Pack follow-up.
-- Architecture Review Pack follow-up.
 - Time-boxed automation for high-value manual checks.
 
 ## Related Packs
 
-- Architecture Review Pack
 - CI/CD Bootstrap Pack
 - Terraform Foundation Pack

@@ -6,21 +6,22 @@ Mizumoto Tech 面向成长型团队提供跨境云可靠性工程服务，以日
 判断、国内低敏协同和可审计交付资产，帮助客户降低云基础设施、发布流程、
 成本治理和运维交接风险。
 
-## 服务范围（v0.2）
+## 服务范围
 
-### 入口评审
+### 主要服务
 
-1. Cloud Cost Hygiene Pack
-2. Architecture Review Pack
+1. GCP FinOps 成本审计
+2. Launch Bootstrap（范围参考：Terraform Foundation Pack 与 CI/CD
+   Bootstrap Pack）
 
-### 实施服务包
+### 按需提供
 
-1. Terraform Foundation Pack
-2. CI/CD Bootstrap Pack
+1. 面向已有系统的 Runbook 与运维交接（说明文档：Day-2 Operations
+   Handover Pack）
 
-### 运维可交接性服务包
+### 暂停
 
-1. Day-2 Operations Handover Pack
+1. Architecture Review Pack——目前暂停，说明文档仅保留作历史参考。
 
 ### 后续持续服务
 
@@ -30,22 +31,23 @@ Mizumoto Tech 面向成长型团队提供跨境云可靠性工程服务，以日
 
 - Phase 1 阶段对外承诺以 GCP 为主。
 - 多云模式可以后续作为示例补充，但不作为初期服务承诺。
-- 每个实施服务包都必须包含基础 handover 交付物。
-- Day-2 Operations Handover Pack 面向已有系统的运维责任转移，不是把
-  基础项目交接另行收费。
+- GCP FinOps 成本审计使用只读权限，向系统负责人交付按优先级排序的书面建议。
+- Launch Bootstrap 包含基础运维交接。
+- 已有系统如需转交运维职责，可按需咨询 Runbook 与运维交接。
 - Monthly Technical Advisory 属于后续持续服务，需要单独约定小时数、响应
   预期和生产风险边界。
 
 ## 服务结果表述
 
-- 云成本卫生评审提供优先级清理候选项，帮助团队在进入深度 FinOps 之前先
-  识别明显浪费。
-- 架构评审提供可靠性风险画像，帮助团队先修关键问题，而不是堆积泛化建议。
-- Day-2 运维交接服务面向已有系统，使指定工程师可以依据文档完成只读检查、
-  triage 判断、升级触发和常规操作，而不依赖未文档化的口头经验。
-- 面向 `dev` / `stg` / `prd` 的 Terraform 基础搭建，帮助团队在不依赖
-  临时手工操作的前提下稳定创建环境。
-- 带安全发布流程的 CI/CD 启动搭建，让部署过程可重复、可评审、可回滚。
+- GCP FinOps 成本审计：为期一周的只读 GCP 账单与用量审计，提供支出核对、
+  成本驱动项、按优先级排序的书面建议及其风险与取舍，帮助团队自行决定
+  要做哪些成本调整。
+- Launch Bootstrap：固定范围的 GCP Terraform 基线、带审批门禁的 CI/CD
+  发布路径与基础运维交接，让环境创建稳定一致，部署过程可重复、可评审、
+  可回滚。
+- Runbook 与运维交接（按需提供）面向已有系统，使指定工程师可以依据文档
+  完成只读检查、triage 判断、升级触发和常规操作，而不依赖未文档化的口头
+  经验。
 
 ## 当前非主推（暂不作为核心售卖）
 

@@ -136,11 +136,9 @@
 ## 可选附加项
 
 - CI/CD Bootstrap Pack 跟进。
-- Architecture Review Pack 跟进。
 - 针对高价值手工检查的限时自动化。
 
 ## 关联服务包
 
-- Architecture Review Pack
 - CI/CD Bootstrap Pack
 - Terraform Foundation Pack

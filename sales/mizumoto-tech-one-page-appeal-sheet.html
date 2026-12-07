@@ -214,28 +214,6 @@
       line-height: 1.45;
     }
 
-    .product-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 20px;
-    }
-
-    .product-price {
-      font-size: 13px;
-      font-weight: 740;
-      color: var(--variant);
-    }
-
-    .product-timeline {
-      font-size: 12px;
-      color: var(--muted);
-      padding: 2px 8px;
-      border: 1px solid var(--line-soft);
-      border-radius: 4px;
-      background: var(--wash);
-    }
-
     .product-outputs {
       margin: 0;
       padding: 0;
@@ -318,14 +296,6 @@
       color: var(--ink-soft);
       font-size: 13px;
       line-height: 1.5;
-    }
-
-    .flow-boundary {
-      margin-top: -28px;
-      margin-bottom: 40px;
-      text-align: center;
-      font-size: 12px;
-      color: var(--muted);
     }
 
     /* Trust panel */
@@ -524,20 +494,6 @@
         margin-bottom: 8px;
       }
 
-      .product-meta {
-        margin-bottom: 10px;
-        gap: 4px;
-      }
-
-      .product-price {
-        font-size: 9pt;
-      }
-
-      .product-timeline {
-        font-size: 8pt;
-        padding: 1px 5px;
-      }
-
       .product-outputs {
         font-size: 8pt;
         line-height: 1.4;
@@ -595,11 +551,6 @@
       .flow-step p {
         font-size: 8pt;
         line-height: 1.3;
-      }
-
-      .flow-boundary {
-        margin: 4px 0 14px;
-        font-size: 8pt;
       }
 
       /* Trust panel */
@@ -733,7 +684,7 @@
       </p>
       <div class="hero-actions">
         <a class="button primary" href="/#contact">
-          Start with a scoped review
+          Discuss your GCP scope
         </a>
         <a class="button secondary" href="/#contact">
           Use the contact form
@@ -763,80 +714,62 @@
         </div>
       </div>
 
-      <!-- Entry product cards -->
-      <p class="eyebrow">Entry products</p>
+      <!-- Service cards -->
+      <p class="eyebrow">Services</p>
       <div class="product-grid">
 
         <!-- Card 1 -->
         <div class="product-card">
-          <h3>Cloud Cost Hygiene Review</h3>
+          <h3>GCP FinOps Cost Audit</h3>
           <p class="product-best">
             For teams watching GCP bills rise without a clear plan.
           </p>
-          <div class="product-meta">
-            <span class="product-price">USD 1.5k–3.5k</span>
-            <span class="product-timeline">About 1 week</span>
-          </div>
           <ul class="product-outputs">
-            <li>Cost risk &amp; waste assessment</li>
-            <li>Idle-resource &amp; over-provisioning report</li>
-            <li>Logs &amp; observability cost review</li>
-            <li>Label, budget &amp; alert recommendations</li>
-            <li>Prioritised cost-hygiene roadmap</li>
+            <li>One-week read-only GCP billing &amp; usage audit</li>
+            <li>Spend reconciliation</li>
+            <li>Cost drivers</li>
+            <li>Prioritized written recommendations</li>
+            <li>Risks &amp; trade-offs for each recommendation</li>
           </ul>
           <p class="product-note">
-            Proof: <a href="/case-studies/finops-cost-audit/">de-identified case study</a> —
-            8/8 recommendations accepted; the first shipped change was billing-measured and beat
-            its estimate.
+            Example: <a href="/case-studies/finops-cost-audit/">de-identified GCP FinOps case study</a>
           </p>
         </div>
 
         <!-- Card 2 -->
         <div class="product-card">
-          <h3>GCP Reliability &amp;<br>Architecture Review</h3>
+          <h3>Launch Bootstrap</h3>
           <p class="product-best">
-            For teams launching, scaling, or preparing for audit.
+            For teams preparing to launch on GCP or rebuilding their delivery path.
           </p>
-          <div class="product-meta">
-            <span class="product-price">USD 3k–7.5k</span>
-            <span class="product-timeline">1–2 weeks</span>
-          </div>
           <ul class="product-outputs">
-            <li>Architecture risk profile</li>
-            <li>Environment structure assessment</li>
-            <li>Access, release &amp; monitoring review</li>
-            <li>Backup &amp; disaster recovery check</li>
-            <li>Prioritised remediation roadmap</li>
-          </ul>
-        </div>
-
-        <!-- Card 3 -->
-        <div class="product-card">
-          <h3>Launch &amp; Handover Bootstrap</h3>
-          <p class="product-best">
-            For teams preparing to launch — or running systems only one person can operate.
-          </p>
-          <div class="product-meta">
-            <span class="product-price">USD 2.5k–8k</span>
-            <span class="product-timeline">1–3 weeks</span>
-          </div>
-          <ul class="product-outputs">
-            <li><strong>Launch path:</strong> Terraform foundation, gated CI/CD promotion &amp; basic handover</li>
-            <li><strong>Handover path:</strong> runbooks, escalation matrix &amp; readiness sign-off for existing systems</li>
-            <li>One discovery call routes — or combines — the two paths</li>
-            <li>Handover-readiness checklist in every delivery</li>
+            <li>Fixed-scope GCP Terraform baseline</li>
+            <li>Gated CI/CD release path</li>
+            <li>Basic operational handover</li>
           </ul>
           <p class="product-note">
             Foundation and promotion chain validated end-to-end in our own GCP lab.
           </p>
         </div>
 
+        <!-- Card 3 -->
+        <div class="product-card">
+          <h3>Runbook &amp; Handover</h3>
+          <p class="product-best">
+            For systems already running that only one person can operate, or that face client handover.
+          </p>
+          <ul class="product-outputs">
+            <li>Available on request for existing systems</li>
+            <li>Runbooks &amp; escalation paths</li>
+            <li>Readiness sign-off</li>
+          </ul>
+        </div>
+
       </div>
 
-      <!-- Pricing disclaimer -->
+      <!-- Commercial note -->
       <p class="pricing-note">
-        Final quote depends on scope, access boundaries, implementation depth,
-        and required evidence review.
+        Pricing, delivery schedule, and the contracting party for each engagement are confirmed in the written scope and agreement.
       </p>
 
       <!-- Engagement flow -->
@@ -849,24 +782,20 @@
         </div>
         <div class="flow-step">
           <span>02</span>
-          <h3>Review</h3>
-          <p>Senior-led assessment with written findings.</p>
+          <h3>Deliver</h3>
+          <p>Prepare the agreed reports, infrastructure assets, or runbooks.</p>
         </div>
         <div class="flow-step">
           <span>03</span>
-          <h3>Deliver</h3>
-          <p>Reviewable, version-controlled outputs.</p>
+          <h3>Review</h3>
+          <p>Check the outputs against the written scope.</p>
         </div>
         <div class="flow-step">
           <span>04</span>
-          <h3>Follow-up</h3>
-          <p>Optional implementation scoped separately.</p>
+          <h3>Handover</h3>
+          <p>Walk through the deliverables with the team responsible for them.</p>
         </div>
       </div>
-      <p class="flow-boundary">
-        Implementation support is scoped separately after review.
-      </p>
-
       <!-- Trust / boundaries -->
       <div class="trust-panel">
         <div class="trust-block">
@@ -882,7 +811,7 @@
           <h2>Safe to start small</h2>
           <ul class="trust-list">
             <li>Scope before access</li>
-            <li>Written findings before implementation</li>
+            <li>Written deliverables and decisions</li>
             <li>No fake transformation promise</li>
             <li>No 24/7 production ownership</li>
             <li>Client team decides what to act on</li>
@@ -892,13 +821,13 @@
 
       <!-- Footer CTA -->
       <div class="footer-cta">
-        <h2>Pick one workload, project, or cost concern.</h2>
+        <h2>Tell us what you need for your GCP environment.</h2>
         <p>
-          Mizumoto Tech delivers a written assessment with prioritised
-          findings. Any follow-up implementation is scoped separately.
+          Mizumoto Tech confirms the service, outputs, and access
+          boundaries in writing before work begins.
         </p>
         <a class="button primary" href="/#contact">
-          Start with a scoped review
+          Discuss your GCP scope
         </a>
         <a class="contact-url" href="/#contact">
           mizumoto.tech/#contact

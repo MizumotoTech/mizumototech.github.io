@@ -6,21 +6,23 @@ Mizumoto Tech provides cross-border cloud reliability engineering services for
 growing teams, using senior Japan-side engineering judgment, low-sensitivity
 delivery support, and auditable handover assets.
 
-## Service Scope (v0.2)
+## Service Scope
 
-### Entry Reviews
+### Primary Services
 
-1. Cloud Cost Hygiene Pack
-2. Architecture Review Pack
+1. GCP FinOps Cost Audit
+2. Launch Bootstrap (scope references: Terraform Foundation Pack and CI/CD
+   Bootstrap Pack)
 
-### Implementation Packs
+### Available on Request
 
-1. Terraform Foundation Pack
-2. CI/CD Bootstrap Pack
+1. Runbook & Handover for existing systems (brief: Day-2 Operations Handover
+   Pack)
 
-### Operational Readiness Pack
+### Paused
 
-1. Day-2 Operations Handover Pack
+1. Architecture Review Pack — paused; the brief is kept for historical
+   reference only.
 
 ### Future Retainer
 
@@ -31,25 +33,27 @@ delivery support, and auditable handover assets.
 - Delivery promise is GCP-first in Phase 1.
 - Multi-cloud patterns may be added later as examples, not as initial
   service commitments.
-- Every scoped implementation pack includes basic handover deliverables.
-- Day-2 Operations Handover Pack is for existing systems that need operational
-  ownership transfer, not for charging separately for basic project handover.
+- GCP FinOps Cost Audit uses read-only access and delivers prioritized
+  written recommendations for the system owner to evaluate.
+- Launch Bootstrap includes basic operational handover deliverables.
+- Runbook & Handover is available on request for existing systems that need
+  to transfer operational ownership.
 - Monthly Technical Advisory is a future continuous service and requires a
   separate boundary for hours, response expectations, and production risk.
 
 ## Offer Statements
 
-- Cost hygiene review with prioritized cleanup candidates, so teams can find
-  obvious spend issues before deeper FinOps work starts.
-- Architecture review with reliability risk mapping, so teams can decide what
-  to fix first instead of collecting generic best practices.
-- Day-2 operations handover for existing systems, so a designated engineer can
-  follow documented checks, triage paths, escalation triggers, and routine
-  operation steps without undocumented verbal dependency.
-- Terraform foundation setup for `dev` / `stg` / `prd`, so teams can
-  provision environments consistently without ad-hoc manual setup.
-- CI/CD bootstrap with safe deploy flow, so deployments are repeatable,
-  reviewable, and easier to roll back.
+- GCP FinOps Cost Audit: a one-week read-only audit of GCP billing and usage
+  with spend reconciliation, cost drivers, prioritized written
+  recommendations, and their risks and trade-offs, so teams can decide which
+  cost changes to make.
+- Launch Bootstrap: a fixed-scope GCP Terraform baseline, a gated CI/CD
+  release path, and basic operational handover, so environments are
+  provisioned consistently and deployments are repeatable, reviewable, and
+  easier to roll back.
+- Runbook & Handover (on request) for existing systems, so a designated
+  engineer can follow documented checks, triage paths, escalation triggers,
+  and routine operation steps without undocumented verbal dependency.
 
 ## Not Primary Offer (for now)
 

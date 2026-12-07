@@ -9,7 +9,7 @@ assets, and handover-ready foundations.**
 ## Who we help
 
 - **MSPs and cloud consultancies** managing customer GCP workloads who need
-  senior review on architecture, cost, or operational readiness
+  senior support on cost, launch foundations, or operational readiness
 - **Cloud delivery teams** that want reviewable Terraform, CI/CD, and runbook
   assets before client handover
 - **Software agencies** shipping on GCP without a dedicated platform or SRE
@@ -30,39 +30,39 @@ assets, and handover-ready foundations.**
 
 ---
 
-## Entry offers
+## Services
 
-Entry engagements can usually be quoted as fixed-fee packages once scope,
-deliverables, and access boundaries are clear. Written deliverables come
-first; implementation support is scoped separately.
+Two primary services, plus Runbook & Handover on request for existing
+systems.
 
-### Cloud Cost Hygiene Review
+### GCP FinOps Cost Audit
 
 **Best for:** teams watching GCP bills rise without a clear plan.
 
-One GCP project or billing account. Typically 1–2 weeks.
+A one-week read-only audit of GCP billing and usage. You receive spend
+reconciliation, cost drivers, prioritized written recommendations, and the
+risks and trade-offs behind each one.
 
-You receive a cost issue list, idle-resource report, prioritised savings
-actions, and follow-up improvement recommendations.
+Example: [de-identified GCP FinOps case study](/case-studies/finops-cost-audit/)
 
-### Architecture and Reliability Review
+### Launch Bootstrap
 
-**Best for:** teams about to launch, scale, or prepare for audit review.
+**Best for:** teams preparing to launch on GCP or rebuilding their delivery
+path.
 
-One workload or GCP project. Typically 2–3 weeks.
+A fixed-scope GCP Terraform baseline, a gated CI/CD release path, and a basic
+operational handover. Foundation and promotion chain validated end-to-end in
+our own GCP lab.
 
-You receive a risk profile across architecture, environments, access,
-deployments, and observability — with a prioritised remediation list.
+### Runbook & Handover
 
-### Runbook and Handover Pack
+**Best for:** systems already running that only one person can operate, or
+that face client handover.
 
-**Best for:** teams facing key-person risk or client handover.
+Available on request for existing systems. You receive runbooks, escalation
+paths, and a readiness sign-off.
 
-One workload or service. Typically 2–4 weeks.
-
-You receive structured runbooks covering common fault scenarios and
-recovery steps, an operations overview, and a handover-readiness
-checklist.
+Pricing, delivery schedule, and the contracting party for each engagement are confirmed in the written scope and agreement.
 
 ---
 
@@ -76,9 +76,8 @@ checklist.
   optional.
 - **Reviewable outputs.** Version-controlled, diffable deliverables — not
   slide decks.
-- **Scope before implementation.** Implementation support is available only
-  after review is complete, access boundaries are clear, and sensitive work
-  remains under senior review.
+- **Scope before work.** We confirm deliverables and access boundaries in
+  writing. Sensitive work stays under senior review.
 
 ---
 
@@ -94,13 +93,12 @@ checklist.
 
 ## Next step
 
-**Start with a scoped review.** Pick one workload, project, or cost
-concern. Mizumoto Tech delivers a written assessment with prioritised
-findings. Your team decides what to act on, and any follow-up implementation
-is scoped separately.
+**Discuss your GCP scope.** Tell us about your GCP environment and what you
+need help with. Mizumoto Tech confirms the service, outputs, and access
+boundaries in writing before work begins.
 
 ---
 
 ## Contact
 
-**[Request a scoped review](/#contact)**
+**[Discuss your GCP scope](/#contact)**

@@ -1,38 +1,41 @@
-# Cost Hygiene Pack
+# GCP FinOps Cost Audit
 
 ## Summary
 
-This pack gives small GCP teams a practical cost hygiene baseline, so cloud
-spend is easier to see, easier to control, and safer to optimize without
-service risk.
+This one-week, read-only audit reviews GCP billing and usage for small GCP
+teams and delivers prioritized written recommendations, so cloud spend is
+easier to understand and cost decisions can be made with clear risks and
+trade-offs.
 
 ## Problem This Solves
 
 - Cloud spend increases without clear ownership or prioritization.
+- Billed spend is hard to reconcile with the services and usage behind it.
 - Idle or overprovisioned resources are not reviewed consistently.
-- Teams lack a repeatable workflow for cost checks and cleanup decisions.
-- Cost optimization work is ad hoc and hard to hand over.
+- Cost decisions are made without prioritized, evidence-based input.
 
 ## Ideal Client Profile
 
 - Small to mid-size product teams on GCP.
 - Teams with active cloud workloads and rising monthly spend.
-- Teams that need practical optimization before deeper FinOps programs.
+- Teams that want an independent, read-only view of spend before deciding on
+  changes.
 
 ## Scope
 
-- Cost baseline mapping for scoped projects and environments.
-- Tag and label hygiene review for ownership and allocation visibility.
-- Budget threshold and alerting baseline design.
-- Waste candidate shortlist with risk notes and cleanup sequencing.
-- Handover documentation for recurring cost hygiene operations.
+- Read-only review of GCP billing and usage for the scoped billing account,
+  projects, and billing period.
+- Spend reconciliation between the billing total and the audited breakdown.
+- Cost driver analysis across services, projects, and environments.
+- Label and ownership coverage review where it affects cost visibility.
+- Prioritized written recommendations with directional impact, risks, and
+  trade-offs.
 
-## Implementation Boundary
+## Audit Boundary
 
-- This pack focuses on baseline visibility, control, and prioritized actions.
-- Full cost governance transformation is not assumed unless explicitly scoped.
-- Contract or pricing model renegotiation is follow-up work.
-- Implementation beyond agreed cleanup candidates is excluded from phase 1.
+The audit uses read-only access to billing and usage data. The client team
+receives a written report and decides whether and how to act on each
+recommendation.
 
 ## Non-goals
 
@@ -46,95 +49,87 @@ service risk.
 
 - Billing account and scoped project inventory context.
 - Existing budget, label, and ownership conventions.
-- Access to relevant billing export or reporting views.
-- Current constraints for production-safe optimization changes.
+- Read-only access to the relevant billing export or reporting views.
+- Known constraints that recommendations should respect, such as production
+  stability requirements or existing commitments.
 
 ## Client Responsibilities
 
-- Provide required billing and project access within agreed timelines.
-- Confirm ownership mapping and prioritization criteria during reviews.
-- Assign at least one reviewer for change risk decisions.
-- Review and sign off the handover package in the agreed timeline.
+- Provide read-only billing and usage access within agreed timelines.
+- Confirm ownership mapping and prioritization criteria during the audit.
+- Assign at least one reviewer for the written recommendations.
+- Review the written audit report in the agreed timeline.
 
 ## Deliverables
 
 ### Documentation Deliverables
 
-1. Cost hygiene baseline assessment summary.
-2. Tagged and untagged spend visibility guideline.
-3. Budget threshold and alerting recommendation.
-4. Risk-aware cleanup and optimization playbook.
-5. Handover guide for recurring cost hygiene operation.
+1. Written audit report for the scoped billing period.
+2. Spend reconciliation summary.
+3. Cost driver breakdown with supporting billing and usage evidence.
+4. Prioritized recommendation list with directional impact, risks, and
+   trade-offs for each item.
+5. Known limitations and open questions.
 
-### Baseline Technical Deliverables
+### Supporting Analysis
 
-1. Scoped cost driver breakdown for recent billing periods.
-2. Label coverage snapshot and ownership gap list.
-3. Prioritized optimization candidate list with directional impact range.
-4. Rollback-aware implementation sequence for approved actions.
+1. Label coverage snapshot and ownership gap list.
+2. Idle and overprovisioning observations from usage data.
+3. Budget threshold and alerting observations, included as recommendations.
 
-## Handover Deliverables
+## Report Walkthrough
 
-- Weekly and monthly cost review checklist.
-- Decision checkpoints for optimization versus risk.
-- Rollback and stop conditions for mutating cost actions.
-- Known limitations and follow-up backlog.
+- Walkthrough of findings and recommendations with the client reviewer.
+- Clarification of the evidence behind each prioritized recommendation.
+- Notes on the risks and trade-offs the client should weigh before acting.
 
 ## Acceptance Criteria
 
-1. Scoped projects, environments, and ownership boundaries are documented.
-2. Baseline spend visibility includes top cost drivers and ownership signals.
-3. Budget threshold proposal includes explicit alerting path and owners.
-4. Prioritized candidate list includes directional impact and risk notes.
-5. Mutating optimization steps include stop conditions and rollback guidance.
-6. A designated engineer can run the documented weekly review and prepare a
-   safe optimization proposal using only the handover package and without
-   undocumented verbal steps.
+1. Scoped billing account, projects, environments, and billing period are
+   documented.
+2. Spend reconciliation ties the audited breakdown back to the billing total
+   for the scoped period.
+3. Top cost drivers are identified with supporting billing and usage
+   evidence.
+4. Each recommendation is prioritized and includes directional impact,
+   risks, and trade-offs.
+5. The audit is performed with read-only access.
+6. A designated engineer can understand and evaluate each recommendation
+   from the written report without undocumented verbal steps.
 
 ## Assumptions
 
-- Billing and project access can be provided in agreed timelines.
-- Teams can confirm optimization ownership and risk tolerance.
+- Read-only billing and usage access can be provided in agreed timelines.
+- Teams can confirm cost ownership and risk tolerance for the review.
 - Baseline production stability requirements are known for scoped services.
 
 ## Risks and Constraints
 
 - Missing labels or ownership data can reduce allocation accuracy.
 - Delayed access to billing data may block baseline completeness.
-- Hidden service dependencies can limit optimization candidates.
+- Hidden service dependencies can limit which recommendations are practical.
 
 ## Exclusions
 
 - Guaranteed cost reduction commitments.
+- Resource cleanup, deletion, resizing, or configuration changes.
+- Any change to production systems.
 - Organization-wide policy enforcement rollout.
-- Any change requiring application redesign.
 
 ## Pricing Model Placeholder
 
-- Preferred model: fixed-scope package with milestone-based payment.
-- Optional extension: time-boxed implementation and validation block.
-- Final pricing: TBD after discovery and scope confirmation.
+- Preferred model: fixed-scope engagement.
+- Final pricing: confirmed in the written scope after discovery.
 
 Illustrative milestones:
 
-1. Discovery and spend baseline mapping.
-2. Candidate prioritization and risk review.
-3. Handover package delivery and sign-off.
+1. Scope and read-only access confirmation.
+2. Billing and usage analysis with spend reconciliation.
+3. Written report delivery and walkthrough.
 
 ## Success Signals
 
 - Teams can identify and prioritize top cost drivers quickly.
-- Budget and ownership visibility is no longer fragmented.
-- Optimization actions are executed with explicit rollback control.
-- Day-2 owners can continue recurring cost hygiene independently.
-
-## Optional Add-ons
-
-- Terraform Foundation Pack integration.
-- CI/CD cost visibility or policy check integration.
-- Architecture Review Pack follow-up.
-
-## Related Packs
-
-- Terraform Foundation Pack
-- Architecture Review Pack
+- Spend is reconciled and ownership gaps are visible.
+- Each recommendation has documented evidence, risks, and trade-offs.
+- The client team can decide which recommendations to act on.

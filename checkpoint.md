@@ -567,3 +567,28 @@
 ## Known Gaps
 
 - The contact data retention and deletion policy is pending.
+
+# Checkpoint 012 - Tier 2A Service and Sales Copy (2026-12-07)
+
+## Produced
+
+- Both homepages and the public briefs lead with the read-only GCP FinOps Cost Audit and
+  Launch Bootstrap. Runbook & Handover is available on request for existing systems.
+  Architecture Review is marked paused in Docs.
+- The HTML and Markdown sales sheets use the current services. Pricing, delivery schedule,
+  and contracting party are confirmed in the written scope and agreement. Sales concepts
+  v1–v3 carry archive notices and `noindex, nofollow`.
+
+## Verified
+
+- A local Node harness called the contact handler with all four options per language using
+  mocked Turnstile and D1. All eight submissions passed with their service values intact.
+- The same harness rendered all 19 existing Docs paths and checked the four bilingual Day-2
+  template links against their existing targets.
+- `git diff --check` and scans for the obsolete company name, old sales prices, and pricing
+  draft references passed.
+
+## Pending
+
+- Changes to `case-studies/finops-cost-audit/` are pending a founder decision. The case study
+  is unchanged in this commit.

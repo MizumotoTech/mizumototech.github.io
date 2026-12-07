@@ -1,5 +1,7 @@
 # Architecture Review Pack
 
+Status: Architecture Review is currently paused.
+
 ## Summary
 
 This pack gives small GCP teams a structured architecture review and prioritized
