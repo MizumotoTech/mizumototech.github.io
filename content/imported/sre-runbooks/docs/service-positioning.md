@@ -2,9 +2,10 @@
 
 ## One-line Positioning
 
-Mizumoto Tech provides cross-border cloud reliability engineering services for
-growing teams, using senior Japan-side engineering judgment, low-sensitivity
-delivery support, and auditable handover assets.
+Mizumoto Tech is a founder-led independent GCP and SRE practice based in Tokyo.
+It helps growing teams reduce risks in cloud infrastructure, releases, cost
+management, and operational handover through senior engineering review and
+reviewable deliverables.
 
 ## Service Scope
 

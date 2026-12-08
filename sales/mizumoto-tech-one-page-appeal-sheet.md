@@ -1,8 +1,8 @@
 # Mizumoto Tech — Founder-led GCP Reliability Engineering
 
-**Scoped GCP reliability reviews and delivery packages led by a senior
-engineer. Founder-led judgment, company-backed engagement, reviewable
-assets, and handover-ready foundations.**
+**A founder-led independent GCP and SRE practice based in Tokyo. Scoped
+reliability reviews, reviewable engineering assets, and handover-ready
+foundations.**
 
 ---
 

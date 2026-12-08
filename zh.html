@@ -38,7 +38,7 @@
         <nav class="home-nav" id="home-nav" aria-label="主导航">
           <a href="#services">服务</a>
           <a href="case-studies/finops-cost-audit/">审计案例</a>
-          <a href="#company">关于我们</a>
+          <a href="#company">关于</a>
           <a href="#contact">联系</a>
         </nav>
         <a class="home-language" href="./" lang="en">English</a>
@@ -57,10 +57,14 @@
         </div>
 
         <aside class="home-report" aria-labelledby="report-title">
-          <p class="home-kicker">审计报告摘录</p>
+          <p class="home-kicker">案例摘录</p>
           <h2 id="report-title">一次生产环境 GCP 成本审计</h2>
-          <p>只读审计，案例已去标识化。报告展示了如何核对账单，并据此为工程改进建议排序。</p>
+          <p>后续复盘按 2026 年 7–10 月各月实际负载，估算了若未落实这些措施原本会多产生的云费用。</p>
           <dl class="home-metrics">
+            <div>
+              <dt>2026 年 7–10 月每月估算避免的云支出</dt>
+              <dd>~30%</dd>
+            </div>
             <div>
               <dt>完整账期与账单导出数据的对账偏差</dt>
               <dd>0.00%</dd>
@@ -69,12 +73,8 @@
               <dt>已归属到具体服务的支出占比</dt>
               <dd>~97%</dd>
             </div>
-            <div>
-              <dt>项工程改进建议，按影响和风险排序</dt>
-              <dd>8</dd>
-            </div>
           </dl>
-          <a class="home-link" href="case-studies/finops-cost-audit/">阅读 FinOps 案例（英文）</a>
+          <a class="home-link" href="case-studies/finops-cost-audit/#savings">查看各月估算（英文）</a>
         </aside>
       </section>
 
@@ -150,16 +150,16 @@
           </div>
           <dl class="home-company">
             <div>
-              <dt>网站运营主体</dt>
-              <dd>水本云科技（武汉）有限公司 / Mizumoto Cloud Technology (Wuhan) Co., Ltd.</dd>
+              <dt>定位</dt>
+              <dd>创始人主导的独立 GCP 与 SRE 工程实践</dd>
             </div>
             <div>
-              <dt>注册地</dt>
-              <dd>中国武汉</dd>
+              <dt>所在地</dt>
+              <dd>日本东京</dd>
             </div>
             <div>
-              <dt>日本侧业务执行</dt>
-              <dd>东京 / 日本</dd>
+              <dt>签约与结算</dt>
+              <dd>默认由东京侧直接签约结算；如项目需要中国境内公对公签约或开票，可由关联主体水本云科技（武汉）有限公司承接。</dd>
             </div>
           </dl>
         </div>
@@ -221,10 +221,10 @@
             </div>
             <div class="contact-consent">
               <input id="contact-consent" name="consent" type="checkbox" required>
-              <label for="contact-consent">我同意水本云科技（武汉）有限公司处理我提交的信息，用于评估该请求并在适合时进行后续联系。</label>
+              <label for="contact-consent">我同意 Mizumoto Tech（Ruiyuan Xu，东京）使用我提交的信息来评估本次咨询并与我联系。</label>
             </div>
             <div class="contact-turnstile">
-              <div class="cf-turnstile" data-sitekey="0x4AAAAAADslGqz8lpWh-Kw8"></div>
+              <div class="cf-turnstile" data-theme="light" data-sitekey="0x4AAAAAADslGqz8lpWh-Kw8"></div>
             </div>
             <button class="button primary contact-submit" type="submit">提交请求</button>
             <p
@@ -240,7 +240,7 @@
     </main>
 
     <footer class="home-wrap home-footer">
-      <p>&copy; 2026 Mizumoto Tech · 由水本云科技（武汉）有限公司运营</p>
+      <p>&copy; 2026 Mizumoto Tech · 日本东京</p>
       <a class="home-link" href="docs.html?doc=content%2Fimported%2Fsre-runbooks%2Fdocs%2Fservice-positioning_zh.md">公开文档</a>
     </footer>
 

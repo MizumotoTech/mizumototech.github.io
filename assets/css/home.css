@@ -245,7 +245,7 @@ button.home-menu-toggle {
 
 .home-metrics {
   display: grid;
-  grid-template-columns: 1.2fr 1fr 1fr;
+  grid-template-columns: 1fr 1.2fr 1fr;
   gap: 12px;
   margin: 0 0 16px;
   padding-block: 16px;

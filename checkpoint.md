@@ -637,3 +637,19 @@ including keyboard navigation, the language and document links, and the photo
 dialog. With a mocked same-origin response, both contact forms showed the
 pending overlay, enabled retries after an error, and presented the localized
 confirmation dialog and disabled fields after success.
+
+# Checkpoint 016 - Tokyo Practice and FinOps Anchor (2026-12-08)
+
+The bilingual homepages and service positioning briefs present Mizumoto Tech
+as a founder-led independent GCP and SRE practice based in Tokyo. Homepage
+consent names Ruiyuan Xu for inquiry review and follow-up. The About section
+lists direct Japan-side contracting as the default and the Wuhan affiliate
+as available when required. Both homepage audit cards link to the July–October
+2026 monthly estimates.
+
+All five displayed PNG dimensions match their source files. Chromium verified
+that delaying chart loads caused no shift in the savings heading and that it
+cleared the sticky navigation at six viewport sizes. Both homepages rendered
+without horizontal overflow at five widths. Eight browser submissions passed
+through the existing contact handler with mocked Turnstile and D1, preserving
+every service option value. Verification failures remained retryable.

@@ -2,7 +2,7 @@
 
 ## Current Status
 
-The site operator is 水本云科技（武汉）有限公司 (Mizumoto Cloud Technology (Wuhan) Co., Ltd.), confirmed on 2026-12-07. Cloudflare Pages serves production at `https://www.mizumoto.tech`. The GitHub Pages deployment workflow also runs, and its default domain redirects to the production site.
+The public site presents Mizumoto Tech as a Tokyo-based, founder-led independent GCP and SRE practice. Cloudflare Pages serves production at `https://www.mizumoto.tech`. The GitHub Pages deployment workflow also runs, and its default domain redirects to the production site.
 
 The same-origin `/api/contact` Pages Function is live. It validates the submission and verifies Turnstile, records the inquiry in D1, and attempts an internal Telegram notification on a best-effort basis. The retention and deletion policy is pending. See `checkpoint.md` for verification and open items.
 
@@ -101,6 +101,7 @@ Review logs, error handling, spam behavior, privacy exposure, rollback steps, an
 | 2026-06-27 | Defer email delivery provider selection until contact endpoint requirements are clear. | Accepted |
 | 2026-06-27 | Treat contact implementation as the next engineering step before production DNS migration. | Accepted |
 | 2026-06-27 | Keep DNS migration, email migration, visual redesign, and contact implementation as separate controlled changes. | Accepted |
+| 2026-12-08 | Present the Tokyo practice as the default point of contact and contracting route. Offer the Wuhan affiliate for China-side contracting or invoicing when required. | Accepted |
 
 ## Future Checkpoints
 

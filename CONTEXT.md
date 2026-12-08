@@ -2,7 +2,7 @@
 
 ## Domain Language
 
-- **Mizumoto Tech**: the public-facing brand for a founder-led, company-backed cloud reliability engineering practice.
+- **Mizumoto Tech**: a founder-led independent GCP and SRE practice based in Tokyo, Japan.
 - **Founder-led**: direct senior involvement from scoping through review and delivery.
 - **Scoped delivery**: bounded work with explicit outputs, review points, and handover expectations.
 - **Reviewable engineering assets**: artifacts such as Terraform changes, CI/CD workflow updates, runbooks, review reports, risk notes, and handover documents that can be inspected and transferred.
@@ -14,7 +14,7 @@
 ## Current Repo and Site Facts
 
 - This repository hosts the public website for `mizumoto.tech`.
-- The site operator is 水本云科技（武汉）有限公司 (Mizumoto Cloud Technology (Wuhan) Co., Ltd.), confirmed on 2026-12-07.
+- Ruiyuan Xu leads the practice from Tokyo and reviews website inquiries. Direct Japan-side contracting is the default. Mizumoto Cloud Technology (Wuhan) Co., Ltd. is an affiliate available for China-side contracting or invoicing when required.
 - The site is currently static-site friendly.
 - The root contains `index.html`, `docs.html`, `zh.html`, `CNAME`, `AGENTS.md`, `assets/`, `content/`, `docs/`, and `sales/`.
 - There is no root `README.md` at the time of this checkpoint.
@@ -37,7 +37,7 @@
 ## Public Safety Model
 
 - All repository output must be safe for public release.
-- Do not commit or generate client names, client-derived material, customer environment descriptions, incident raw material, postmortem raw material, real project IDs, real organization IDs, real IAM configuration, billing data, raw cost data, private endpoints, private DNS, internal-only URLs, access tokens, secrets, private keys, credentials, local machine paths, shell history, personal usernames, workstation-specific paths, operator notes, bank account details, contract entity details, payment paths, Wise details, or settlement details.
+- Do not commit or generate client names, client-derived material, customer environment descriptions, incident raw material, postmortem raw material, real project IDs, real organization IDs, real IAM configuration, billing data, raw cost data, private endpoints, private DNS, internal-only URLs, access tokens, secrets, private keys, credentials, local machine paths, shell history, personal usernames, workstation-specific paths, operator notes, personal addresses, bank account details, private contract details, payment paths, Wise details, or settlement details.
 - Do not add any detail that can reveal a real customer, environment, account structure, or operating model.
 - When unsure whether content is public-safe, leave it out and ask for clarification.
 
@@ -78,7 +78,7 @@
 
 ## Business Positioning Discipline
 
-- Mizumoto Tech should remain positioned as a founder-led, company-backed cloud reliability engineering practice.
+- Present Mizumoto Tech as a founder-led independent GCP and SRE practice based in Tokyo.
 - The site should emphasize senior review, scoped delivery, reviewable engineering assets, and handover-ready cloud foundations.
 - Relevant experience areas include GCP, GKE, Terraform, CI/CD, runbooks, observability, cost hygiene, operational readiness, and Japan-side production SRE experience.
 - Cross-border collaboration may reference English, Japanese, and Chinese working contexts.
@@ -93,7 +93,7 @@
 - English is the default public website language unless a page is intentionally multilingual.
 - Do not overstate business scale or claim certifications, partnerships, legal status, or company structure unless documented and approved.
 - Pricing may be described only at a high level, such as hourly or project-based engagement, scope-dependent pricing, or discovery-based scoping.
-- Do not mention payment rails, bank accounts, Wise, settlement structure, internal margin, tax, remittance notes, or contract entity details in normal website copy.
+- Keep public contracting copy to the default engagement route and the approved affiliate option. Keep payment rails, bank accounts, settlement structure, internal margin, tax, and remittance details private.
 
 ## Data and Privacy Constraints
 

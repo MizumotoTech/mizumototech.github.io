@@ -18,6 +18,7 @@
     <link rel="stylesheet" href="../../assets/css/site.css">
     <style>
       /* Case-study article layout on top of site tokens. */
+      html { scroll-behavior: auto; scroll-padding-top: 0; }
       .cs-header {
         position: sticky; top: 0; z-index: 30;
         display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -29,9 +30,11 @@
       .cs-header nav { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; }
       .cs-header nav a { color: var(--muted-strong); text-decoration: none; }
       .cs-header nav a:hover { color: var(--accent-strong); }
+      .cs-wrap :is(h1, h2, h3, h4, h5, h6)[id] { scroll-margin-top: 72px; }
       @media (max-width: 720px) {
         .cs-header { flex-direction: column; align-items: flex-start; gap: 8px; }
         .cs-header nav { width: 100%; }
+        .cs-wrap :is(h1, h2, h3, h4, h5, h6)[id] { scroll-margin-top: 104px; }
       }
 
       .cs-wrap { max-width: 880px; margin: 0 auto; padding: 40px 24px 72px; }
@@ -90,16 +93,17 @@
           <h1>A read-only GCP FinOps cost audit of a production environment.</h1>
           <p class="lede">
             The founder of Mizumoto Tech audited a de-identified production Google Cloud environment
-            using the company's read-only FinOps workflow. The audit reconciled cost to the billing export,
+            using a read-only FinOps workflow. The audit reconciled cost to the billing export,
             mapped spend to owning services, and produced eight engineering recommendations prioritized
             by impact and risk. After logging adjustments, measured log ingestion fell about 57% in
-            production and about 62% in staging.
+            production and about 62% in staging. A separate follow-up estimated how much cost was
+            avoided in each month from July to October 2026.
           </p>
 
           <div class="cs-facts" aria-label="Key results">
             <div class="cs-fact"><strong>0.00%</strong><span>reconciliation variance against the billing export across full billing months</span></div>
             <div class="cs-fact"><strong>~97%</strong><span>of spend mapped to owning services</span></div>
-            <div class="cs-fact"><strong>8</strong><span>engineering recommendations prioritized by impact and risk</span></div>
+            <div class="cs-fact"><strong>~30%</strong><span>estimated cost avoided each month, July–October 2026</span></div>
             <div class="cs-fact"><strong>−57% / −62%</strong><span>measured log ingestion (production / staging) after logging adjustments</span></div>
           </div>
 
@@ -135,7 +139,7 @@
 
         <h2>Where the money goes</h2>
         <figure>
-          <img src="charts/01-cost-drivers.png" alt="Donut chart of cost drivers: managed databases about 34 percent, Kubernetes about 25 percent, logging about 15 percent, everything else 26 percent" width="840" height="700">
+          <img src="charts/01-cost-drivers.png" alt="Donut chart of cost drivers: managed databases about 34 percent, Kubernetes about 25 percent, logging about 15 percent, everything else 26 percent" width="878" height="600">
           <figcaption>Three cost categories made up about 74% of spend. De-identified; shares of total spend.</figcaption>
         </figure>
 
@@ -146,7 +150,7 @@
           total masked.
         </p>
         <figure>
-          <img src="charts/03-fx-masking.png" alt="Line chart: bill total flat while exchange-rate-adjusted cost falls about 7 percent over three months" width="980" height="630">
+          <img src="charts/03-fx-masking.png" alt="Line chart: bill total flat while exchange-rate-adjusted cost falls about 7 percent over three months" width="911" height="583">
           <figcaption>Bill total and exchange-rate-adjusted cost, indexed to the first month.</figcaption>
         </figure>
 
@@ -159,7 +163,7 @@
           multi-year decision, and notes that existing commitments were already about 100% utilized.
         </p>
         <figure>
-          <img src="charts/02-cud-coverage.png" alt="Donut chart: 19 percent of database spend covered by commitments, 81 percent uncommitted headroom" width="840" height="700">
+          <img src="charts/02-cud-coverage.png" alt="Donut chart: 19 percent of database spend covered by commitments, 81 percent uncommitted headroom" width="685" height="600">
           <figcaption>Commitment coverage of the top cost driver.</figcaption>
         </figure>
 
@@ -176,7 +180,7 @@
             first: scheduling and consolidation before any upsize.</li>
         </ul>
         <figure>
-          <img src="charts/05-overprovisioning.png" alt="Bar chart of gateway CPU as a percentage of requested CPU: provisioned 100 percent, used about 1.5 percent, about 99 percent headroom" width="840" height="590">
+          <img src="charts/05-overprovisioning.png" alt="Bar chart of gateway CPU as a percentage of requested CPU: provisioned 100 percent, used about 1.5 percent, about 99 percent headroom" width="808" height="577">
           <figcaption>Gateway workload CPU usage relative to requested CPU: about 1.5% used, about 99% headroom (rounded). Recommendation: rightsize the workload.</figcaption>
         </figure>
 
@@ -192,7 +196,7 @@
 
         <h2>Directional potential by lever</h2>
         <figure>
-          <img src="charts/04-potential-by-lever.png" alt="Horizontal bars of directional reduction percentage by lever: commitment expansion, logging hygiene, database rightsizing, Kubernetes rightsizing" width="980" height="630">
+          <img src="charts/04-potential-by-lever.png" alt="Horizontal bars of directional reduction percentage by lever: commitment expansion, logging hygiene, database rightsizing, Kubernetes rightsizing" width="1006" height="614">
           <figcaption>Directional reduction estimates by lever, used to prioritize recommendations by impact and risk.</figcaption>
         </figure>
 
@@ -205,6 +209,18 @@
         <p>
           After logging adjustments, <strong>measured log ingestion fell ~57% in production and ~62% in
           staging</strong>.
+        </p>
+
+        <h3 id="savings">Monthly cost savings, July–October 2026</h3>
+        <p>
+          A separate account-wide review estimated that the measures avoided <strong>29.5% in July,
+          30.5% in August, 32.3% in September, and 31.0% in October</strong>.
+        </p>
+        <p>
+          For each month, the review divided estimated avoided cost by the sum of that cost and the
+          actual net bill, including new workloads. Commitment savings came from billing data and
+          included pre-existing commitments. Database resizing and logging savings used pre-change
+          costs, with log archiving costs deducted from the logging estimate.
         </p>
 
         <h2>What the workflow delivers</h2>
@@ -234,7 +250,7 @@
     </main>
 
     <footer class="cs-footer">
-      <span>&copy; 2026 Mizumoto Tech. Site operator: Mizumoto Cloud Technology (Wuhan) Co., Ltd. De-identified case study; figures normalized as percentages or indexed values.</span>
+      <span>&copy; 2026 Mizumoto Tech · Tokyo, Japan. De-identified case study; figures normalized as percentages or indexed values.</span>
       <span><a href="../../index.html">Home</a> · <a href="../../index.html#services">Service Packs</a> · <a href="../../index.html#contact">Contact</a></span>
     </footer>
   </body>
