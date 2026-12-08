@@ -22,373 +22,133 @@
     <link rel="alternate" hreflang="en" href="https://www.mizumoto.tech/">
     <link rel="alternate" hreflang="zh-Hans" href="https://www.mizumoto.tech/zh">
     <link rel="stylesheet" href="assets/css/site.css">
+    <link rel="stylesheet" href="assets/css/home.css">
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   </head>
-  <body>
-    <aside class="section-indicator" aria-label="页面章节">
-      <button class="indicator-toggle" type="button" aria-label="收起章节导航" aria-expanded="true">
-        <span class="toggle-expanded" aria-hidden="true">&lt;</span>
-        <span class="toggle-collapsed" aria-hidden="true">&gt;</span>
-      </button>
-      <ol>
-        <li>
-          <a href="#hero" data-section="hero" data-index="0">
-            <span class="indicator-index">01</span>
-            <span class="indicator-label">概览</span>
-          </a>
-        </li>
-        <li>
-          <a href="#support" data-section="support" data-index="1">
-            <span class="indicator-index">02</span>
-            <span class="indicator-label">服务对象</span>
-          </a>
-        </li>
-        <li>
-          <a href="#entry" data-section="entry" data-index="2">
-            <span class="indicator-index">03</span>
-            <span class="indicator-label">核心服务</span>
-          </a>
-        </li>
-        <li>
-          <a href="#services" data-section="services" data-index="3">
-            <span class="indicator-index">04</span>
-            <span class="indicator-label">服务包</span>
-          </a>
-        </li>
-        <li>
-          <a href="#delivery" data-section="delivery" data-index="4">
-            <span class="indicator-index">05</span>
-            <span class="indicator-label">交付模式</span>
-          </a>
-        </li>
-        <li>
-          <a href="#standards" data-section="standards" data-index="5">
-            <span class="indicator-index">06</span>
-            <span class="indicator-label">工作原则</span>
-          </a>
-        </li>
-        <li>
-          <a href="#company" data-section="company" data-index="6">
-            <span class="indicator-index">07</span>
-            <span class="indicator-label">公司信息</span>
-          </a>
-        </li>
-        <li>
-          <a href="#contact" data-section="contact" data-index="7">
-            <span class="indicator-index">08</span>
-            <span class="indicator-label">联系</span>
-          </a>
-        </li>
-      </ol>
-    </aside>
-
-    <header class="site-header">
-      <a class="brand" href="zh.html" aria-label="Mizumoto Tech 中文首页">
-        <img class="brand-wordmark" src="assets/pic/mizumoto-tech-wordmark.svg" alt="" width="7114" height="834">
-      </a>
-
-      <nav class="site-nav" aria-label="主导航">
-        <div class="nav-links">
-          <a href="#support">服务对象</a>
-          <a href="#entry">核心服务</a>
-          <a href="#services">服务包</a>
-          <a href="#delivery">交付模式</a>
-          <a href="#company">公司信息</a>
+  <body class="home-page">
+    <a class="home-skip" href="#main-content">跳到主要内容</a>
+    <header class="home-header">
+      <div class="home-wrap home-header-inner">
+        <a class="home-brand" href="zh.html" aria-label="Mizumoto Tech 首页">
+          <img src="assets/pic/mizumoto-tech-wordmark.svg" alt="" width="7114" height="834">
+        </a>
+        <button class="home-menu-toggle" type="button" aria-expanded="false" aria-controls="home-nav" hidden>
+          菜单 <span class="home-menu-icon" aria-hidden="true">▾</span>
+        </button>
+        <nav class="home-nav" id="home-nav" aria-label="主导航">
+          <a href="#services">服务</a>
+          <a href="case-studies/finops-cost-audit/">审计案例</a>
+          <a href="#company">关于我们</a>
           <a href="#contact">联系</a>
-        </div>
-        <div class="nav-actions">
-          <a class="language-link" href="https://www.mizumoto.tech">English</a>
-          <a class="nav-cta" href="#contact">沟通 GCP 服务范围</a>
-        </div>
-      </nav>
+        </nav>
+        <a class="home-language" href="./" lang="en">English</a>
+      </div>
     </header>
 
-    <main>
-      <section class="hero" id="hero" aria-labelledby="hero-title">
-        <div class="hero-inner">
-          <div class="hero-content">
-            <p class="eyebrow">Mizumoto Tech</p>
-            <h1 id="hero-title">GCP 云基础设施与 SRE 工程服务。</h1>
-            <p class="hero-copy">
-              为软件服务团队、云咨询公司、MSP 与成长型技术团队提供 GCP 成本审计、GCP/GKE、
-              Terraform、CI/CD、可观测性、Runbook 与运维交接支持，帮助团队在不配置全职 SRE 的情况下，
-              降低云平台与生产交付风险。
-            </p>
-            <p class="credential-line">
-              可从为期一周的只读 GCP FinOps 成本审计，或固定范围的 Launch Bootstrap 开始。已在运行的系统可按需提供 Runbook 与运维交接。
-            </p>
-            <div class="hero-actions" aria-label="页面快捷入口">
-              <a class="button primary" href="#contact">沟通 GCP 服务范围</a>
-              <a class="button secondary" href="#services">查看服务包</a>
-              <a class="button secondary" href="docs.html?doc=content%2Fimported%2Fsre-runbooks%2Fdocs%2Fservice-positioning_zh.md">公开服务说明</a>
-            </div>
-          </div>
-
-          <div class="hero-panel-stack">
-            <aside class="hero-review-card" aria-label="核心服务摘要">
-              <p class="eyebrow">核心服务</p>
-              <h2>两种固定范围的起步方式</h2>
-              <dl>
-                <div>
-                  <dt>GCP FinOps 成本审计</dt>
-                  <dd>为期一周的只读账单与用量审计，交付按优先级排序的书面建议</dd>
-                </div>
-                <div>
-                  <dt>Launch Bootstrap</dt>
-                  <dd>Terraform 基线、带审批门禁的 CI/CD 发布路径与基础运维交接</dd>
-                </div>
-                <div>
-                  <dt>交付控制</dt>
-                  <dd>从范围定义到最终验证均由资深工程直接评审</dd>
-                </div>
-              </dl>
-            </aside>
-
-            <div class="architecture-panel" aria-hidden="true">
-              <div class="panel-topline">
-                <span>Reliability map</span>
-                <span>GCP foundation</span>
-              </div>
-              <div class="infra-map">
-                <span class="map-line line-a"></span>
-                <span class="map-line line-b"></span>
-                <span class="map-line line-c"></span>
-                <div class="diagram-node node-platform">Platform</div>
-                <div class="diagram-node node-release">CI/CD</div>
-                <div class="diagram-node node-runtime">GKE</div>
-                <div class="diagram-node node-observe">SLO</div>
-                <div class="diagram-node node-handover">Runbooks</div>
-              </div>
-              <div class="review-console">
-                <span>review.boundaries: scoped</span>
-                <span>terraform.plan: reviewable</span>
-                <span>handover.assets: ready</span>
-              </div>
-            </div>
+    <main id="main-content" tabindex="-1">
+      <section class="home-wrap home-hero" id="hero" aria-labelledby="hero-title">
+        <div class="home-intro">
+          <h1 id="hero-title">GCP 成本审计与上线基础设施</h1>
+          <p>Mizumoto Tech 由创始人主导交付。我们审计云支出，也搭建可由你的团队评审和接手的 GCP 基础设施与发布流程。</p>
+          <div class="home-actions">
+            <a class="home-button" href="#contact">沟通 GCP 项目</a>
+            <a class="home-link" href="#services">查看服务</a>
           </div>
         </div>
-      </section>
 
-      <section class="capability-strip" aria-label="云可靠性能力">
-        <div class="capability-inner">
-          <span>GCP</span>
-          <span>GKE</span>
-          <span>Terraform</span>
-          <span>CI/CD</span>
-          <span>ArgoCD</span>
-          <span>SLO</span>
-          <span>Runbooks</span>
-          <span>Cost Hygiene</span>
-        </div>
-      </section>
-
-      <section class="section audience" id="support" aria-labelledby="support-title">
-        <div class="section-heading">
-          <p class="eyebrow">服务对象</p>
-          <h2 id="support-title">适合需要资深云可靠性判断、但暂不招聘全职平台工程师的团队。</h2>
-        </div>
-        <div class="audience-grid">
-          <article class="service-card">
-            <span class="card-index">01</span>
-            <p class="service-type">MSP</p>
-            <h3>专业交付补位</h3>
-            <p>为云可靠性相关工作提供溢出产能与专项交付支持。</p>
-          </article>
-          <article class="service-card">
-            <span class="card-index">02</span>
-            <p class="service-type">云咨询公司</p>
-            <h3>评审与实施支持</h3>
-            <p>围绕 GCP、Kubernetes、Terraform 与 CI/CD 项目提供资深评审和实施支持。</p>
-          </article>
-          <article class="service-card">
-            <span class="card-index">03</span>
-            <p class="service-type">软件服务团队</p>
-            <h3>运营交接</h3>
-            <p>支持运营准备度、发布流程、Runbook 与项目交接材料。</p>
-          </article>
-          <article class="service-card">
-            <span class="card-index">04</span>
-            <p class="service-type">成长型技术团队</p>
-            <h3>扩张前降低风险</h3>
-            <p>在基础设施问题变成生产风险前，提供成本可见性、上线基础与实用 SRE 支持。</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="section entry-service" id="entry" aria-labelledby="entry-title">
-        <div class="section-heading">
-          <p class="eyebrow">核心服务</p>
-          <h2 id="entry-title">面向 GCP 团队的两项主要服务</h2>
-        </div>
-        <div class="entry-panel">
-          <div class="entry-copy">
-            <p class="lead-copy">
-              可先通过只读的 GCP FinOps 成本审计看清成本去向，或通过固定范围的 Launch Bootstrap
-              在上线前建立可评审的基础设施与发布路径。已在运行的系统可按需提供 Runbook 与运维交接。
-            </p>
-            <div class="doc-link-group" aria-label="核心服务操作">
-              <a class="doc-link" href="#services">比较服务</a>
-              <a class="doc-link" href="#contact">沟通 GCP 服务范围</a>
-            </div>
-          </div>
-          <div class="entry-spec">
+        <aside class="home-report" aria-labelledby="report-title">
+          <p class="home-kicker">审计报告摘录</p>
+          <h2 id="report-title">一次生产环境 GCP 成本审计</h2>
+          <p>只读审计，案例已去标识化。报告展示了如何核对账单，并据此为工程改进建议排序。</p>
+          <dl class="home-metrics">
             <div>
-              <span>GCP FinOps 成本审计</span>
-              <p>为期一周的只读 GCP 账单与用量审计：支出核对、成本驱动项、按优先级排序的书面建议，以及各项建议的风险与取舍。</p>
+              <dt>完整账期与账单导出数据的对账偏差</dt>
+              <dd>0.00%</dd>
             </div>
             <div>
-              <span>Launch Bootstrap</span>
-              <p>固定范围的 GCP Terraform 基线、带审批门禁的 CI/CD 发布路径与基础运维交接。</p>
+              <dt>已归属到具体服务的支出占比</dt>
+              <dd>~97%</dd>
             </div>
             <div>
-              <span>交付控制</span>
-              <p>从初始范围定义到最终验证均由资深工程直接评审。</p>
+              <dt>项工程改进建议，按影响和风险排序</dt>
+              <dd>8</dd>
             </div>
-          </div>
-        </div>
+          </dl>
+          <a class="home-link" href="case-studies/finops-cost-audit/">阅读 FinOps 案例（英文）</a>
+        </aside>
       </section>
 
-      <section class="section services" id="services" aria-labelledby="services-title">
-        <div class="section-heading">
-          <p class="eyebrow">服务包</p>
-          <h2 id="services-title">面向成本可见性、上线基础和 Day-2 运营的实用 GCP 服务。</h2>
+      <section class="home-wrap home-section" id="services" tabindex="-1" aria-labelledby="services-title">
+        <div class="home-section-head" id="entry">
+          <h2 id="services-title">服务</h2>
         </div>
-        <p class="service-entry-note">
-          GCP FinOps 成本审计与 Launch Bootstrap 是两项主要服务。已有系统可按需咨询运维交接。
-        </p>
-        <div class="service-grid">
-          <article class="service-card primary-service">
-            <span class="card-index">01</span>
-            <p class="service-type">成本审计</p>
+        <div class="home-services">
+          <article>
+            <p class="home-kicker">为期一周 · 只读</p>
             <h3>GCP FinOps 成本审计</h3>
-            <p>为期一周的只读 GCP 账单与用量审计：支出核对、成本驱动项、按优先级排序的书面建议，
-              以及每项建议背后的风险与取舍。</p>
-            <div class="doc-link-group" aria-label="GCP FinOps 成本审计操作">
-              <a class="doc-link" href="docs.html?doc=content%2Fimported%2Fsre-runbooks%2Fservices%2Fcost-hygiene-pack_zh.md">查看公开说明</a>
-              <a class="doc-link" href="case-studies/finops-cost-audit/">查看案例研究（英文）</a>
-              <a class="doc-link" href="#contact">咨询此审计</a>
+            <p>我们将支出与 GCP 账单导出数据核对，识别主要成本驱动项。你会收到一份书面报告，其中的工程改进建议按影响排序，并说明风险和取舍。</p>
+            <div class="home-links">
+              <a class="home-link" href="docs.html?doc=content%2Fimported%2Fsre-runbooks%2Fservices%2Fcost-hygiene-pack_zh.md">查看审计范围</a>
             </div>
           </article>
-          <article class="service-card primary-service">
-            <span class="card-index">02</span>
-            <p class="service-type">上线基础</p>
+          <article>
+            <p class="home-kicker">固定范围 · 上线准备</p>
             <h3>Launch Bootstrap</h3>
-            <p>固定范围的 GCP Terraform 基线、带审批门禁的 CI/CD 发布路径与基础运维交接——面向准备上线
-              或需要重建交付路径的系统。基础与发布链已在自有 GCP lab 端到端验证。</p>
-            <div class="doc-link-group" aria-label="Launch Bootstrap 操作">
-              <a class="doc-link" href="docs.html?doc=content%2Fimported%2Fsre-runbooks%2Fservices%2Fterraform-foundation-pack_zh.md">Terraform 范围说明</a>
-              <a class="doc-link" href="docs.html?doc=content%2Fimported%2Fsre-runbooks%2Fservices%2Fcicd-bootstrap-pack_zh.md">CI/CD 范围说明</a>
-              <a class="doc-link" href="#contact">咨询此路径</a>
-            </div>
-          </article>
-          <article class="service-card primary-service">
-            <span class="card-index">03</span>
-            <p class="service-type">Day-2 运维 · 按需提供</p>
-            <h3>Runbook &amp; Handover</h3>
-            <p>面向已有系统按需提供，包含运维手册、升级路径与就绪签核。</p>
-            <div class="doc-link-group" aria-label="Runbook 与交接操作">
-              <a class="doc-link" href="docs.html?doc=content%2Fimported%2Fsre-runbooks%2Fservices%2Fday-2-operations-handover-pack_zh.md">查看公开说明</a>
-              <a class="doc-link" href="docs.html?doc=content%2Fimported%2Fsre-runbooks%2Ftemplates%2Frunbook-template_zh.md">Runbook 模板</a>
-              <a class="doc-link" href="#contact">咨询运维交接</a>
+            <p>交付 GCP Terraform 基线、带审批门禁的 CI/CD 发布流程及基础运维交接。Terraform 基线和发布流程已在我们自有的 GCP 实验环境中完成端到端验证。</p>
+            <div class="home-links">
+              <a class="home-link" href="docs.html?doc=content%2Fimported%2Fsre-runbooks%2Fservices%2Fterraform-foundation-pack_zh.md">Terraform 范围说明</a>
+              <a class="home-link" href="docs.html?doc=content%2Fimported%2Fsre-runbooks%2Fservices%2Fcicd-bootstrap-pack_zh.md">CI/CD 范围说明</a>
             </div>
           </article>
         </div>
-      </section>
-
-      <section class="section delivery" id="delivery" aria-labelledby="delivery-title">
-        <div class="section-heading">
-          <p class="eyebrow">交付模式</p>
-          <h2 id="delivery-title">资深判断优先，边界清晰的实施其次。</h2>
-        </div>
-        <div class="delivery-copy">
-          <article>
-            <span>01</span>
-            <h3>创始人主导的资深评审</h3>
-            <p>
-              架构决策、影响生产的评审、访问边界和最终交付验证，均保留在资深工程直接评审之下。
-            </p>
-          </article>
-          <article>
-            <span>02</span>
-            <h3>受控访问边界</h3>
-            <p>
-              安全敏感工作需要资深工程直接处理、严格的访问边界或客户单独批准。
-            </p>
-          </article>
-          <article>
-            <span>03</span>
-            <h3>范围清晰的实施支持</h3>
-            <p>
-              较低敏感度的实施支持可在后续合作中单独划定范围，具体取决于交付边界和风险画像。
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <section class="section standards" id="standards" aria-labelledby="standards-title">
-        <div class="section-heading">
-          <p class="eyebrow">工作原则</p>
-          <h2 id="standards-title">开始交付前先明确边界。</h2>
-        </div>
-        <ul class="standards-list">
-          <li>
-            <span>01</span>
-            <strong>风险画像优先</strong>
-            <p>实施前先明确访问级别、生产影响、安全敏感性和评审要求。</p>
-          </li>
-          <li>
-            <span>02</span>
-            <strong>可评审输出</strong>
-            <p>报告、Pull Request、Runbook、检查清单和图表都应便于评审与交接。</p>
-          </li>
-          <li>
-            <span>03</span>
-            <strong>生产安全交付</strong>
-            <p>高敏工作由资深工程评审和直接交付控制。最终评审和交付责任保留在资深工程层。</p>
-          </li>
-          <li>
-            <span>04</span>
-            <strong>公开安全沟通</strong>
-            <p>避免不必要暴露客户密钥、日志、凭据和生产敏感细节。</p>
-          </li>
-        </ul>
-      </section>
-
-      <section class="section company-section" id="company" aria-labelledby="company-title">
-        <div class="section-heading">
-          <p class="eyebrow">公司信息</p>
-          <h2 id="company-title">Company information</h2>
-        </div>
-        <div class="company-layout">
-          <div class="about-panel">
-            <div class="company-overview">
-              <p>
-                Mizumoto Tech 是水本云科技（武汉）有限公司运营的 Cloud Platform 与 SRE 服务品牌。
-              </p>
-              <div class="company-logo-card">
-                <img src="assets/pic/mizumoto-tech-wordmark.svg" alt="Mizumoto Tech" width="7114" height="834">
-              </div>
-            </div>
-            <div class="founder-overview">
-              <div class="about-copy">
-                <p>
-                  服务由在日本工作的 SRE Supervisor Ruiyuan "Mizumoto" Xu 主导。
-                  创始人本科毕业于中国人民大学计算机科学专业，后取得 University of Colorado
-                  Boulder（科罗拉多大学博尔德分校）计算机科学硕士学位及数据科学研究生证书，
-                  具备 GCP/GKE、Kubernetes、Terraform、ArgoCD、CI/CD、SLO/SLI、可观测性、
-                  故障响应、灾难恢复、IAM/IAP 与云成本治理等生产环境实践经验。
-                </p>
-              </div>
-              <button class="founder-photo" type="button" data-photo-open aria-label="查看 Ruiyuan Mizumoto Xu 的大图照片">
-                <img src="assets/pic/avatar_03_study_square.jpg" alt="Ruiyuan Mizumoto Xu">
-              </button>
-            </div>
+        <div class="home-handover">
+          <div>
+            <h3>运维手册与交接</h3>
+            <p>面向已有系统按需提供，包含运维手册、故障升级路径和就绪签核。</p>
           </div>
-          <dl class="company-facts">
+          <div class="home-links">
+            <a class="home-link" href="docs.html?doc=content%2Fimported%2Fsre-runbooks%2Fservices%2Fday-2-operations-handover-pack_zh.md">交接范围说明</a>
+            <a class="home-link" href="docs.html?doc=content%2Fimported%2Fsre-runbooks%2Ftemplates%2Frunbook-template_zh.md">运维手册模板</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="home-wrap home-section home-split" id="delivery" aria-labelledby="delivery-title">
+        <div class="home-section-head">
+          <h2 id="delivery-title">我们如何交付</h2>
+        </div>
+        <div class="home-rows">
+          <section id="support" aria-labelledby="support-title">
+            <h3 id="support-title">合作团队</h3>
+            <p>我们为托管服务提供商、云咨询公司、软件服务团队和工程团队提供范围明确的资深 GCP 工程支持。</p>
+          </section>
+          <section aria-labelledby="review-title">
+            <h3 id="review-title">创始人直接评审</h3>
+            <p>创始人直接评审服务范围、架构决策、访问边界和生产影响，并验证最终交付。视风险而定，敏感工作由资深工程师直接处理、限制访问权限，或由客户单独批准。</p>
+          </section>
+          <section id="standards" aria-labelledby="standards-title">
+            <h3 id="standards-title">工作原则</h3>
+            <p>报告、Pull Request 和运维手册均供团队评审与交接。我们限制客户凭据、日志和生产敏感信息的暴露。</p>
+          </section>
+        </div>
+      </section>
+
+      <section class="home-wrap home-section home-split" id="company" tabindex="-1" aria-labelledby="company-title">
+        <div class="home-section-head">
+          <h2 id="company-title">关于 Mizumoto Tech</h2>
+        </div>
+        <div class="home-rows">
+          <div class="home-founder">
             <div>
-              <dt>对外品牌</dt>
-              <dd>Mizumoto Tech</dd>
+              <h3>Ruiyuan “Mizumoto” Xu</h3>
+              <p>创始人，在日本担任 SRE Supervisor，具备 GCP、GKE、Kubernetes、Terraform、Argo CD、CI/CD、SLO/SLI、可观测性、故障响应、灾难恢复、IAM/IAP 和云成本治理的生产环境经验。</p>
+              <p>本科毕业于中国人民大学计算机科学专业，获科罗拉多大学博尔德分校计算机科学硕士学位及数据科学研究生证书。</p>
             </div>
+            <button class="home-photo" type="button" data-photo-open aria-label="查看 Ruiyuan Mizumoto Xu 的大图照片">
+              <img src="assets/pic/avatar_03_study_square.jpg" alt="" width="1086" height="1448" loading="lazy">
+            </button>
+          </div>
+          <dl class="home-company">
             <div>
               <dt>网站运营主体</dt>
               <dd>水本云科技（武汉）有限公司 / Mizumoto Cloud Technology (Wuhan) Co., Ltd.</dd>
@@ -401,22 +161,15 @@
               <dt>日本侧业务执行</dt>
               <dd>东京 / 日本</dd>
             </div>
-            <div>
-              <dt>业务重点</dt>
-              <dd>云平台、SRE、GCP/GKE、Kubernetes、Terraform、CI/CD、可观测性、Runbook、云成本治理、运营准备度</dd>
-            </div>
           </dl>
         </div>
       </section>
 
-      <section class="section contact-section" id="contact" aria-labelledby="contact-title">
-        <div class="contact-panel">
-          <div>
-            <p class="eyebrow">联系</p>
-            <h2 id="contact-title">沟通 GCP 服务范围</h2>
-            <p>
-              简单介绍当前 GCP 环境，以及你希望解决的问题。
-            </p>
+      <section class="home-contact" id="contact" tabindex="-1" aria-labelledby="contact-title">
+        <div class="home-wrap home-split">
+          <div class="home-section-head">
+            <h2 id="contact-title">沟通 GCP 项目</h2>
+            <p>简单介绍当前的 GCP 环境，以及你希望解决的问题。</p>
           </div>
           <form
             class="contact-form"
@@ -433,8 +186,6 @@
             aria-describedby="contact-form-note contact-form-status"
           >
             <div class="contact-form-heading">
-              <span>范围沟通</span>
-              <strong>提交咨询</strong>
               <p id="contact-form-note">请选择服务方向，并说明你希望实现的结果。</p>
             </div>
             <div class="contact-form-grid">
@@ -488,19 +239,9 @@
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div>
-        <strong>&copy; 2026 Mizumoto Tech.</strong>
-        <p>Mizumoto Tech 是水本云科技（武汉）有限公司运营的服务品牌。</p>
-        <p>Cloud Platform / SRE / GCP / Kubernetes / Terraform / CI/CD</p>
-      </div>
-      <div class="footer-links" aria-label="页脚链接">
-        <a href="#entry">核心服务</a>
-        <a href="#services">服务包</a>
-        <a href="#delivery">交付模式</a>
-        <a href="docs.html?doc=content%2Fimported%2Fsre-runbooks%2Fdocs%2Fservice-positioning_zh.md">公开文档</a>
-        <a href="https://www.mizumoto.tech">English</a>
-      </div>
+    <footer class="home-wrap home-footer">
+      <p>&copy; 2026 Mizumoto Tech · 由水本云科技（武汉）有限公司运营</p>
+      <a class="home-link" href="docs.html?doc=content%2Fimported%2Fsre-runbooks%2Fdocs%2Fservice-positioning_zh.md">公开文档</a>
     </footer>
 
     <dialog class="photo-dialog" aria-label="Ruiyuan Mizumoto Xu 照片">
@@ -525,97 +266,8 @@
       </div>
     </div>
 
+    <script src="assets/js/home-menu.js" defer></script>
     <script>
-      const indicator = document.querySelector('.section-indicator');
-      const indicatorToggle = document.querySelector('.indicator-toggle');
-      const indicatorLinks = Array.from(document.querySelectorAll('.section-indicator a'));
-      const indicatorSections = new Set(
-        indicatorLinks.map((link) => link.getAttribute('data-section'))
-      );
-      const targets = Array.from(document.querySelectorAll('section[id]')).filter((target) =>
-        indicatorSections.has(target.id)
-      );
-      const visibilityRatios = new Map();
-      const indicatorStorageKey = 'mizumoto-section-indicator-collapsed';
-
-      const setIndicatorCollapsed = (isCollapsed) => {
-        document.body.dataset.indicatorCollapsed = String(isCollapsed);
-        if (!indicator || !indicatorToggle) {
-          return;
-        }
-        indicator.dataset.collapsed = String(isCollapsed);
-        indicatorToggle.setAttribute('aria-expanded', String(!isCollapsed));
-        indicatorToggle.setAttribute(
-          'aria-label',
-          isCollapsed ? '展开章节导航' : '收起章节导航'
-        );
-      };
-
-      const savedIndicatorState = localStorage.getItem(indicatorStorageKey);
-      setIndicatorCollapsed(
-        savedIndicatorState === null ? window.innerWidth < 1480 : savedIndicatorState === 'true'
-      );
-
-      if (indicatorToggle) {
-        indicatorToggle.addEventListener('click', () => {
-          const nextState = indicator?.dataset.collapsed !== 'true';
-          setIndicatorCollapsed(nextState);
-          localStorage.setItem(indicatorStorageKey, String(nextState));
-        });
-      }
-
-      const setActiveLink = (activeId) => {
-        indicatorLinks.forEach((link) => {
-          const isActive = link.getAttribute('data-section') === activeId;
-          if (isActive) {
-            link.setAttribute('data-active', 'true');
-            link.setAttribute('aria-current', 'true');
-          } else {
-            link.removeAttribute('data-active');
-            link.removeAttribute('aria-current');
-          }
-        });
-
-        const activeLink = indicatorLinks.find(
-          (link) => link.getAttribute('data-section') === activeId
-        );
-        if (!indicator || !activeLink) {
-          return;
-        }
-
-        const activeIndex = Number(activeLink.getAttribute('data-index'));
-        const maxIndex = Math.max(indicatorLinks.length - 1, 1);
-        const progress = (activeIndex / maxIndex) * 100;
-        indicator.style.setProperty('--indicator-progress', `${progress}%`);
-      };
-
-      setActiveLink('hero');
-
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            visibilityRatios.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
-          });
-
-          let bestId = 'hero';
-          let bestRatio = 0;
-          visibilityRatios.forEach((ratio, id) => {
-            if (ratio > bestRatio) {
-              bestRatio = ratio;
-              bestId = id;
-            }
-          });
-          setActiveLink(bestId);
-        },
-        {
-          root: null,
-          rootMargin: '-24% 0px -52% 0px',
-          threshold: [0, 0.2, 0.4, 0.6, 0.8, 1]
-        }
-      );
-
-      targets.forEach((target) => observer.observe(target));
-
       const photoDialog = document.querySelector('.photo-dialog');
       const photoOpen = document.querySelector('[data-photo-open]');
       const photoClose = document.querySelector('[data-photo-close]');

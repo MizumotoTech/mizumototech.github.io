@@ -22,393 +22,133 @@
     <link rel="alternate" hreflang="zh-Hans" href="https://www.mizumoto.tech/zh">
     <link rel="alternate" hreflang="en" href="https://www.mizumoto.tech/">
     <link rel="stylesheet" href="assets/css/site.css">
+    <link rel="stylesheet" href="assets/css/home.css">
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   </head>
-  <body>
-    <aside class="section-indicator" aria-label="Page sections">
-      <button class="indicator-toggle" type="button" aria-label="Collapse section navigation" aria-expanded="true">
-        <span class="toggle-expanded" aria-hidden="true">&lt;</span>
-        <span class="toggle-collapsed" aria-hidden="true">&gt;</span>
-      </button>
-      <ol>
-        <li>
-          <a href="#hero" data-section="hero" data-index="0">
-            <span class="indicator-index">01</span>
-            <span class="indicator-label">Overview</span>
-          </a>
-        </li>
-        <li>
-          <a href="#support" data-section="support" data-index="1">
-            <span class="indicator-index">02</span>
-            <span class="indicator-label">Who We Support</span>
-          </a>
-        </li>
-        <li>
-          <a href="#entry" data-section="entry" data-index="2">
-            <span class="indicator-index">03</span>
-            <span class="indicator-label">Core Services</span>
-          </a>
-        </li>
-        <li>
-          <a href="#services" data-section="services" data-index="3">
-            <span class="indicator-index">04</span>
-            <span class="indicator-label">Service Packs</span>
-          </a>
-        </li>
-        <li>
-          <a href="#delivery" data-section="delivery" data-index="4">
-            <span class="indicator-index">05</span>
-            <span class="indicator-label">Delivery Model</span>
-          </a>
-        </li>
-        <li>
-          <a href="#standards" data-section="standards" data-index="5">
-            <span class="indicator-index">06</span>
-            <span class="indicator-label">Operating Principles</span>
-          </a>
-        </li>
-        <li>
-          <a href="#company" data-section="company" data-index="6">
-            <span class="indicator-index">07</span>
-            <span class="indicator-label">Company</span>
-          </a>
-        </li>
-        <li>
-          <a href="#contact" data-section="contact" data-index="7">
-            <span class="indicator-index">08</span>
-            <span class="indicator-label">Contact</span>
-          </a>
-        </li>
-      </ol>
-    </aside>
-
-    <header class="site-header">
-      <a class="brand" href="/" aria-label="Mizumoto Tech home">
-        <img class="brand-wordmark" src="assets/pic/mizumoto-tech-wordmark.svg" alt="" width="7114" height="834">
-      </a>
-
-      <nav class="site-nav" aria-label="Primary navigation">
-        <div class="nav-links">
-          <a href="#entry">Core Services</a>
-          <a href="#services">Service Packs</a>
-          <a href="#delivery">Delivery</a>
+  <body class="home-page">
+    <a class="home-skip" href="#main-content">Skip to content</a>
+    <header class="home-header">
+      <div class="home-wrap home-header-inner">
+        <a class="home-brand" href="./" aria-label="Mizumoto Tech home">
+          <img src="assets/pic/mizumoto-tech-wordmark.svg" alt="" width="7114" height="834">
+        </a>
+        <button class="home-menu-toggle" type="button" aria-expanded="false" aria-controls="home-nav" hidden>
+          Menu <span class="home-menu-icon" aria-hidden="true">▾</span>
+        </button>
+        <nav class="home-nav" id="home-nav" aria-label="Main navigation">
+          <a href="#services">Services</a>
+          <a href="case-studies/finops-cost-audit/">Case study</a>
           <a href="#company">Company</a>
           <a href="#contact">Contact</a>
-        </div>
-        <div class="nav-actions">
-          <a class="language-link" href="zh.html" lang="zh-Hans">中文</a>
-          <a class="nav-cta" href="#contact">Discuss your GCP scope</a>
-        </div>
-      </nav>
+        </nav>
+        <a class="home-language" href="zh.html" lang="zh-Hans">中文</a>
+      </div>
     </header>
 
-    <main>
-      <section class="hero" id="hero" aria-labelledby="hero-title">
-        <div class="hero-inner">
-          <div class="hero-content">
-            <p class="eyebrow">Mizumoto Tech</p>
-            <h1 id="hero-title">Reviewable GCP reliability engineering.</h1>
-            <p class="hero-copy">
-              GCP cost audits, Terraform foundations, CI/CD release paths, and
-              runbooks that are repeatable, reviewable, and ready for handover.
-            </p>
-            <p class="hero-copy">
-              We help MSPs, cloud consultancies, software agencies, and growing
-              engineering teams reduce cloud platform risk without hiring a
-              full-time SRE.
-            </p>
-            <p class="credential-line">
-              Start with a one-week read-only GCP FinOps Cost Audit or a
-              fixed-scope Launch Bootstrap. Runbook &amp; Handover is available on
-              request for existing systems.
-            </p>
-            <div class="hero-actions" aria-label="Page shortcuts">
-              <a class="button primary" href="#contact">Discuss your GCP scope</a>
-              <a class="button secondary" href="#services">View Service Packs</a>
-              <a class="button secondary" href="docs.html?doc=content%2Fimported%2Fsre-runbooks%2Fdocs%2Fservice-positioning.md">Public service notes</a>
-            </div>
-          </div>
-
-          <div class="hero-panel-stack">
-            <aside class="hero-review-card" aria-label="Core services summary">
-              <p class="eyebrow">Core Services</p>
-              <h2>Two ways to start</h2>
-              <dl>
-                <div>
-                  <dt>GCP FinOps Cost Audit</dt>
-                  <dd>One-week read-only billing and usage audit with prioritized written recommendations</dd>
-                </div>
-                <div>
-                  <dt>Launch Bootstrap</dt>
-                  <dd>Terraform baseline, gated CI/CD release path, and basic operational handover</dd>
-                </div>
-                <div>
-                  <dt>Delivery control</dt>
-                  <dd>Direct senior review from scope to final validation</dd>
-                </div>
-              </dl>
-            </aside>
-
-            <div class="architecture-panel" aria-hidden="true">
-              <div class="panel-topline">
-                <span>Reliability map</span>
-                <span>GCP foundation</span>
-              </div>
-              <div class="infra-map">
-                <span class="map-line line-a"></span>
-                <span class="map-line line-b"></span>
-                <span class="map-line line-c"></span>
-                <div class="diagram-node node-platform">Platform</div>
-                <div class="diagram-node node-release">CI/CD</div>
-                <div class="diagram-node node-runtime">GKE</div>
-                <div class="diagram-node node-observe">SLO</div>
-                <div class="diagram-node node-handover">Runbooks</div>
-              </div>
-              <div class="review-console">
-                <span>review.boundaries: scoped</span>
-                <span>terraform.plan: reviewable</span>
-                <span>handover.assets: ready</span>
-              </div>
-            </div>
+    <main id="main-content" tabindex="-1">
+      <section class="home-wrap home-hero" id="hero" aria-labelledby="hero-title">
+        <div class="home-intro">
+          <h1 id="hero-title">GCP cost audits and launch foundations</h1>
+          <p>Mizumoto Tech is a founder-led engineering practice. We audit cloud spend and build GCP infrastructure and release workflows your team can review and operate.</p>
+          <div class="home-actions">
+            <a class="home-button" href="#contact">Discuss your GCP project</a>
+            <a class="home-link" href="#services">Explore services</a>
           </div>
         </div>
-      </section>
 
-      <section class="capability-strip" aria-label="Cloud reliability capabilities">
-        <div class="capability-inner">
-          <span>GCP</span>
-          <span>GKE</span>
-          <span>Terraform</span>
-          <span>CI/CD</span>
-          <span>ArgoCD</span>
-          <span>SLO</span>
-          <span>Runbooks</span>
-          <span>Cost Hygiene</span>
-        </div>
-      </section>
-
-      <section class="section audience" id="support" aria-labelledby="support-title">
-        <div class="section-heading">
-          <p class="eyebrow">Who We Support</p>
-          <h2 id="support-title">Built for teams that need senior cloud reliability judgment without hiring a full-time platform engineer.</h2>
-        </div>
-        <div class="audience-grid">
-          <article class="service-card">
-            <span class="card-index">01</span>
-            <p class="service-type">MSPs</p>
-            <h3>Specialist delivery capacity</h3>
-            <p>Overflow and specialist delivery support for cloud reliability work.</p>
-          </article>
-          <article class="service-card">
-            <span class="card-index">02</span>
-            <p class="service-type">Cloud consultancies</p>
-            <h3>Review and implementation support</h3>
-            <p>Senior review and implementation support for GCP, Kubernetes, Terraform, and CI/CD projects.</p>
-          </article>
-          <article class="service-card">
-            <span class="card-index">03</span>
-            <p class="service-type">Software agencies</p>
-            <h3>Operational handover</h3>
-            <p>Operational readiness, release workflow, runbook, and handover support.</p>
-          </article>
-          <article class="service-card">
-            <span class="card-index">04</span>
-            <p class="service-type">Growing teams</p>
-            <h3>Risk reduction before scale</h3>
-            <p>Cost visibility, launch foundations, and practical SRE support before infrastructure problems become production risks.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="section entry-service" id="entry" aria-labelledby="entry-title">
-        <div class="section-heading">
-          <p class="eyebrow">Core Services</p>
-          <h2 id="entry-title">Two primary services for GCP teams</h2>
-        </div>
-        <div class="entry-panel">
-          <div class="entry-copy">
-            <p class="lead-copy">
-              Start with a read-only GCP FinOps Cost Audit to understand where
-              spend goes, or a fixed-scope Launch Bootstrap to put a reviewable
-              foundation and release path in place before launch. Runbook &amp;
-              Handover is available on request for existing systems.
-            </p>
-            <div class="doc-link-group" aria-label="Core services actions">
-              <a class="doc-link" href="#services">Compare services</a>
-              <a class="doc-link" href="#contact">Discuss your GCP scope</a>
-            </div>
-          </div>
-          <div class="entry-spec">
+        <aside class="home-report" aria-labelledby="report-title">
+          <p class="home-kicker">From the audit report</p>
+          <h2 id="report-title">A production GCP cost audit</h2>
+          <p>A de-identified, read-only audit. See how the billing export was reconciled and used to prioritize engineering changes.</p>
+          <dl class="home-metrics">
             <div>
-              <span>GCP FinOps Cost Audit</span>
-              <p>One-week read-only GCP billing and usage audit: spend reconciliation, cost drivers, prioritized written recommendations, and their risks and trade-offs.</p>
+              <dt>Variance against the billing export across full billing months</dt>
+              <dd>0.00%</dd>
             </div>
             <div>
-              <span>Launch Bootstrap</span>
-              <p>A fixed-scope GCP Terraform baseline, a gated CI/CD release path, and a basic operational handover.</p>
+              <dt>of spend mapped to owning services</dt>
+              <dd>~97%</dd>
             </div>
             <div>
-              <span>Delivery control</span>
-              <p>Direct senior review from initial scope through final validation.</p>
+              <dt>engineering recommendations ranked by impact and risk</dt>
+              <dd>8</dd>
             </div>
-          </div>
-        </div>
+          </dl>
+          <a class="home-link" href="case-studies/finops-cost-audit/">Read the FinOps case study</a>
+        </aside>
       </section>
 
-      <section class="section services" id="services" aria-labelledby="services-title">
-        <div class="section-heading">
-          <p class="eyebrow">Service Packs</p>
-          <h2 id="services-title">Practical GCP services for cost visibility, launch foundations, and day-2 operations.</h2>
+      <section class="home-wrap home-section" id="services" tabindex="-1" aria-labelledby="services-title">
+        <div class="home-section-head" id="entry">
+          <h2 id="services-title">Services</h2>
         </div>
-        <p class="service-entry-note">
-          GCP FinOps Cost Audit and Launch Bootstrap are the two primary services. Runbook &amp;
-          Handover is available on request for existing systems. One scoping conversation confirms
-          which fits.
-        </p>
-        <div class="service-grid">
-          <article class="service-card primary-service">
-            <span class="card-index">01</span>
-            <p class="service-type">Cost audit</p>
+        <div class="home-services">
+          <article>
+            <p class="home-kicker">One-week · Read-only</p>
             <h3>GCP FinOps Cost Audit</h3>
-            <p>A one-week read-only audit of GCP billing and usage: spend reconciliation, cost drivers,
-              prioritized written recommendations, and the risks and trade-offs behind each one.</p>
-            <div class="doc-link-group" aria-label="GCP FinOps Cost Audit actions">
-              <a class="doc-link" href="docs.html?doc=content%2Fimported%2Fsre-runbooks%2Fservices%2Fcost-hygiene-pack.md">Read public brief</a>
-              <a class="doc-link" href="case-studies/finops-cost-audit/">Read the case study</a>
-              <a class="doc-link" href="#contact">Discuss this audit</a>
+            <p>We reconcile spend against your GCP billing export and identify the main cost drivers. You receive a written report that ranks engineering recommendations by impact and explains the risks and trade-offs.</p>
+            <div class="home-links">
+              <a class="home-link" href="docs.html?doc=content%2Fimported%2Fsre-runbooks%2Fservices%2Fcost-hygiene-pack.md">Read the audit brief</a>
             </div>
           </article>
-          <article class="service-card primary-service">
-            <span class="card-index">02</span>
-            <p class="service-type">Pre-launch foundation</p>
+          <article>
+            <p class="home-kicker">Fixed scope · Before launch</p>
             <h3>Launch Bootstrap</h3>
-            <p>A fixed-scope GCP Terraform baseline, a gated CI/CD release path, and a basic operational
-              handover — for systems preparing to launch or rebuilding their delivery path. Foundation
-              and promotion chain validated end-to-end in our own GCP lab.</p>
-            <div class="doc-link-group" aria-label="Launch Bootstrap actions">
-              <a class="doc-link" href="docs.html?doc=content%2Fimported%2Fsre-runbooks%2Fservices%2Fterraform-foundation-pack.md">Terraform scope brief</a>
-              <a class="doc-link" href="docs.html?doc=content%2Fimported%2Fsre-runbooks%2Fservices%2Fcicd-bootstrap-pack.md">CI/CD scope brief</a>
-              <a class="doc-link" href="#contact">Discuss this path</a>
+            <p>You receive a GCP Terraform baseline, a CI/CD release path with approval gates, and a basic operational handover. We validated the Terraform baseline and release path end to end in our own GCP lab.</p>
+            <div class="home-links">
+              <a class="home-link" href="docs.html?doc=content%2Fimported%2Fsre-runbooks%2Fservices%2Fterraform-foundation-pack.md">Terraform scope</a>
+              <a class="home-link" href="docs.html?doc=content%2Fimported%2Fsre-runbooks%2Fservices%2Fcicd-bootstrap-pack.md">CI/CD scope</a>
             </div>
           </article>
-          <article class="service-card primary-service">
-            <span class="card-index">03</span>
-            <p class="service-type">Day-2 operations · On request</p>
+        </div>
+        <div class="home-handover">
+          <div>
             <h3>Runbook &amp; Handover</h3>
-            <p>Available on request for existing systems. Includes runbooks, escalation paths, and
-              readiness sign-off.</p>
-            <div class="doc-link-group" aria-label="Runbook and Handover actions">
-              <a class="doc-link" href="docs.html?doc=content%2Fimported%2Fsre-runbooks%2Fservices%2Fday-2-operations-handover-pack.md">Read public brief</a>
-              <a class="doc-link" href="docs.html?doc=content%2Fimported%2Fsre-runbooks%2Ftemplates%2Frunbook-template.md">Runbook template</a>
-              <a class="doc-link" href="#contact">Ask about handover</a>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="section delivery" id="delivery" aria-labelledby="delivery-title">
-        <div class="section-heading">
-          <p class="eyebrow">Delivery Model</p>
-          <h2 id="delivery-title">Senior judgment first. Scoped implementation second.</h2>
-        </div>
-        <div class="delivery-copy">
-          <article>
-            <span>01</span>
-            <h3>Founder-led senior review</h3>
-            <p>
-              Architecture decisions, production-impacting reviews, access
-              boundaries, and final delivery validation stay under direct senior
-              review.
-            </p>
-          </article>
-          <article>
-            <span>02</span>
-            <h3>Controlled access boundaries</h3>
-            <p>
-              Security-sensitive work requires direct senior handling, strict
-              access boundaries, or separate client approval.
-            </p>
-          </article>
-          <article>
-            <span>03</span>
-            <h3>Scoped implementation support</h3>
-            <p>
-              Selected lower-sensitivity implementation support may be scoped
-              separately in future engagements, depending on delivery boundaries
-              and risk profile.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <section class="section standards" id="standards" aria-labelledby="standards-title">
-        <div class="section-heading">
-          <p class="eyebrow">Operating Principles</p>
-          <h2 id="standards-title">Clear boundaries before delivery work begins.</h2>
-        </div>
-        <ul class="standards-list">
-          <li>
-            <span>01</span>
-            <strong>Risk profile first</strong>
-            <p>We clarify access level, production impact, security sensitivity, and review requirements before implementation.</p>
-          </li>
-          <li>
-            <span>02</span>
-            <strong>Reviewable outputs</strong>
-            <p>Reports, pull requests, runbooks, checklists, and diagrams are designed to be reviewed and handed over.</p>
-          </li>
-          <li>
-            <span>03</span>
-            <strong>Production-safe delivery</strong>
-            <p>High-sensitivity work remains under senior engineering review and direct delivery control. Final review and delivery responsibility stay with the senior engineering layer.</p>
-          </li>
-          <li>
-            <span>04</span>
-            <strong>Public-safe communication</strong>
-            <p>We avoid unnecessary exposure of customer secrets, logs, credentials, and production-sensitive details.</p>
-          </li>
-        </ul>
-      </section>
-
-      <section class="section company-section" id="company" aria-labelledby="company-title">
-        <div class="section-heading">
-          <p class="eyebrow">Company</p>
-          <h2 id="company-title">Company information</h2>
-        </div>
-        <div class="company-layout">
-          <div class="about-panel">
-            <div class="company-overview">
-              <p>
-                Mizumoto Tech is a Cloud Platform and SRE service brand operated by
-                Mizumoto Cloud Technology (Wuhan) Co., Ltd.
-              </p>
-              <div class="company-logo-card">
-                <img src="assets/pic/mizumoto-tech-wordmark.svg" alt="Mizumoto Tech" width="7114" height="834">
-              </div>
-            </div>
-            <div class="founder-overview">
-              <div class="about-copy">
-                <p>
-                  The service is led by Ruiyuan "Mizumoto" Xu, a Japan-based SRE
-                  Supervisor with an M.S. in Computer Science from the University
-                  of Colorado Boulder, a Graduate Certificate in Data Science,
-                  and undergraduate training in Computer Science from Renmin
-                  University of China. He has hands-on production experience
-                  across GCP, GKE, Kubernetes, Terraform, ArgoCD, CI/CD, SLO/SLI,
-                  observability, incident response, disaster recovery, IAM/IAP,
-                  and cloud cost optimization.
-                </p>
-              </div>
-              <button class="founder-photo" type="button" data-photo-open aria-label="Open larger photo of Ruiyuan Mizumoto Xu">
-                <img src="assets/pic/avatar_03_study_square.jpg" alt="Ruiyuan Mizumoto Xu">
-              </button>
-            </div>
+            <p>For existing systems, available on request. Includes runbooks, escalation paths, and readiness sign-off.</p>
           </div>
-          <dl class="company-facts">
+          <div class="home-links">
+            <a class="home-link" href="docs.html?doc=content%2Fimported%2Fsre-runbooks%2Fservices%2Fday-2-operations-handover-pack.md">Handover brief</a>
+            <a class="home-link" href="docs.html?doc=content%2Fimported%2Fsre-runbooks%2Ftemplates%2Frunbook-template.md">Runbook template</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="home-wrap home-section home-split" id="delivery" aria-labelledby="delivery-title">
+        <div class="home-section-head">
+          <h2 id="delivery-title">How we work</h2>
+        </div>
+        <div class="home-rows">
+          <section id="support" aria-labelledby="support-title">
+            <h3 id="support-title">Who we work with</h3>
+            <p>We work with managed service providers, cloud consultancies, software agencies, and engineering teams that need senior GCP support for a defined scope of work.</p>
+          </section>
+          <section aria-labelledby="review-title">
+            <h3 id="review-title">Founder-led review</h3>
+            <p>The founder reviews the scope, architecture decisions, access boundaries, and production impact, and validates the final delivery. Depending on the risk, sensitive work requires direct senior handling, restricted access, or separate client approval.</p>
+          </section>
+          <section id="standards" aria-labelledby="standards-title">
+            <h3 id="standards-title">Operating principles</h3>
+            <p>Reports, pull requests, and runbooks are prepared for review and handover. We limit exposure of customer credentials, logs, and sensitive production details.</p>
+          </section>
+        </div>
+      </section>
+
+      <section class="home-wrap home-section home-split" id="company" tabindex="-1" aria-labelledby="company-title">
+        <div class="home-section-head">
+          <h2 id="company-title">About Mizumoto Tech</h2>
+        </div>
+        <div class="home-rows">
+          <div class="home-founder">
             <div>
-              <dt>Service brand</dt>
-              <dd>Mizumoto Tech</dd>
+              <h3>Ruiyuan “Mizumoto” Xu</h3>
+              <p>Founder and Japan-based SRE Supervisor with production experience in GCP, GKE, Kubernetes, Terraform, Argo CD, CI/CD, SLOs and SLIs, observability, incident response, disaster recovery, IAM/IAP, and cloud cost optimization.</p>
+              <p>M.S. in Computer Science and a Graduate Certificate in Data Science from the University of Colorado Boulder. Undergraduate training in Computer Science at Renmin University of China.</p>
             </div>
+            <button class="home-photo" type="button" data-photo-open aria-label="Open larger photo of Ruiyuan Mizumoto Xu">
+              <img src="assets/pic/avatar_03_study_square.jpg" alt="" width="1086" height="1448" loading="lazy">
+            </button>
+          </div>
+          <dl class="home-company">
             <div>
               <dt>Site operator</dt>
               <dd>Mizumoto Cloud Technology (Wuhan) Co., Ltd.</dd>
@@ -421,22 +161,15 @@
               <dt>Japan-side execution</dt>
               <dd>Tokyo / Japan</dd>
             </div>
-            <div>
-              <dt>Business focus</dt>
-              <dd>Cloud Platform, SRE, GCP/GKE, Kubernetes, Terraform, CI/CD, Observability, Runbooks, Cost Hygiene, Operational Readiness</dd>
-            </div>
           </dl>
         </div>
       </section>
 
-      <section class="section contact-section" id="contact" aria-labelledby="contact-title">
-        <div class="contact-panel">
-          <div>
-            <p class="eyebrow">Contact</p>
-            <h2 id="contact-title">Discuss your GCP scope</h2>
-            <p>
-              Tell us about your GCP environment and what you need help with.
-            </p>
+      <section class="home-contact" id="contact" tabindex="-1" aria-labelledby="contact-title">
+        <div class="home-wrap home-split">
+          <div class="home-section-head">
+            <h2 id="contact-title">Discuss your GCP project</h2>
+            <p>Tell us about your GCP environment and what you need help with.</p>
           </div>
           <form
             class="contact-form"
@@ -453,8 +186,6 @@
             aria-describedby="contact-form-note contact-form-status"
           >
             <div class="contact-form-heading">
-              <span>Scope first</span>
-              <strong>Send an inquiry</strong>
               <p id="contact-form-note">Choose a service and describe the outcome you need.</p>
             </div>
             <div class="contact-form-grid">
@@ -508,19 +239,9 @@
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div>
-        <strong>&copy; 2026 Mizumoto Tech.</strong>
-        <p>Mizumoto Tech is a service brand operated by Mizumoto Cloud Technology (Wuhan) Co., Ltd.</p>
-        <p>Cloud Platform / SRE / GCP / Kubernetes / Terraform / CI/CD</p>
-      </div>
-      <div class="footer-links" aria-label="Footer links">
-        <a href="#entry">Core Services</a>
-        <a href="#services">Service Packs</a>
-        <a href="#delivery">Delivery</a>
-        <a href="docs.html?doc=content%2Fimported%2Fsre-runbooks%2Fdocs%2Fservice-positioning.md">Docs</a>
-        <a href="zh.html" lang="zh-Hans">中文</a>
-      </div>
+    <footer class="home-wrap home-footer">
+      <p>&copy; 2026 Mizumoto Tech · Operated by Mizumoto Cloud Technology (Wuhan) Co., Ltd.</p>
+      <a class="home-link" href="docs.html?doc=content%2Fimported%2Fsre-runbooks%2Fdocs%2Fservice-positioning.md">Public documentation</a>
     </footer>
 
     <dialog class="photo-dialog" aria-label="Ruiyuan Mizumoto Xu photo">
@@ -545,97 +266,8 @@
       </div>
     </div>
 
+    <script src="assets/js/home-menu.js" defer></script>
     <script>
-      const indicator = document.querySelector('.section-indicator');
-      const indicatorToggle = document.querySelector('.indicator-toggle');
-      const indicatorLinks = Array.from(document.querySelectorAll('.section-indicator a'));
-      const indicatorSections = new Set(
-        indicatorLinks.map((link) => link.getAttribute('data-section'))
-      );
-      const targets = Array.from(document.querySelectorAll('section[id]')).filter((target) =>
-        indicatorSections.has(target.id)
-      );
-      const visibilityRatios = new Map();
-      const indicatorStorageKey = 'mizumoto-section-indicator-collapsed';
-
-      const setIndicatorCollapsed = (isCollapsed) => {
-        document.body.dataset.indicatorCollapsed = String(isCollapsed);
-        if (!indicator || !indicatorToggle) {
-          return;
-        }
-        indicator.dataset.collapsed = String(isCollapsed);
-        indicatorToggle.setAttribute('aria-expanded', String(!isCollapsed));
-        indicatorToggle.setAttribute(
-          'aria-label',
-          isCollapsed ? 'Expand section navigation' : 'Collapse section navigation'
-        );
-      };
-
-      const savedIndicatorState = localStorage.getItem(indicatorStorageKey);
-      setIndicatorCollapsed(
-        savedIndicatorState === null ? window.innerWidth < 1480 : savedIndicatorState === 'true'
-      );
-
-      if (indicatorToggle) {
-        indicatorToggle.addEventListener('click', () => {
-          const nextState = indicator?.dataset.collapsed !== 'true';
-          setIndicatorCollapsed(nextState);
-          localStorage.setItem(indicatorStorageKey, String(nextState));
-        });
-      }
-
-      const setActiveLink = (activeId) => {
-        indicatorLinks.forEach((link) => {
-          const isActive = link.getAttribute('data-section') === activeId;
-          if (isActive) {
-            link.setAttribute('data-active', 'true');
-            link.setAttribute('aria-current', 'true');
-          } else {
-            link.removeAttribute('data-active');
-            link.removeAttribute('aria-current');
-          }
-        });
-
-        const activeLink = indicatorLinks.find(
-          (link) => link.getAttribute('data-section') === activeId
-        );
-        if (!indicator || !activeLink) {
-          return;
-        }
-
-        const activeIndex = Number(activeLink.getAttribute('data-index'));
-        const maxIndex = Math.max(indicatorLinks.length - 1, 1);
-        const progress = (activeIndex / maxIndex) * 100;
-        indicator.style.setProperty('--indicator-progress', `${progress}%`);
-      };
-
-      setActiveLink('hero');
-
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            visibilityRatios.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
-          });
-
-          let bestId = 'hero';
-          let bestRatio = 0;
-          visibilityRatios.forEach((ratio, id) => {
-            if (ratio > bestRatio) {
-              bestRatio = ratio;
-              bestId = id;
-            }
-          });
-          setActiveLink(bestId);
-        },
-        {
-          root: null,
-          rootMargin: '-24% 0px -52% 0px',
-          threshold: [0, 0.2, 0.4, 0.6, 0.8, 1]
-        }
-      );
-
-      targets.forEach((target) => observer.observe(target));
-
       const photoDialog = document.querySelector('.photo-dialog');
       const photoOpen = document.querySelector('[data-photo-open]');
       const photoClose = document.querySelector('[data-photo-close]');

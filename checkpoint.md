@@ -623,3 +623,17 @@ fixed dark lettering for the site's light headers.
 Chromium loaded the new assets and verified header layout at 320, 390, 920,
 921, and 1280 pixels with the system dark preference emulated. The current
 sales sheet also loaded with the new icon links.
+
+# Checkpoint 015 - Editorial Homepages (2026-12-08)
+
+The English and Chinese homepages lead with the two GCP services and an excerpt
+from the de-identified, read-only FinOps case study. Launch Bootstrap keeps
+its own-lab validation qualification, and Runbook & Handover remains
+available on request. The homepages use the approved wordmark and retain
+the existing section URLs, contact fields, consent, and legal operator.
+
+Local Chromium verified both languages at nine widths from 320 to 1440 pixels,
+including keyboard navigation, the language and document links, and the photo
+dialog. With a mocked same-origin response, both contact forms showed the
+pending overlay, enabled retries after an error, and presented the localized
+confirmation dialog and disabled fields after success.
