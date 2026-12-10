@@ -307,14 +307,25 @@ button.home-menu-toggle {
   max-width: 32ch;
 }
 
-.home-services {
+.home-services,
+.home-services-secondary {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: clamp(28px, 5vw, 72px);
+}
+
+.home-services {
   margin-top: 30px;
 }
 
-.home-services article {
+.home-services-secondary {
+  margin-top: 34px;
+  padding-top: 28px;
+  border-top: 1px solid var(--rule);
+}
+
+.home-services article,
+.home-services-secondary article {
   display: flex;
   flex-direction: column;
   align-items: start;
@@ -325,33 +336,46 @@ button.home-menu-toggle {
   line-height: 1.2;
 }
 
-.home-services article > p:not(.home-kicker) {
+.home-services-secondary h3 {
+  margin-bottom: 8px;
+  font-size: 1.375rem;
+  line-height: 1.2;
+}
+
+.home-services article > p:not(.home-kicker, .home-price),
+.home-services-secondary article > p:not(.home-kicker, .home-price) {
   max-width: 54ch;
   margin-bottom: 16px;
 }
 
-.home-services .home-links {
+.home-services .home-links,
+.home-services-secondary .home-links {
+  margin-top: 0;
+}
+
+.home-page .home-price {
   margin-top: auto;
+  margin-bottom: 10px;
+  color: var(--ink-strong);
+  font-size: 0.9375rem;
+  font-weight: 650;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
-.home-handover {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px 24px;
-  margin-top: 34px;
-  padding-top: 24px;
+.home-pricing-note {
+  max-width: 78ch;
+  margin: 24px 0 0;
+  padding-top: 16px;
   border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.875rem;
 }
 
-.home-handover h3,
 .home-rows h3 {
   margin-bottom: 6px;
   font-size: 1.375rem;
 }
 
-.home-handover p,
 .home-rows p:last-child {
   margin-bottom: 0;
 }
@@ -545,13 +569,18 @@ button.home-menu-toggle {
     column-gap: 14px;
   }
 
-  .home-services {
+  .home-services,
+  .home-services-secondary {
     grid-template-columns: 1fr;
     gap: 24px;
+  }
+
+  .home-services {
     margin-top: 22px;
   }
 
-  .home-services article + article {
+  .home-services article + article,
+  .home-services-secondary article + article {
     padding-top: 22px;
     border-top: 1px solid var(--rule);
   }

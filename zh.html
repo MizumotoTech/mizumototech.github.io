@@ -84,9 +84,10 @@
         </div>
         <div class="home-services">
           <article>
-            <p class="home-kicker">为期一周 · 只读</p>
+            <p class="home-kicker">只读 · 固定范围</p>
             <h3>GCP FinOps 成本审计</h3>
             <p>我们将支出与 GCP 账单导出数据核对，识别主要成本驱动项。你会收到一份书面报告，其中的工程改进建议按影响排序，并说明风险和取舍。</p>
+            <p class="home-price">参考费用：$1,500–$2,250 USD / 项目</p>
             <div class="home-links">
               <a class="home-link" href="docs.html?doc=content%2Fimported%2Fsre-runbooks%2Fservices%2Fcost-hygiene-pack_zh.md">查看审计范围</a>
             </div>
@@ -95,22 +96,35 @@
             <p class="home-kicker">固定范围 · 上线准备</p>
             <h3>Launch Bootstrap</h3>
             <p>交付 GCP Terraform 基线、带审批门禁的 CI/CD 发布流程及基础运维交接。Terraform 基线和发布流程已在我们自有的 GCP 实验环境中完成端到端验证。</p>
+            <p class="home-price">参考费用：$2,000–$3,500 USD / 项目</p>
             <div class="home-links">
               <a class="home-link" href="docs.html?doc=content%2Fimported%2Fsre-runbooks%2Fservices%2Fterraform-foundation-pack_zh.md">Terraform 范围说明</a>
               <a class="home-link" href="docs.html?doc=content%2Fimported%2Fsre-runbooks%2Fservices%2Fcicd-bootstrap-pack_zh.md">CI/CD 范围说明</a>
             </div>
           </article>
         </div>
-        <div class="home-handover">
-          <div>
+        <div class="home-services-secondary">
+          <article>
+            <p class="home-kicker">按需提供 · 已有系统</p>
             <h3>运维手册与交接</h3>
             <p>面向已有系统按需提供，包含运维手册、故障升级路径和就绪签核。</p>
-          </div>
-          <div class="home-links">
-            <a class="home-link" href="docs.html?doc=content%2Fimported%2Fsre-runbooks%2Fservices%2Fday-2-operations-handover-pack_zh.md">交接范围说明</a>
-            <a class="home-link" href="docs.html?doc=content%2Fimported%2Fsre-runbooks%2Ftemplates%2Frunbook-template_zh.md">运维手册模板</a>
-          </div>
+            <p class="home-price">参考费用：$1,200–$2,000 USD / 项目</p>
+            <div class="home-links">
+              <a class="home-link" href="docs.html?doc=content%2Fimported%2Fsre-runbooks%2Fservices%2Fday-2-operations-handover-pack_zh.md">交接范围说明</a>
+              <a class="home-link" href="docs.html?doc=content%2Fimported%2Fsre-runbooks%2Ftemplates%2Frunbook-template_zh.md">运维手册模板</a>
+            </div>
+          </article>
+          <article>
+            <p class="home-kicker">月度顾问 · 异步协作</p>
+            <h3>定期 GCP 与 SRE 咨询</h3>
+            <p>在约定的月度工时额度内，每月异步复核 GCP 账单变化、评审约定范围内的 Terraform PR 并提供书面工程建议。生产操作与全天候故障值守由贵方团队负责。</p>
+            <p class="home-price">参考费用：$900–$1,500 USD / 月</p>
+            <div class="home-links">
+              <a class="home-link" href="#contact">沟通月度范围</a>
+            </div>
+          </article>
         </div>
+        <p class="home-pricing-note">以上参考费用以美元（USD）标示（支持 JPY 开票；如需中国境内主体签约则另行报价）。请通过下方表单提交需求，最终服务范围、交付物、排期与费用均在开工前通过书面 SOW 确认。</p>
       </section>
 
       <section class="home-wrap home-section home-split" id="delivery" aria-labelledby="delivery-title">
@@ -207,6 +221,7 @@
                   <option value="cloud-cost-hygiene">GCP FinOps 成本审计</option>
                   <option value="launch-bootstrap">Launch Bootstrap（Terraform + CI/CD 基础）</option>
                   <option value="runbook-handover">Runbook 与运维交接（按需提供）</option>
+                  <option value="ongoing-advisory">定期 GCP 与 SRE 咨询（月度顾问）</option>
                   <option value="not-sure-yet" selected>暂不确定</option>
                 </select>
               </div>

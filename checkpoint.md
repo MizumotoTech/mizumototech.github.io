@@ -653,3 +653,18 @@ cleared the sticky navigation at six viewport sizes. Both homepages rendered
 without horizontal overflow at five widths. Eight browser submissions passed
 through the existing contact handler with mocked Turnstile and D1, preserving
 every service option value. Verification failures remained retryable.
+
+# Checkpoint 017 - Homepage Fees and Ongoing Advisory (2026-12-09)
+
+The bilingual homepages show indicative USD fees for three project-based services
+and the monthly async GCP and SRE advisory. Inquiries start at the contact form,
+with final scope, deliverables, turnaround, and fees confirmed in a written SOW
+before work starts.
+
+Local Chromium checks passed for both languages at seven widths from 320 to
+1440 pixels, including both sides of the 670px breakpoint. Ten submissions
+through the existing contact handler preserved all service options with mocked
+Turnstile and D1. Both forms allowed a retry after a verification failure.
+
+Pending: align both service positioning briefs in the source repository and
+bring them in through the reviewed public-safe export.

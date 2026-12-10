@@ -92,7 +92,7 @@
 - Public pages should be suitable for Singapore, Australia, Japan, China, and other international B2B audiences.
 - English is the default public website language unless a page is intentionally multilingual.
 - Do not overstate business scale or claim certifications, partnerships, legal status, or company structure unless documented and approved.
-- Pricing may be described only at a high level, such as hourly or project-based engagement, scope-dependent pricing, or discovery-based scoping.
+- Public pages may show indicative fee ranges for fixed-scope projects and monthly advisory. Confirm final scope, deliverables, turnaround, and fees in a written statement of work (SOW) before work starts.
 - Keep public contracting copy to the default engagement route and the approved affiliate option. Keep payment rails, bank accounts, settlement structure, internal margin, tax, and remittance details private.
 
 ## Data and Privacy Constraints
