@@ -1,0 +1,20 @@
+.doc-page {
+  --accent: #174d78;
+  --accent-strong: #103b60;
+  --ink: #1b211f;
+  --ink-strong: #1b211f;
+  --radius: 0;
+  --shadow-soft: none;
+  --shadow-card: none;
+  background: #faf9f6;
+}
+.doc-page::before { content: none; }
+.doc-page .site-header { background: #faf9f6; }
+.doc-page .doc-sidebar { padding-inline: 0; background: transparent; border: 0; }
+.doc-page .doc-reader { background: #fffefa; }
+.doc-page .markdown-body :is(h1, h2, h3) {
+  font-family: Georgia, "Songti SC", serif;
+  letter-spacing: -.02em;
+  font-weight: 550;
+}
+.doc-page .doc-sidebar a[aria-current="page"] { background: #edf1f2; }

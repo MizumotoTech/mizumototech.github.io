@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cloud Run Release Engineering | Mizumoto Tech</title>
+    <meta name="description" content="A self-owned Cloud Run lab rehearsal covering Terraform, same-image promotion, release safeguards, and a runbook walkthrough.">
+    <link rel="canonical" href="https://www.mizumoto.tech/case-studies/release-engineering/">
+    <link rel="alternate" hreflang="en" href="https://www.mizumoto.tech/case-studies/release-engineering/">
+    <link rel="alternate" hreflang="zh-CN" href="https://www.mizumoto.tech/case-studies/release-engineering/zh">
+    <meta property="og:title" content="Cloud Run Release Engineering | Mizumoto Tech">
+    <meta property="og:description" content="A release and handover rehearsal in a self-owned Cloud Run lab.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.mizumoto.tech/case-studies/release-engineering/">
+    <link rel="icon" type="image/svg+xml" href="/assets/pic/mizumoto-tech-icon.svg">
+    <link rel="apple-touch-icon" href="/assets/pic/mizumoto-tech-touch-icon.png">
+    <link rel="stylesheet" href="/assets/css/evidence.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="evidence-header">
+      <a class="evidence-brand" href="/">
+        <img src="/assets/pic/mizumoto-tech-wordmark.svg" alt="Mizumoto Tech home" width="7114" height="834">
+      </a>
+      <nav class="evidence-nav" aria-label="Site navigation">
+        <a href="/case-studies/"><span aria-hidden="true">←</span> Case studies</a>
+        <span class="evidence-lang">
+          <span aria-current="page">English</span>
+          <a lang="zh-CN" hreflang="zh-CN" href="/case-studies/release-engineering/zh">中文</a>
+        </span>
+      </nav>
+    </header>
+
+    <main id="main" class="evidence-main" tabindex="-1">
+      <article aria-labelledby="case-title">
+        <header class="evidence-hero">
+          <div>
+            <p class="kicker">Release engineering · Self-owned GCP lab</p>
+            <h1 id="case-title">Cloud&nbsp;Run release rehearsal</h1>
+            <p class="lede">I built three environments with Terraform, rolled traffic back in development, and promoted the same image through to lab production. Then I tested the guide with a fresh AI agent.</p>
+            <p class="scope-note">This was a rehearsal in my own Cloud Run lab. Human operator acceptance remains unverified.</p>
+          </div>
+          <dl class="facts" aria-label="Lab results at a glance">
+            <div><dt>Lab setup</dt><dd>3<span>built with Terraform</span></dd></div>
+            <div><dt>Promotion</dt><dd>1<span>image digest across all three environments</span></dd></div>
+            <div><dt>Guide check</dt><dd>6<span>tasks completed by a fresh AI agent</span></dd></div>
+          </dl>
+        </header>
+
+        <nav class="contents" aria-label="On this page">
+          <a href="#promotion">Promotion path</a>
+          <a href="#rehearsal">Rehearsal record</a>
+          <a href="#handover">Handover walkthrough</a>
+        </nav>
+
+        <section id="promotion" class="evidence-section" aria-labelledby="promotion-title">
+          <p class="section-label">Context &amp; judgment</p>
+          <div class="section-body">
+            <h2 id="promotion-title">Carry the same artifact through every stage</h2>
+            <p>I wanted to see whether a release could be traced from development to production by its image digest, with an explicit decision before the final promotion. I kept the traffic rollback exercise in development and used probes to check the service after rollback and restore.</p>
+            <figure class="evidence-figure">
+              <figcaption>
+                <span class="figure-label">July 14, 2026 · Lab promotion</span>
+                <span class="figure-head">One image digest through three environments</span>
+              </figcaption>
+              <ol class="flow">
+                <li><strong>Dev</strong><span>Start of promotion</span></li>
+                <li><strong>Staging</strong><span>Same digest</span></li>
+                <li><strong>Lab production</strong><span>Manual review before promotion</span></li>
+              </ol>
+            </figure>
+            <p>I also checked the Terraform approval boundary. In a separate run, the workflow refused a stale plan after <code>main</code> moved.</p>
+          </div>
+        </section>
+
+        <section id="rehearsal" class="evidence-section" aria-labelledby="rehearsal-title">
+          <p class="section-label">Implementation &amp; checks</p>
+          <div class="section-body">
+            <h2 id="rehearsal-title">What I exercised in the lab</h2>
+            <ol class="release-log">
+              <li>
+                <time datetime="2026-07-11">Jul 11, 2026</time>
+                <p>I used Terraform to build development, staging, and lab production. In development only, I rolled traffic back, restored it, and checked both states with probes.</p>
+              </li>
+              <li>
+                <time datetime="2026-07-14">Jul 14, 2026</time>
+                <p>I verified the same image digest in development, staging, and lab production. Production promotion requires manual review.</p>
+              </li>
+              <li>
+                <time datetime="2026-09-18">Sep 18, 2026</time>
+                <p>A read-only review followed.</p>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <section id="handover" class="evidence-section" aria-labelledby="handover-title">
+          <p class="section-label">Handover evidence</p>
+          <div class="section-body">
+            <h2 id="handover-title">Exercise the guide from a fresh start</h2>
+            <p>I gave a fresh AI agent the guide and had it complete six tasks. One was a staging apply for a comment-only change, which finished with zero resource changes.</p>
+            <p>I fixed five documentation gaps exposed by the walkthrough, including a missing workflow guide.</p>
+            <p><a href="/docs.html?doc=content%2Fimported%2Fsre-runbooks%2Fservices%2Fterraform-foundation-pack.md">Public Terraform foundation brief</a> · <a href="/docs.html?doc=content%2Fimported%2Fsre-runbooks%2Fservices%2Fcicd-bootstrap-pack.md">Public CI/CD bootstrap brief</a></p>
+          </div>
+        </section>
+      </article>
+    </main>
+
+    <footer class="evidence-footer">
+      <span>&copy; 2026 Mizumoto Tech · Tokyo, Japan</span>
+      <nav aria-label="Ways to work together">
+        <a href="/contractor/">Contractor</a>
+        <a href="/consulting/">Consulting</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </footer>
+  </body>
+</html>

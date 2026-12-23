@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GCP FinOps 成本审计 | Mizumoto Tech</title>
+    <meta name="description" content="一次去标识化的 GCP 内部生产环境只读审计，涵盖账单对账、服务成本归属与日志摄入量实测。">
+    <link rel="canonical" href="https://www.mizumoto.tech/case-studies/finops-cost-audit/zh">
+    <link rel="alternate" hreflang="en" href="https://www.mizumoto.tech/case-studies/finops-cost-audit/">
+    <link rel="alternate" hreflang="zh-CN" href="https://www.mizumoto.tech/case-studies/finops-cost-audit/zh">
+    <meta property="og:title" content="GCP FinOps 成本审计 | Mizumoto Tech">
+    <meta property="og:description" content="一次内部生产环境的只读成本审计，以及各项工程建议的依据。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.mizumoto.tech/case-studies/finops-cost-audit/zh">
+    <link rel="icon" type="image/svg+xml" href="/assets/pic/mizumoto-tech-icon.svg">
+    <link rel="apple-touch-icon" href="/assets/pic/mizumoto-tech-touch-icon.png">
+    <link rel="stylesheet" href="/assets/css/evidence.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳至正文</a>
+    <header class="evidence-header">
+      <a class="evidence-brand" href="/zh">
+        <img src="/assets/pic/mizumoto-tech-wordmark.svg" alt="Mizumoto Tech 中文首页" width="7114" height="834">
+      </a>
+      <nav class="evidence-nav" aria-label="站点导航">
+        <a href="/case-studies/zh"><span aria-hidden="true">←</span> 项目案例</a>
+        <span class="evidence-lang">
+          <a lang="en" hreflang="en" href="/case-studies/finops-cost-audit/">English</a>
+          <span aria-current="page">中文</span>
+        </span>
+      </nav>
+    </header>
+
+    <main id="main" class="evidence-main" tabindex="-1">
+      <article aria-labelledby="case-title">
+        <header class="evidence-hero">
+          <div>
+            <p class="kicker">FinOps · 内部生产环境</p>
+            <h1 id="case-title">一次只读 GCP 成本审计</h1>
+            <p class="lede">我先核对账单，再逐项追查费用归属，最后按影响和风险排出八项工程建议。日志调整之后，我回看了生产和预发布环境的实际摄入量。</p>
+            <p class="scope-note">案例来自内部 Google Cloud 生产环境。环境信息已去标识化，财务数据只用比例或指数呈现。</p>
+          </div>
+          <dl class="facts" aria-label="审计结果摘要">
+            <div><dt>账单对账</dt><dd>0.00%<span>完整账期的对账差异</span></dd></div>
+            <div><dt>成本归属</dt><dd>约 97%<span>的支出找到负责服务</span></dd></div>
+            <div><dt>建议排序</dt><dd>8 项<span>按影响和风险排序的工程建议</span></dd></div>
+          </dl>
+        </header>
+
+        <nav class="contents" aria-label="本页目录">
+          <a href="#outcome">实测结果</a>
+          <a href="#method">审计方法</a>
+          <a href="#findings">工程判断</a>
+          <a href="#savings">各月费用估算</a>
+        </nav>
+
+        <section id="outcome" class="evidence-section" aria-labelledby="outcome-title">
+          <p class="section-label">实测结果</p>
+          <div class="section-body">
+            <h2 id="outcome-title">调整后，两个环境的日志摄入量都下降了</h2>
+            <p>日志调整后，我分别测量了生产和预发布环境的摄入量。后续另做了一次账户级复盘，用模型<a href="#savings">估算各月避免的费用</a>。</p>
+            <figure class="evidence-figure">
+              <figcaption>
+                <span class="figure-label">实测 · 日志摄入量</span>
+                <span class="figure-head">日志摄入量降幅</span>
+                <span class="figure-description">各环境均与自身调整前的摄入量相比。条形刻度为 0–100%。</span>
+              </figcaption>
+              <ul class="plot">
+                <li><span>生产</span><span class="bar" style="--share: 57%" aria-hidden="true"></span><strong>约 57%</strong></li>
+                <li><span>预发布</span><span class="bar" style="--share: 62%" aria-hidden="true"></span><strong>约 62%</strong></li>
+              </ul>
+            </figure>
+          </div>
+        </section>
+
+        <section id="method" class="evidence-section" aria-labelledby="method-title">
+          <p class="section-label">背景与方法</p>
+          <div class="section-body">
+            <h2 id="method-title">先把基线对清楚，再判断哪里能省</h2>
+            <p>账单导出中有约三个月的可用历史。我想回答三个问题：钱花在哪里、谁负责、哪些改动可以安全地做。GCP 原生标签只记录机器元数据，我就用服务归属记录，按项目、环境、服务逐级归集费用。</p>
+            <p>我先把归一化后的费用与账单导出对齐，再分析各个服务。为了判断费用本身的变化，我单独算出汇率的影响，估算降本空间时也扣除了已有承诺用量折扣的影响。</p>
+            <p>我的审计权限保持只读和最小化，无需账单管理员或 IAM 管理员角色。需要特权的准备步骤由系统负责人依照操作手册执行。审计过程没有改动资源。</p>
+          </div>
+        </section>
+
+        <section id="findings" class="evidence-section" aria-labelledby="findings-title">
+          <p class="section-label">工程判断</p>
+          <div class="section-body">
+            <h2 id="findings-title">从占比最大的费用查起</h2>
+            <p>托管数据库、Kubernetes 和日志合计约占总支出的 74%。三类费用值得优先看，但各自的调整条件不同。</p>
+            <figure class="evidence-figure">
+              <figcaption>
+                <span class="figure-head">各类费用占总支出的比例</span>
+                <a class="figure-note" href="charts/01-cost-drivers.png">查看原费用构成图（英文）</a>
+              </figcaption>
+              <ul class="plot">
+                <li><span>托管数据库</span><span class="bar" style="--share: 34%" aria-hidden="true"></span><strong>约 34%</strong></li>
+                <li><span>Kubernetes</span><span class="bar" style="--share: 25%" aria-hidden="true"></span><strong>约 25%</strong></li>
+                <li><span>日志</span><span class="bar" style="--share: 15%" aria-hidden="true"></span><strong>约 15%</strong></li>
+                <li><span>其他</span><span class="bar bar-soft" style="--share: 26%" aria-hidden="true"></span><strong>26%</strong></li>
+              </ul>
+            </figure>
+            <ol class="findings">
+              <li>
+                <h3>单独核算汇率的影响</h3>
+                <p>三个月里，账单总额看起来大致持平。我把汇率影响单独列出来后，才看到按同一汇率口径计算的费用下降了约 7%。</p>
+                <figure class="evidence-figure">
+                  <figcaption>
+                    <span class="figure-head">与首月相比的费用变化</span>
+                    <a class="figure-note" href="charts/03-fx-masking.png">查看原指数趋势图（英文）</a>
+                  </figcaption>
+                  <div class="comparison">
+                    <div><strong>大致持平</strong><span>账单总额</span></div>
+                    <div><strong>下降约 7%</strong><span>剔除汇率影响后的费用</span></div>
+                  </div>
+                </figure>
+              </li>
+              <li>
+                <h3>衡量数据库折扣和长期承诺风险</h3>
+                <p>托管数据库的常态支出约有 19% 由承诺用量折扣覆盖，其余约 81% 按需计费。这是初步估算中最大的降本机会。已有承诺的利用率约为 100%，但三个月的基线对多年承诺来说偏短，我把这项风险写进了建议。</p>
+                <figure class="evidence-figure">
+                  <figcaption>
+                    <span class="figure-head">数据库支出的承诺覆盖率</span>
+                    <a class="figure-note" href="charts/02-cud-coverage.png">查看原覆盖率图（英文）</a>
+                  </figcaption>
+                  <ul class="plot">
+                    <li><span>承诺覆盖</span><span class="bar" style="--share: 19%" aria-hidden="true"></span><strong>约 19%</strong></li>
+                    <li><span>按需计费</span><span class="bar bar-soft" style="--share: 81%" aria-hidden="true"></span><strong>约 81%</strong></li>
+                  </ul>
+                </figure>
+              </li>
+              <li>
+                <h3>按实际瓶颈调整规格</h3>
+                <p>数据库副本配了 8 vCPU，CPU 使用率峰值约为 2.5%。瓶颈在内存，我建议缩减 vCPU，同时保留内存规格。另一个小型 BI 数据库的内存使用率接近 100%，我建议先调整任务调度、做合并，再考虑扩容。</p>
+                <p>一个网关服务运行着 17 个副本，实际用到了约 1.5% 的 CPU 请求量，我建议重新调整其规格。逐 Pod 核对后，我确认其他部分低均值是 Pod 频繁更替拉低的，实际利用率健康。这些负载的流量分布问题留给架构评审。</p>
+                <figure class="evidence-figure">
+                  <figcaption>
+                    <span class="figure-head">网关实际 CPU 用量占请求量的比例</span>
+                    <a class="figure-note" href="charts/05-overprovisioning.png">查看原 CPU 用量图（英文）</a>
+                  </figcaption>
+                  <ul class="plot">
+                    <li><span>CPU 请求量</span><span class="bar bar-soft" style="--share: 100%" aria-hidden="true"></span><strong>100%</strong></li>
+                    <li><span>实际 CPU 用量</span><span class="bar" style="--share: 1.5%" aria-hidden="true"></span><strong>约 1.5%</strong></li>
+                  </ul>
+                </figure>
+              </li>
+              <li>
+                <h3>减少需要计费的日志摄入量</h3>
+                <p>单个摄入 SKU 约占日志费用的 99.99%。该 SKU 约 91% 的费用来自生产环境，环比增长约 7%。这项费用按写入日志存储桶的体量计算，超期留存另行计费。</p>
+                <p>我建议用默认日志接收器的排除规则过滤低价值日志，把可能需要追查的日志写入冷存储，并保留 ERROR 和 WARNING 日志。</p>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <section id="recommendations" class="evidence-section" aria-labelledby="recommendations-title">
+          <p class="section-label">交接</p>
+          <div class="section-body">
+            <h2 id="recommendations-title">把分析整理成可以逐项判断的建议</h2>
+            <p>我交给系统负责人的材料包括已对账的报告、按服务归集的费用，以及按影响和风险排序的八项建议。我标出了停机和长期承诺风险，也把收益很小的改动标为暂缓，例如清理少量闲置的预留 IP。后续账期可以复用同一套只读流程。</p>
+            <figure class="evidence-figure">
+              <figcaption>
+                <span class="figure-label">初步估算</span>
+                <span class="figure-head">各项措施的降本空间</span>
+                <span class="figure-description">比例按各自影响的费用项计算，供排优先级使用。</span>
+                <a class="figure-note" href="charts/04-potential-by-lever.png">查看原优先级参考图（英文）</a>
+              </figcaption>
+              <ul class="plot">
+                <li><span>扩大数据库承诺覆盖</span><span class="bar" style="--share: 15%" aria-hidden="true"></span><strong>约 15%</strong></li>
+                <li><span>优化日志摄入</span><span class="bar" style="--share: 40%" aria-hidden="true"></span><strong>约 40%</strong></li>
+                <li><span>调整数据库规格</span><span class="bar" style="--share: 20%" aria-hidden="true"></span><strong>约 20%</strong></li>
+                <li><span>调整 Kubernetes 规格</span><span class="bar" style="--share: 30%" aria-hidden="true"></span><strong>约 30%</strong></li>
+              </ul>
+            </figure>
+          </div>
+        </section>
+
+        <section class="evidence-section" aria-labelledby="savings">
+          <p class="section-label">账户级复盘</p>
+          <div class="section-body">
+            <h2 id="savings">2026 年 7–10 月各月避免的费用估算</h2>
+            <p>我另做了一次账户级复盘，估算如果不采取这些措施，每月账单本来会有多高。估算比例的分母是当月实际净账单加上估算避免的费用。实际净账单也涵盖了新增负载。</p>
+            <figure class="evidence-figure">
+              <figcaption>
+                <span class="figure-label">模型估算 · 账户总费用</span>
+                <span class="figure-head">各月避免费用的估算比例</span>
+                <span class="figure-description">条形刻度为 0–100%。</span>
+              </figcaption>
+              <ul class="plot">
+                <li><time datetime="2026-07">2026 年 7 月</time><span class="bar" style="--share: 29.5%" aria-hidden="true"></span><strong>29.5%</strong></li>
+                <li><time datetime="2026-08">2026 年 8 月</time><span class="bar" style="--share: 30.5%" aria-hidden="true"></span><strong>30.5%</strong></li>
+                <li><time datetime="2026-09">2026 年 9 月</time><span class="bar" style="--share: 32.3%" aria-hidden="true"></span><strong>32.3%</strong></li>
+                <li><time datetime="2026-10">2026 年 10 月</time><span class="bar" style="--share: 31%" aria-hidden="true"></span><strong>31.0%</strong></li>
+              </ul>
+            </figure>
+            <p>承诺用量折扣按账单数据计算，包含此前已经生效的承诺。数据库规格调整和日志优化按改动前的费用估算，日志部分还扣除了归档成本。</p>
+            <p><a href="/docs.html?doc=content%2Fimported%2Fsre-runbooks%2Fservices%2Fcost-hygiene-pack_zh.md">阅读公开的 FinOps 审计范围说明</a></p>
+          </div>
+        </section>
+      </article>
+    </main>
+
+    <footer class="evidence-footer">
+      <span>&copy; 2026 Mizumoto Tech · 日本东京</span>
+      <nav aria-label="合作方式">
+        <a href="/contractor/zh">工程合约</a>
+        <a href="/consulting/zh">技术咨询</a>
+        <a href="/zh#contact">联系</a>
+      </nav>
+    </footer>
+  </body>
+</html>

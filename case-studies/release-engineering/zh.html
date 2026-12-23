@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cloud Run 发布工程 | Mizumoto Tech</title>
+    <meta name="description" content="在自有 Cloud Run 实验室演练 Terraform 建环境、同一镜像晋级、发布保护和操作指南交接。">
+    <link rel="canonical" href="https://www.mizumoto.tech/case-studies/release-engineering/zh">
+    <link rel="alternate" hreflang="en" href="https://www.mizumoto.tech/case-studies/release-engineering/">
+    <link rel="alternate" hreflang="zh-CN" href="https://www.mizumoto.tech/case-studies/release-engineering/zh">
+    <meta property="og:title" content="Cloud Run 发布工程 | Mizumoto Tech">
+    <meta property="og:description" content="一次在自有 Cloud Run 实验室完成的发布与交接演练。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.mizumoto.tech/case-studies/release-engineering/zh">
+    <link rel="icon" type="image/svg+xml" href="/assets/pic/mizumoto-tech-icon.svg">
+    <link rel="apple-touch-icon" href="/assets/pic/mizumoto-tech-touch-icon.png">
+    <link rel="stylesheet" href="/assets/css/evidence.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳至正文</a>
+    <header class="evidence-header">
+      <a class="evidence-brand" href="/zh">
+        <img src="/assets/pic/mizumoto-tech-wordmark.svg" alt="Mizumoto Tech 中文首页" width="7114" height="834">
+      </a>
+      <nav class="evidence-nav" aria-label="站点导航">
+        <a href="/case-studies/zh"><span aria-hidden="true">←</span> 项目案例</a>
+        <span class="evidence-lang">
+          <a lang="en" hreflang="en" href="/case-studies/release-engineering/">English</a>
+          <span aria-current="page">中文</span>
+        </span>
+      </nav>
+    </header>
+
+    <main id="main" class="evidence-main" tabindex="-1">
+      <article aria-labelledby="case-title">
+        <header class="evidence-hero">
+          <div>
+            <p class="kicker">发布工程 · 自有 GCP 实验室</p>
+            <h1 id="case-title">一次 Cloud Run 发布演练</h1>
+            <p class="lede">我用 Terraform 建了三套环境，在开发环境演练流量回滚，再把同一镜像一路发布到实验室生产环境。之后，我让一个新启动的 AI 代理按指南独立走了一遍。</p>
+            <p class="scope-note">这次技术演练在我的 Cloud Run 实验室完成。人工验收需单独验证。</p>
+          </div>
+          <dl class="facts" aria-label="实验室演练摘要">
+            <div><dt>环境搭建</dt><dd>3 套<span>由 Terraform 搭建</span></dd></div>
+            <div><dt>发布晋级</dt><dd>1 个<span>镜像摘要贯穿三个环境</span></dd></div>
+            <div><dt>指南验证</dt><dd>6 项<span>由新启动的 AI 代理完成</span></dd></div>
+          </dl>
+        </header>
+
+        <nav class="contents" aria-label="本页目录">
+          <a href="#promotion">发布路径</a>
+          <a href="#rehearsal">演练记录</a>
+          <a href="#handover">交接指南验证</a>
+        </nav>
+
+        <section id="promotion" class="evidence-section" aria-labelledby="promotion-title">
+          <p class="section-label">背景与判断</p>
+          <div class="section-body">
+            <h2 id="promotion-title">用同一份镜像走完发布路径</h2>
+            <p>我想验证两件事：能否用镜像摘要追踪同一次发布，以及进入生产环境前是否有明确的人工审查关口。我把流量回滚限定在开发环境，用探针分别检查回滚和恢复后的状态。</p>
+            <figure class="evidence-figure">
+              <figcaption>
+                <span class="figure-label">2026 年 7 月 14 日 · 实验室发布</span>
+                <span class="figure-head">同一镜像摘要贯穿三个环境</span>
+              </figcaption>
+              <ol class="flow">
+                <li><strong>开发</strong><span>发布起点</span></li>
+                <li><strong>预发布</strong><span>沿用同一镜像摘要</span></li>
+                <li><strong>实验室生产</strong><span>人工审查后才能晋级</span></li>
+              </ol>
+            </figure>
+            <p>我还单独验证了 Terraform 计划的有效性。另一次运行中，<code>main</code> 分支推进后，工作流拒绝了那份已过期的计划。</p>
+          </div>
+        </section>
+
+        <section id="rehearsal" class="evidence-section" aria-labelledby="rehearsal-title">
+          <p class="section-label">实施与验证</p>
+          <div class="section-body">
+            <h2 id="rehearsal-title">在实验室实际走过的步骤</h2>
+            <ol class="release-log">
+              <li>
+                <time datetime="2026-07-11">2026 年 7 月 11 日</time>
+                <p>我用 Terraform 建好开发、预发布和实验室生产三套环境。流量回滚与恢复只在开发环境演练，两个步骤都用探针做了验证。</p>
+              </li>
+              <li>
+                <time datetime="2026-07-14">2026 年 7 月 14 日</time>
+                <p>我核对了三个环境运行的镜像摘要，确认一致。晋级到实验室生产环境需要人工审查。</p>
+              </li>
+              <li>
+                <time datetime="2026-09-18">2026 年 9 月 18 日</time>
+                <p>随后做了一次只读复核。</p>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <section id="handover" class="evidence-section" aria-labelledby="handover-title">
+          <p class="section-label">交接验证</p>
+          <div class="section-body">
+            <h2 id="handover-title">让新的执行者只按指南操作</h2>
+            <p>我让一个新启动的 AI 代理按指南完成了六项任务。其中一项是在预发布环境执行 Terraform apply。变更只涉及注释，执行结果为零资源变更。</p>
+            <p>我补齐了演练暴露的五处文档缺口，包括一份缺失的工作流指南。</p>
+            <p><a href="/docs.html?doc=content%2Fimported%2Fsre-runbooks%2Fservices%2Fterraform-foundation-pack_zh.md">公开 Terraform 基础环境说明</a> · <a href="/docs.html?doc=content%2Fimported%2Fsre-runbooks%2Fservices%2Fcicd-bootstrap-pack_zh.md">公开 CI/CD 启动说明</a></p>
+          </div>
+        </section>
+      </article>
+    </main>
+
+    <footer class="evidence-footer">
+      <span>&copy; 2026 Mizumoto Tech · 日本东京</span>
+      <nav aria-label="合作方式">
+        <a href="/contractor/zh">工程合约</a>
+        <a href="/consulting/zh">技术咨询</a>
+        <a href="/zh#contact">联系</a>
+      </nav>
+    </footer>
+  </body>
+</html>

@@ -668,3 +668,13 @@ Turnstile and D1. Both forms allowed a retry after a verification failure.
 
 Pending: align both service positioning briefs in the source repository and
 bring them in through the reviewed public-safe export.
+
+# Checkpoint 018 - Contractor and consulting previews (2026-12-15)
+
+Prepared two local homepage treatments, bilingual contractor, consulting and work pages, a one-page English résumé, and two bilingual engineering stories. The original audit anchors and document renderer remain available. Source Serif 4 and DM Sans are served locally with their OFL license texts.
+
+Chromium passed 61 page checks at 320, 390, 1280 and 1440 pixels, including a document deep link. Both variants in both languages passed six inquiry options and retry after a failed challenge. Requests ran through the original handler with mocked Turnstile, D1 and notification services. Automated navigation covered résumé access, both engineering stories and project inquiry preselection. Human reading times and production delivery remain unverified.
+
+# Checkpoint 019 - Editorial homepage release (2026-12-23)
+
+The editorial homepage was selected for both languages. The release includes the contractor résumé, consulting pages and case studies. The comparison route is excluded.

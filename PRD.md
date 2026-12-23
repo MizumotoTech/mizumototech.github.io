@@ -102,6 +102,11 @@ Review logs, error handling, spam behavior, privacy exposure, rollback steps, an
 | 2026-06-27 | Treat contact implementation as the next engineering step before production DNS migration. | Accepted |
 | 2026-06-27 | Keep DNS migration, email migration, visual redesign, and contact implementation as separate controlled changes. | Accepted |
 | 2026-12-08 | Present the Tokyo practice as the default point of contact and contracting route. Offer the Wuhan affiliate for China-side contracting or invoicing when required. | Accepted |
+| 2026-12-15 | Give contract engineering and independent consulting separate entry points under one personal engineering brand. Confirm engagement terms per project. | Accepted |
+
+## Portfolio acceptance
+
+The editorial homepage links to contract engineering, consulting and engineering case studies. Verify both languages, existing inbound links, the résumé download, keyboard navigation and all six inquiry options before release.
 
 ## Future Checkpoints
 

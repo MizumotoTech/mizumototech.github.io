@@ -14,10 +14,14 @@
 ## Current Repo and Site Facts
 
 - This repository hosts the public website for `mizumoto.tech`.
-- Ruiyuan Xu leads the practice from Tokyo and reviews website inquiries. Direct Japan-side contracting is the default. Mizumoto Cloud Technology (Wuhan) Co., Ltd. is an affiliate available for China-side contracting or invoicing when required.
+- Ruiyuan Xu leads the practice from Tokyo and reviews website inquiries. Contracting arrangements are confirmed per engagement.
 - The site is currently static-site friendly.
 - The root contains `index.html`, `docs.html`, `zh.html`, `CNAME`, `AGENTS.md`, `assets/`, `content/`, `docs/`, and `sales/`.
 - There is no root `README.md` at the time of this checkpoint.
+- The editorial homepage is available at `/` and `/zh`.
+- The English routes `/contractor/`, `/consulting/` and `/case-studies/` have corresponding Chinese pages ending in `/zh`. The contractor page links to the English PDF.
+- Separate internal production evidence from the self-owned release lab. Label estimates and measured changes with their units.
+- The contact query parameter `service` preselects a known option. The existing form passes the selected value in `serviceArea`, including `independent-contractor`.
 - `index.html` is the main English page.
 - `zh.html` is the Chinese page.
 - `docs.html` renders approved public Markdown documents from the imported public-safe content area.
@@ -93,7 +97,7 @@
 - English is the default public website language unless a page is intentionally multilingual.
 - Do not overstate business scale or claim certifications, partnerships, legal status, or company structure unless documented and approved.
 - Public pages may show indicative fee ranges for fixed-scope projects and monthly advisory. Confirm final scope, deliverables, turnaround, and fees in a written statement of work (SOW) before work starts.
-- Keep public contracting copy to the default engagement route and the approved affiliate option. Keep payment rails, bank accounts, settlement structure, internal margin, tax, and remittance details private.
+- Keep public contracting copy focused on the work and the agreement with the buyer. Keep payment rails, bank accounts, settlement structure, internal margin, tax, and remittance details private.
 
 ## Data and Privacy Constraints
 

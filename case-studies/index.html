@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Engineering cases | Mizumoto Tech</title>
+  <meta name="description" content="Two examples of how I investigate production costs and test infrastructure changes. Each record identifies where the work took place and what I could verify.">
+  <meta property="og:title" content="Engineering cases | Mizumoto Tech">
+  <meta property="og:description" content="Two examples of how I investigate production costs and test infrastructure changes. Each record identifies where the work took place and what I could verify.">
+  <meta property="og:url" content="https://www.mizumoto.tech/case-studies/">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#faf9f6">
+  <link rel="canonical" href="https://www.mizumoto.tech/case-studies/">
+  <link rel="alternate" hreflang="en" href="https://www.mizumoto.tech/case-studies/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://www.mizumoto.tech/case-studies/zh">
+  <link rel="icon" href="/assets/pic/mizumoto-tech-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/pic/mizumoto-tech-touch-icon.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/home.css">
+  <script src="/assets/js/home-menu.js" defer></script>
+
+</head>
+<body class="practice inner">
+<a href="#main-content" class="skip">Skip to content</a>
+<header class="mast wrap">
+  <a class="brand" href="/"><img src="/assets/pic/mizumoto-tech-wordmark.svg" width="7114" height="834" alt="Mizumoto Tech"></a>
+  <button class="home-menu-toggle" type="button" aria-expanded="false" aria-controls="home-nav" hidden>Menu</button>
+  <nav id="home-nav" aria-label="Main navigation"><a href="/case-studies/">Work</a>
+<a href="/contractor/">Experience</a>
+<a href="/consulting/">Consulting</a>
+<a href="/#contact">Contact</a></nav>
+  <a class="home-language" href="/case-studies/zh" lang="zh-Hans">中文</a>
+</header>
+<main class="wrap" id="main-content" tabindex="-1">
+<section class="lead"><p class="label">Mizumoto Tech · Ruiyuan Xu</p><h1>Selected work</h1><p class="intro">Two examples of how I investigate production costs and test infrastructure changes. Each record identifies where the work took place and what I could verify.</p></section><article class="study">
+  <div class="case-copy"><span class="label">01 &nbsp; / &nbsp; Internal production work</span>
+  <h3>Tracing cloud spend to the services behind it</h3><p>I reconciled the GCP bill and traced about 97% of spend to the services that incurred it. After logging changes, production log ingestion fell by roughly 57%.</p>
+  <a class="textlink" href="/case-studies/finops-cost-audit/" >Read the case study <span class="go" aria-hidden="true">↗</span></a></div><figure class="plot">
+  <figcaption>Log ingestion <span>Baseline = 100</span></figcaption>
+  <div class="scale"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+  <div class="measure"><span>Production</span><div><i style="width:43%"></i></div><b>−57%</b></div>
+  <div class="measure"><span>Staging</span><div><i style="width:38%"></i></div><b>−62%</b></div>
+  <small>Approximate change in volume after logging adjustments.</small>
+</figure>
+</article><article class="study">
+  <div class="case-copy"><span class="label">02 &nbsp; / &nbsp; Personal infrastructure lab</span>
+  <h3>One build across three environments</h3><p>I used Terraform to separate the environments and verified the same image digest at each stage. When the main branch changed, the pipeline blocked an outdated plan.</p>
+  <a class="textlink" href="/case-studies/release-engineering/" >See the lab record <span class="go" aria-hidden="true">↗</span></a></div><figure class="plot route">
+  <figcaption>Cloud Run deployment <span>One image digest</span></figcaption>
+  <ol><li>Dev</li><li>Staging</li><li>Lab production</li></ol>
+  <small>Promotion to the final environment requires approval.</small>
+</figure>
+</article>
+</main>
+<footer class="wrap colophon"><span>© 2026 Mizumoto Tech</span><a href="/docs">Documentation</a><a href="#main-content">Back to top ↑</a></footer>
+</body>
+</html>

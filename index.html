@@ -1,190 +1,78 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Mizumoto Tech | GCP reliability engineering for handover-ready cloud foundations</title>
-    <meta
-      name="description"
-      content="Mizumoto Tech provides founder-led GCP reliability engineering, Terraform delivery, CI/CD workflow support, runbooks, and handover-ready cloud foundations for MSPs, cloud consultancies, and growing teams."
-    >
-    <meta property="og:title" content="Mizumoto Tech">
-    <meta
-      property="og:description"
-      content="Founder-led GCP reliability engineering for reviewable, repeatable, and handover-ready cloud foundations across GCP, Kubernetes, Terraform, CI/CD, runbooks, cost hygiene, and operational readiness."
-    >
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://www.mizumoto.tech/">
-    <meta name="theme-color" content="#f5f7fb">
-    <link rel="icon" type="image/svg+xml" href="assets/pic/mizumoto-tech-icon.svg">
-    <link rel="apple-touch-icon" href="assets/pic/mizumoto-tech-touch-icon.png">
-    <link rel="canonical" href="https://www.mizumoto.tech/">
-    <link rel="alternate" hreflang="zh-Hans" href="https://www.mizumoto.tech/zh">
-    <link rel="alternate" hreflang="en" href="https://www.mizumoto.tech/">
-    <link rel="stylesheet" href="assets/css/site.css">
-    <link rel="stylesheet" href="assets/css/home.css">
-    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-  </head>
-  <body class="home-page">
-    <a class="home-skip" href="#main-content">Skip to content</a>
-    <header class="home-header">
-      <div class="home-wrap home-header-inner">
-        <a class="home-brand" href="./" aria-label="Mizumoto Tech home">
-          <img src="assets/pic/mizumoto-tech-wordmark.svg" alt="" width="7114" height="834">
-        </a>
-        <button class="home-menu-toggle" type="button" aria-expanded="false" aria-controls="home-nav" hidden>
-          Menu <span class="home-menu-icon" aria-hidden="true">▾</span>
-        </button>
-        <nav class="home-nav" id="home-nav" aria-label="Main navigation">
-          <a href="#services">Services</a>
-          <a href="case-studies/finops-cost-audit/">Case study</a>
-          <a href="#company">About</a>
-          <a href="#contact">Contact</a>
-        </nav>
-        <a class="home-language" href="zh.html" lang="zh-Hans">中文</a>
-      </div>
-    </header>
-
-    <main id="main-content" tabindex="-1">
-      <section class="home-wrap home-hero" id="hero" aria-labelledby="hero-title">
-        <div class="home-intro">
-          <h1 id="hero-title">GCP cost audits and launch foundations</h1>
-          <p>Mizumoto Tech is a founder-led engineering practice. We audit cloud spend and build GCP infrastructure and release workflows your team can review and operate.</p>
-          <div class="home-actions">
-            <a class="home-button" href="#contact">Discuss your GCP project</a>
-            <a class="home-link" href="#services">Explore services</a>
-          </div>
-        </div>
-
-        <aside class="home-report" aria-labelledby="report-title">
-          <p class="home-kicker">From the case study</p>
-          <h2 id="report-title">A production GCP cost audit</h2>
-          <p>A separate follow-up estimated what each month from July to October 2026 would have cost without the measures reviewed, using that month’s actual workloads.</p>
-          <dl class="home-metrics">
-            <div>
-              <dt>estimated cost avoided each month, July–October 2026</dt>
-              <dd>~30%</dd>
-            </div>
-            <div>
-              <dt>reconciliation variance against the billing export across full billing months</dt>
-              <dd>0.00%</dd>
-            </div>
-            <div>
-              <dt>of spend mapped to owning services</dt>
-              <dd>~97%</dd>
-            </div>
-          </dl>
-          <a class="home-link" href="case-studies/finops-cost-audit/#savings">See the monthly estimates</a>
-        </aside>
-      </section>
-
-      <section class="home-wrap home-section" id="services" tabindex="-1" aria-labelledby="services-title">
-        <div class="home-section-head" id="entry">
-          <h2 id="services-title">Services</h2>
-        </div>
-        <div class="home-services">
-          <article>
-            <p class="home-kicker">Read-only · Fixed scope</p>
-            <h3>GCP FinOps Cost Audit</h3>
-            <p>We reconcile spend against your GCP billing export and identify the main cost drivers. You receive a written report that ranks engineering recommendations by impact and explains the risks and trade-offs.</p>
-            <p class="home-price">Indicative fee: $1,500–$2,250 USD / project</p>
-            <div class="home-links">
-              <a class="home-link" href="docs.html?doc=content%2Fimported%2Fsre-runbooks%2Fservices%2Fcost-hygiene-pack.md">Read the audit brief</a>
-            </div>
-          </article>
-          <article>
-            <p class="home-kicker">Fixed scope · Before launch</p>
-            <h3>Launch Bootstrap</h3>
-            <p>You receive a GCP Terraform baseline, a CI/CD release path with approval gates, and a basic operational handover. We validated the Terraform baseline and release path end to end in our own GCP lab.</p>
-            <p class="home-price">Indicative fee: $2,000–$3,500 USD / project</p>
-            <div class="home-links">
-              <a class="home-link" href="docs.html?doc=content%2Fimported%2Fsre-runbooks%2Fservices%2Fterraform-foundation-pack.md">Terraform scope</a>
-              <a class="home-link" href="docs.html?doc=content%2Fimported%2Fsre-runbooks%2Fservices%2Fcicd-bootstrap-pack.md">CI/CD scope</a>
-            </div>
-          </article>
-        </div>
-        <div class="home-services-secondary">
-          <article>
-            <p class="home-kicker">On request · Existing systems</p>
-            <h3>Runbook &amp; Handover</h3>
-            <p>For existing systems, available on request. Includes runbooks, escalation paths, and readiness sign-off.</p>
-            <p class="home-price">Indicative fee: $1,200–$2,000 USD / project</p>
-            <div class="home-links">
-              <a class="home-link" href="docs.html?doc=content%2Fimported%2Fsre-runbooks%2Fservices%2Fday-2-operations-handover-pack.md">Handover brief</a>
-              <a class="home-link" href="docs.html?doc=content%2Fimported%2Fsre-runbooks%2Ftemplates%2Frunbook-template.md">Runbook template</a>
-            </div>
-          </article>
-          <article>
-            <p class="home-kicker">Monthly retainer · Async</p>
-            <h3>Ongoing GCP &amp; SRE Advisory</h3>
-            <p>Monthly asynchronous review of GCP spend changes, agreed Terraform pull requests, and scoped engineering advice within an agreed monthly hour allowance. Your team retains production ownership and 24/7 incident response.</p>
-            <p class="home-price">Indicative fee: $900–$1,500 USD / month</p>
-            <div class="home-links">
-              <a class="home-link" href="#contact">Discuss monthly scope</a>
-            </div>
-          </article>
-        </div>
-        <p class="home-pricing-note">Indicative fees are quoted in USD (JPY invoicing available). Submit your inquiry via the contact form below; final scope, deliverables, turnaround, and fee are confirmed in a written SOW before work starts.</p>
-      </section>
-
-      <section class="home-wrap home-section home-split" id="delivery" aria-labelledby="delivery-title">
-        <div class="home-section-head">
-          <h2 id="delivery-title">How we work</h2>
-        </div>
-        <div class="home-rows">
-          <section id="support" aria-labelledby="support-title">
-            <h3 id="support-title">Who we work with</h3>
-            <p>We work with managed service providers, cloud consultancies, software agencies, and engineering teams that need senior GCP support for a defined scope of work.</p>
-          </section>
-          <section aria-labelledby="review-title">
-            <h3 id="review-title">Founder-led review</h3>
-            <p>The founder reviews the scope, architecture decisions, access boundaries, and production impact, and validates the final delivery. Depending on the risk, sensitive work requires direct senior handling, restricted access, or separate client approval.</p>
-          </section>
-          <section id="standards" aria-labelledby="standards-title">
-            <h3 id="standards-title">Operating principles</h3>
-            <p>Reports, pull requests, and runbooks are prepared for review and handover. We limit exposure of customer credentials, logs, and sensitive production details.</p>
-          </section>
-        </div>
-      </section>
-
-      <section class="home-wrap home-section home-split" id="company" tabindex="-1" aria-labelledby="company-title">
-        <div class="home-section-head">
-          <h2 id="company-title">About Mizumoto Tech</h2>
-        </div>
-        <div class="home-rows">
-          <div class="home-founder">
-            <div>
-              <h3>Ruiyuan “Mizumoto” Xu</h3>
-              <p>Founder and Japan-based SRE Supervisor with production experience in GCP, GKE, Kubernetes, Terraform, Argo CD, CI/CD, SLOs and SLIs, observability, incident response, disaster recovery, IAM/IAP, and cloud cost optimization.</p>
-              <p>M.S. in Computer Science and a Graduate Certificate in Data Science from the University of Colorado Boulder. Undergraduate training in Computer Science at Renmin University of China.</p>
-            </div>
-            <button class="home-photo" type="button" data-photo-open aria-label="Open larger photo of Ruiyuan Mizumoto Xu">
-              <img src="assets/pic/avatar_03_study_square.jpg" alt="" width="1086" height="1448" loading="lazy">
-            </button>
-          </div>
-          <dl class="home-company">
-            <div>
-              <dt>Practice</dt>
-              <dd>Founder-led independent GCP &amp; SRE practice</dd>
-            </div>
-            <div>
-              <dt>Base</dt>
-              <dd>Tokyo, Japan</dd>
-            </div>
-            <div>
-              <dt>Contracting</dt>
-              <dd>Direct Japan-side contracting by default; affiliated China entity Mizumoto Cloud Technology (Wuhan) Co., Ltd. available when required.</dd>
-            </div>
-          </dl>
-        </div>
-      </section>
-
-      <section class="home-contact" id="contact" tabindex="-1" aria-labelledby="contact-title">
-        <div class="home-wrap home-split">
-          <div class="home-section-head">
-            <h2 id="contact-title">Discuss your GCP project</h2>
-            <p>Tell us about your GCP environment and what you need help with.</p>
-          </div>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ruiyuan Xu · Cloud infrastructure &amp; SRE | Mizumoto Tech</title>
+  <meta name="description" content="I automate Kubernetes releases and trace Google Cloud spending back to individual services. Open to remote contracts · Part-time">
+  <meta property="og:title" content="Ruiyuan Xu · Cloud infrastructure &amp; SRE | Mizumoto Tech">
+  <meta property="og:description" content="I automate Kubernetes releases and trace Google Cloud spending back to individual services. Open to remote contracts · Part-time">
+  <meta property="og:url" content="https://www.mizumoto.tech/">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#faf9f6">
+  <link rel="canonical" href="https://www.mizumoto.tech/">
+  <link rel="alternate" hreflang="en" href="https://www.mizumoto.tech/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://www.mizumoto.tech/zh">
+  <link rel="icon" href="/assets/pic/mizumoto-tech-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/pic/mizumoto-tech-touch-icon.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/home.css">
+  <script src="/assets/js/home-menu.js" defer></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</head>
+<body class="practice editorial">
+<a href="#main-content" class="skip">Skip to content</a>
+<header class="mast wrap">
+  <a class="brand" href="/"><img src="/assets/pic/mizumoto-tech-wordmark.svg" width="7114" height="834" alt="Mizumoto Tech"></a>
+  <button class="home-menu-toggle" type="button" aria-expanded="false" aria-controls="home-nav" hidden>Menu</button>
+  <nav id="home-nav" aria-label="Main navigation"><a href="#work">Work</a>
+<a href="/contractor/">Experience</a>
+<a href="/consulting/">Consulting</a>
+<a href="#contact">Contact</a></nav>
+  <a class="home-language" href="/zh" lang="zh-Hans">中文</a>
+</header>
+<main class="wrap" id="main-content" tabindex="-1">
+<section class="person" id="hero">
+ <div class="identity"><p class="label">Tokyo, Japan &nbsp; / &nbsp; UTC +9</p>
+ <h1 id="hero-title">Ruiyuan Xu</h1>
+ <p class="discipline">Cloud infrastructure &amp; reliability engineering</p></div>
+ <button class="portrait" type="button" data-photo-open aria-label="Enlarge portrait of Ruiyuan Xu"><img width="1086" height="1448" fetchpriority="high" src="/assets/pic/ruiyuan-xu.webp" alt="Ruiyuan Xu"></button>
+ <div class="overview"><p class="intro">I automate Kubernetes releases and trace Google Cloud spending back to individual services.</p>
+ <a class="textlink" href="?service=independent-contractor#contact" data-service="independent-contractor">Open to remote contracts · Part-time <span class="go" aria-hidden="true">↗</span></a></div>
+</section><section class="ways" id="services" tabindex="-1" aria-label="Ways to work together">
+  <a href="/contractor/" id="entry"><span class="label" id="services-title">Contract engineering</span>
+    <h2>Join your team <span class="go" aria-hidden="true">↗</span></h2>
+    <p>Explore my experience, skills and availability.</p></a>
+  <a href="/consulting/" id="delivery"><span class="label" id="delivery-title">Independent consulting</span>
+    <h2>Commission a project <span class="go" aria-hidden="true">↗</span></h2>
+    <p>See project scopes, handover criteria and fees.</p></a>
+</section><section class="work" id="work" tabindex="-1">
+ <div class="section-title"><h2 id="report-title">Selected work</h2><a class="textlink" href="/case-studies/" >All work <span class="go" aria-hidden="true">↗</span></a></div>
+ <article class="study">
+  <div class="case-copy"><span class="label">01 &nbsp; / &nbsp; Internal production work</span>
+  <h3>Tracing cloud spend to the services behind it</h3><p>I reconciled the GCP bill and traced about 97% of spend to the services that incurred it. After logging changes, production log ingestion fell by roughly 57%.</p>
+  <a class="textlink" href="/case-studies/finops-cost-audit/" >Read the case study <span class="go" aria-hidden="true">↗</span></a></div><figure class="plot">
+  <figcaption>Log ingestion <span>Baseline = 100</span></figcaption>
+  <div class="scale"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+  <div class="measure"><span>Production</span><div><i style="width:43%"></i></div><b>−57%</b></div>
+  <div class="measure"><span>Staging</span><div><i style="width:38%"></i></div><b>−62%</b></div>
+  <small>Approximate change in volume after logging adjustments.</small>
+</figure>
+</article><article class="study">
+  <div class="case-copy"><span class="label">02 &nbsp; / &nbsp; Personal infrastructure lab</span>
+  <h3>One build across three environments</h3><p>I used Terraform to separate the environments and verified the same image digest at each stage. When the main branch changed, the pipeline blocked an outdated plan.</p>
+  <a class="textlink" href="/case-studies/release-engineering/" >See the lab record <span class="go" aria-hidden="true">↗</span></a></div><figure class="plot route">
+  <figcaption>Cloud Run deployment <span>One image digest</span></figcaption>
+  <ol><li>Dev</li><li>Staging</li><li>Lab production</li></ol>
+  <small>Promotion to the final environment requires approval.</small>
+</figure>
+</article></section><section id="company" class="about" tabindex="-1"><h2 id="company-title">Background</h2>
+ <div id="support"><p id="support-title">I’m an SRE supervisor in Tokyo. Mizumoto Tech is my independent engineering practice. When we work together, I handle the engineering and handover myself.</p>
+ <p id="review-title">I hold an M.S. in Computer Science from the University of Colorado Boulder. I work in English, Japanese and Mandarin.</p>
+ <a class="textlink" href="/contractor/" >Experience and résumé <span class="go" aria-hidden="true">↗</span></a></div></section><div id="standards"><div id="standards-title"></div></div><section id="contact" tabindex="-1" class="reach">
+  <div><p class="label">Contact</p><h2 id="contact-title">Get in touch</h2>
+  <p>I read every inquiry myself. Send a job description or tell me what you want to change in your infrastructure.</p>
+  <a class="textlink" href="https://www.linkedin.com/in/ruiyuanxu/" >LinkedIn <span class="go" aria-hidden="true">↗</span></a></div>
           <form
             class="contact-form"
             data-contact-form
@@ -200,7 +88,7 @@
             aria-describedby="contact-form-note contact-form-status"
           >
             <div class="contact-form-heading">
-              <p id="contact-form-note">Choose a service and describe the outcome you need.</p>
+              <p id="contact-form-note">Share the role or project, timeline and working hours.</p>
             </div>
             <div class="contact-form-grid">
               <div class="contact-field">
@@ -216,8 +104,9 @@
                 <input id="contact-email" name="workEmail" type="email" autocomplete="email" required>
               </div>
               <div class="contact-field">
-                <label for="contact-service">Service area</label>
+                <label for="contact-service">Inquiry type</label>
                 <select id="contact-service" name="serviceArea">
+                  <option value="independent-contractor">Independent contract</option>
                   <option value="cloud-cost-hygiene">GCP FinOps Cost Audit</option>
                   <option value="launch-bootstrap">Launch Bootstrap (Terraform + CI/CD foundation)</option>
                   <option value="runbook-handover">Runbook and Handover (on request)</option>
@@ -228,7 +117,7 @@
             </div>
             <div class="contact-field">
               <label for="contact-message">Message</label>
-              <textarea id="contact-message" name="message" rows="5" required></textarea>
+              <textarea id="contact-message" name="message" rows="4" required></textarea>
             </div>
             <div class="contact-honeypot" aria-hidden="true">
               <label for="contact-website">Website</label>
@@ -239,7 +128,7 @@
               <label for="contact-consent">I agree that Mizumoto Tech (Ruiyuan Xu, Tokyo) may use this information to review my inquiry and follow up.</label>
             </div>
             <div class="contact-turnstile">
-              <div class="cf-turnstile" data-theme="light" data-sitekey="0x4AAAAAADslGqz8lpWh-Kw8"></div>
+              <div class="cf-turnstile" data-theme="light" data-size="flexible" data-sitekey="0x4AAAAAADslGqz8lpWh-Kw8"></div>
             </div>
             <button class="button primary contact-submit" type="submit">Submit request</button>
             <p
@@ -250,18 +139,12 @@
               aria-live="polite"
             ></p>
           </form>
-        </div>
-      </section>
-    </main>
-
-    <footer class="home-wrap home-footer">
-      <p>&copy; 2026 Mizumoto Tech · Tokyo, Japan</p>
-      <a class="home-link" href="docs.html?doc=content%2Fimported%2Fsre-runbooks%2Fdocs%2Fservice-positioning.md">Public documentation</a>
-    </footer>
-
-    <dialog class="photo-dialog" aria-label="Ruiyuan Mizumoto Xu photo">
+</section>
+</main>
+<footer class="wrap colophon"><span>© 2026 Mizumoto Tech</span><a href="/docs">Documentation</a><a href="#main-content">Back to top ↑</a></footer>
+<dialog class="photo-dialog" aria-label="Ruiyuan Mizumoto Xu photo">
       <button class="photo-dialog-close" type="button" data-photo-close aria-label="Close photo preview">Close</button>
-      <img src="assets/pic/avatar_03_study_square.jpg" alt="Ruiyuan Mizumoto Xu">
+      <img src="/assets/pic/ruiyuan-xu.webp" alt="Ruiyuan Mizumoto Xu">
     </dialog>
 
     <dialog class="contact-success-dialog" data-contact-success-dialog aria-labelledby="contact-success-title" aria-describedby="contact-success-body">
@@ -281,189 +164,7 @@
       </div>
     </div>
 
-    <script src="assets/js/home-menu.js" defer></script>
-    <script>
-      const photoDialog = document.querySelector('.photo-dialog');
-      const photoOpen = document.querySelector('[data-photo-open]');
-      const photoClose = document.querySelector('[data-photo-close]');
-
-      if (photoDialog && photoOpen && photoClose) {
-        photoOpen.addEventListener('click', () => photoDialog.showModal());
-        photoClose.addEventListener('click', () => photoDialog.close());
-        photoDialog.addEventListener('click', (event) => {
-          if (event.target === photoDialog) {
-            photoDialog.close();
-          }
-        });
-      }
-
-      const contactSuccessDialog = document.querySelector('[data-contact-success-dialog]');
-      const contactSuccessClose = document.querySelector('[data-contact-success-close]');
-      const closeContactSuccessDialog = () => {
-        if (!contactSuccessDialog) {
-          return;
-        }
-        if (typeof contactSuccessDialog.close === 'function') {
-          contactSuccessDialog.close();
-        } else {
-          contactSuccessDialog.removeAttribute('open');
-          contactSuccessDialog.removeAttribute('aria-modal');
-        }
-      };
-      const showContactSuccessDialog = () => {
-        if (!contactSuccessDialog) {
-          return;
-        }
-        try {
-          if (typeof contactSuccessDialog.showModal === 'function') {
-            if (!contactSuccessDialog.open) {
-              contactSuccessDialog.showModal();
-            }
-          } else {
-            contactSuccessDialog.setAttribute('open', '');
-            contactSuccessDialog.setAttribute('aria-modal', 'true');
-            if (contactSuccessClose) {
-              contactSuccessClose.focus();
-            }
-          }
-        } catch {
-          contactSuccessDialog.setAttribute('open', '');
-        }
-      };
-
-      if (contactSuccessDialog && contactSuccessClose) {
-        contactSuccessClose.addEventListener('click', closeContactSuccessDialog);
-        contactSuccessDialog.addEventListener('click', (event) => {
-          if (event.target === contactSuccessDialog) {
-            closeContactSuccessDialog();
-          }
-        });
-      }
-
-      document.querySelectorAll('[data-contact-form]').forEach((form) => {
-        form.addEventListener('submit', async (event) => {
-          event.preventDefault();
-          if (form.dataset.pending === 'true' || form.dataset.submitted === 'true') {
-            return;
-          }
-          const status = form.querySelector('[data-contact-status]');
-          const submit = form.querySelector('button[type="submit"]');
-          const controls = Array.from(form.querySelectorAll('input, select, textarea, button'));
-          const overlay = document.querySelector('[data-contact-submit-overlay]');
-          const showOverlay = () => {
-            if (!overlay) {
-              return;
-            }
-            const overlayText = overlay.querySelector('[data-contact-overlay-text]');
-            if (overlayText) {
-              overlayText.textContent = form.dataset.pendingMessage || 'Submitting...';
-            }
-            overlay.classList.add('is-visible');
-            overlay.setAttribute('aria-hidden', 'false');
-          };
-          const hideOverlay = () => {
-            if (!overlay) {
-              return;
-            }
-            overlay.classList.remove('is-visible');
-            overlay.setAttribute('aria-hidden', 'true');
-          };
-          const resetTurnstile = () => {
-            if (window.turnstile && typeof window.turnstile.reset === 'function') {
-              try {
-                window.turnstile.reset();
-              } catch {
-                // Turnstile retry reset is best-effort.
-              }
-            }
-          };
-          const formData = new FormData(form);
-          const payload = {
-            name: String(formData.get('name') || '').trim(),
-            company: String(formData.get('company') || '').trim(),
-            workEmail: String(formData.get('workEmail') || '').trim(),
-            serviceArea: String(formData.get('serviceArea') || '').trim(),
-            message: String(formData.get('message') || '').trim(),
-            consent: formData.get('consent') === 'on',
-            website: String(formData.get('website') || '').trim(),
-            turnstileToken: String(formData.get('cf-turnstile-response') || '').trim(),
-            sourcePage: `${window.location.origin}${window.location.pathname}`
-          };
-
-          if (status) {
-            status.textContent = '';
-            status.removeAttribute('data-visible');
-            delete status.dataset.state;
-          }
-
-          form.dataset.pending = 'true';
-          form.setAttribute('aria-busy', 'true');
-          showOverlay();
-
-          if (submit) {
-            submit.disabled = true;
-          }
-
-          let submitted = false;
-          try {
-            const response = await fetch('/api/contact', {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json'
-              },
-              body: JSON.stringify(payload)
-            });
-            const result = await response.json().catch(() => ({}));
-            if (!status) {
-              return;
-            }
-            delete status.dataset.state;
-            if (result.code === 'CONTACT_INQUIRY_RECORDED') {
-              status.textContent = form.dataset.recordedMessage || result.message;
-              submitted = true;
-              form.classList.add('is-submitted');
-              form.dataset.submitted = 'true';
-              controls.forEach((control) => {
-                control.disabled = true;
-              });
-              if (submit) {
-                submit.textContent = form.dataset.submittedLabel || 'Request submitted';
-              }
-              showContactSuccessDialog();
-            } else if (result.code === 'VALIDATION_ERROR') {
-              status.textContent = form.dataset.validationMessage || result.message;
-            } else if (result.code === 'TURNSTILE_VALIDATION_FAILED') {
-              status.textContent = form.dataset.turnstileMessage || result.message;
-            } else if (result.code === 'TURNSTILE_NOT_CONFIGURED') {
-              status.textContent = form.dataset.configMessage || result.message;
-            } else if (result.code === 'CONTACT_DB_NOT_CONFIGURED') {
-              status.textContent = form.dataset.storageConfigMessage || result.message;
-            } else if (result.code === 'CONTACT_STORAGE_FAILED') {
-              status.textContent = form.dataset.storageMessage || result.message;
-            } else {
-              status.textContent = form.dataset.errorMessage || 'Contact endpoint could not be reached. Please check back soon.';
-            }
-            if (result.code !== 'CONTACT_INQUIRY_RECORDED') {
-              resetTurnstile();
-            }
-            status.dataset.visible = 'true';
-          } catch {
-            if (status) {
-              delete status.dataset.state;
-              status.textContent = form.dataset.errorMessage || 'Contact endpoint could not be reached. Please check back soon.';
-              status.dataset.visible = 'true';
-            }
-            resetTurnstile();
-          } finally {
-            hideOverlay();
-            delete form.dataset.pending;
-            form.removeAttribute('aria-busy');
-            if (submit && !submitted) {
-              submit.disabled = false;
-            }
-          }
-        });
-      });
-    </script>
+    <script src="/assets/js/contact-service.js" defer></script>
+    <script src="/assets/js/inquiry.js" defer></script>
   </body>
 </html>
